@@ -1,0 +1,178 @@
+{
+  "note": "gold에 없는 예측(FP)이 실제로는 원문에 맞는 사실일 수 있다. 정밀도는 하한값이다. fp_samples 파일의 샘플을 사람이 확인해 실제 오류 비율을 따로 기록한다.",
+  "seed": 42,
+  "samples": [
+    {
+      "doc_id": "GD-003",
+      "kind": "entities",
+      "type": "Policy",
+      "name": "해외 VPN 접속 승인 필요 (2026-01-01)",
+      "evidence": "2026년 1월 1일부터 해외에서 VPN에 접속하려면 출국 전에 보안 담당자의 승인을 받아야 합니다.",
+      "chunk_ids": [
+        "GD-003#0"
+      ]
+    },
+    {
+      "doc_id": "GD-003",
+      "kind": "entities",
+      "type": "Policy",
+      "name": "해외 VPN 접속 자유 허용 (이전)",
+      "evidence": "해외 VPN 접속을 자유롭게 허용하던 기존 규정은 2025년 12월 31일로 폐지되고 사전 승인제로 바뀝니다.",
+      "chunk_ids": [
+        "GD-003#0"
+      ]
+    },
+    {
+      "doc_id": "GD-003",
+      "kind": "relations",
+      "relation": "(Policy)?해외vpn접속승인필요(2026-01-01) -SUPERSEDES-> (Policy)?해외vpn접속자유허용(이전)",
+      "evidence": "해외 VPN 접속을 자유롭게 허용하던 기존 규정은 2025년 12월 31일로 폐지되고 사전 승인제로 바뀝니다."
+    },
+    {
+      "doc_id": "GD-005",
+      "kind": "relations",
+      "relation": "(Error)?접속권한이없습니다 -RESOLVED_BY-> (Solution)?운영db접속권한신청",
+      "evidence": "## 신청 절차"
+    },
+    {
+      "doc_id": "GD-006",
+      "kind": "entities",
+      "type": "Permission",
+      "name": "메일 외부발송",
+      "evidence": "외부 발송이 차단되면 메일 외부발송 권한을 확인하고 필요 시 신청해야 합니다.",
+      "chunk_ids": [
+        "GD-006#1"
+      ]
+    },
+    {
+      "doc_id": "GD-007",
+      "kind": "entities",
+      "type": "Solution",
+      "name": "요청서 제출 절차",
+      "evidence": "1. 티켓 시스템에서 새 요청서를 엽니다.",
+      "chunk_ids": [
+        "GD-007#0"
+      ]
+    },
+    {
+      "doc_id": "GD-007",
+      "kind": "relations",
+      "relation": "(Error)?요청서를제출할수없습니다 -OCCURS_IN-> (System)티켓시스템",
+      "evidence": "요청서를 제출할 수 없습니다는 티켓 시스템에서 발생하는 오류입니다."
+    },
+    {
+      "doc_id": "GD-009",
+      "kind": "entities",
+      "type": "Team",
+      "name": "보안운영팀",
+      "evidence": "처리 중 안내 화면이 예상과 다르게 보이거나 등록이 완료되지 않는 경우 보안운영팀에 문의합니다.",
+      "chunk_ids": [
+        "GD-009#1"
+      ]
+    },
+    {
+      "doc_id": "GD-014",
+      "kind": "entities",
+      "type": "Team",
+      "name": "네트워크팀",
+      "evidence": "처리 중 추가 확인이 필요한 경우 네트워크팀으로 문의합니다.",
+      "chunk_ids": [
+        "GD-014#1"
+      ]
+    },
+    {
+      "doc_id": "GD-015",
+      "kind": "entities",
+      "type": "Team",
+      "name": "인프라운영팀",
+      "evidence": "권한 부여가 필요하거나 적용 범위를 확인해야 하는 경우 인프라운영팀으로 문의하시기 바랍니다.",
+      "chunk_ids": [
+        "GD-015#0"
+      ]
+    },
+    {
+      "doc_id": "GD-017",
+      "kind": "entities",
+      "type": "Team",
+      "name": "인프라운영팀",
+      "evidence": "권한 검토 및 예외 확인이 필요한 경우 인프라운영팀에 문의합니다.",
+      "chunk_ids": [
+        "GD-017#0"
+      ]
+    },
+    {
+      "doc_id": "GD-018",
+      "kind": "entities",
+      "type": "System",
+      "name": "형상관리",
+      "evidence": "배포시스템은 형상관리의 코드를 빌드해 개발계와 운영계에 배포하는 시스템입니다.",
+      "chunk_ids": [
+        "GD-018#0"
+      ]
+    },
+    {
+      "doc_id": "GD-023",
+      "kind": "entities",
+      "type": "Policy",
+      "name": "신규 입사자 메일 대용량첨부 금지 (2025-07-01)",
+      "evidence": "2025년 7월 1일부터는 신규 입사자의 메일 대용량첨부가 금지됩니다.",
+      "chunk_ids": [
+        "GD-023#0"
+      ]
+    },
+    {
+      "doc_id": "GD-032",
+      "kind": "relations",
+      "relation": "(System)형상관리 -OWNED_BY-> (Team)개발플랫폼팀",
+      "evidence": "형상관리 쓰기 승인 정책은 개발플랫폼팀이 운영합니다."
+    },
+    {
+      "doc_id": "MN-016",
+      "kind": "relations",
+      "relation": "(Policy)?정규직형상관리읽기허용정책 -APPLIES_TO-> (UserGroup)정규직",
+      "evidence": "정규직의 형상관리 읽기 허용 정책은 정규직에게 적용됩니다."
+    },
+    {
+      "doc_id": "SL-0015",
+      "kind": "entities",
+      "type": "Error",
+      "name": "운영계 배포는 승인 없이 실행할 수 없다는 안내",
+      "evidence": "운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다.",
+      "chunk_ids": [
+        "SL-0015#0"
+      ]
+    },
+    {
+      "doc_id": "SL-0021",
+      "kind": "entities",
+      "type": "System",
+      "name": "사내 포털",
+      "evidence": "아침부터 사내 포털이랑 몇몇 업무 시스템이 계속 로그인 튕기는데요",
+      "chunk_ids": [
+        "SL-0021#0"
+      ]
+    },
+    {
+      "doc_id": "TK-0001",
+      "kind": "relations",
+      "relation": "(Error)e-102 -RESOLVED_BY-> (Solution)?vpn접속시e-102오류재부팅후해결",
+      "evidence": "우선 실행 중인 VPN 클라이언트를 종료한 뒤 PC를 재부팅해 보시기 바랍니다."
+    },
+    {
+      "doc_id": "TK-0014",
+      "kind": "relations",
+      "relation": "(Error)?요청서를제출할수없습니다 -RESOLVED_BY-> (Solution)?필수항목과승인권자정보를모두입력한뒤재등록",
+      "evidence": "해결: 필수 항목과 승인권자 정보를 모두 입력한 뒤 재등록하도록 안내했으며, 요청서는 정상 제출 가능 상태로 확인되었다."
+    },
+    {
+      "doc_id": "TK-0019",
+      "kind": "entities",
+      "type": "Team",
+      "name": "보안운영팀",
+      "evidence": "임원의 메일 외부발송은 보안운영팀 승인 후에만 허용합니다.",
+      "chunk_ids": [
+        "TK-0019#0"
+      ]
+    }
+  ]
+}
