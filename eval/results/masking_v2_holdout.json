@@ -1,0 +1,513 @@
+{
+  "version": "v2",
+  "dataset": "holdout",
+  "inputs": {
+    "holdout": "eval/ingest/pii_stress_holdout.jsonl"
+  },
+  "recall": {
+    "all": {
+      "value": 0.9754,
+      "ok": 119,
+      "total": 122
+    },
+    "phone": {
+      "value": 1.0,
+      "ok": 24,
+      "total": 24
+    },
+    "email": {
+      "value": 1.0,
+      "ok": 24,
+      "total": 24
+    },
+    "employee_no": {
+      "value": 0.88,
+      "ok": 22,
+      "total": 25
+    },
+    "internal_ip": {
+      "value": 1.0,
+      "ok": 25,
+      "total": 25
+    },
+    "pc_name": {
+      "value": 1.0,
+      "ok": 24,
+      "total": 24
+    }
+  },
+  "precision": {
+    "all": {
+      "value": 1.0,
+      "ok": 119,
+      "total": 119
+    },
+    "phone": {
+      "value": 1.0,
+      "ok": 24,
+      "total": 24
+    },
+    "email": {
+      "value": 1.0,
+      "ok": 24,
+      "total": 24
+    },
+    "employee_no": {
+      "value": 1.0,
+      "ok": 22,
+      "total": 22
+    },
+    "internal_ip": {
+      "value": 1.0,
+      "ok": 25,
+      "total": 25
+    },
+    "pc_name": {
+      "value": 1.0,
+      "ok": 24,
+      "total": 24
+    }
+  },
+  "by_variant": {
+    "email/angle_brackets": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "email/canonical": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "email/josa_suffix": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "email/plus_tag": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "email/subdomain": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "email/uppercase": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "employee_no/canonical": {
+      "cases": 5,
+      "recall": 0.4,
+      "hit": 2,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 3,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 2,
+      "fp": 0
+    },
+    "employee_no/prefix_colon_space": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "employee_no/prefix_colon_tight": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "employee_no/sep_hyphen": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "employee_no/sep_space": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "internal_ip/canonical": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "internal_ip/cidr": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "internal_ip/josa_suffix": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "internal_ip/parentheses": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "internal_ip/with_port": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "negative/amount": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/datetime": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/error_code": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/public_ip": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/serial": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/ticket_no": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/version": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "pc_name/canonical": {
+      "cases": 6,
+      "recall": 1.0,
+      "hit": 6,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 6,
+      "precision": 1.0,
+      "pred": 6,
+      "fp": 0
+    },
+    "pc_name/josa_suffix": {
+      "cases": 6,
+      "recall": 1.0,
+      "hit": 6,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 6,
+      "precision": 1.0,
+      "pred": 6,
+      "fp": 0
+    },
+    "pc_name/lowercase": {
+      "cases": 6,
+      "recall": 1.0,
+      "hit": 6,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 6,
+      "precision": 1.0,
+      "pred": 6,
+      "fp": 0
+    },
+    "pc_name/quoted": {
+      "cases": 6,
+      "recall": 1.0,
+      "hit": 6,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 6,
+      "precision": 1.0,
+      "pred": 6,
+      "fp": 0
+    },
+    "phone/dot": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "phone/hyphen": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "phone/intl_plus82": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "phone/no_separator": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "phone/paren_area_code": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "phone/space": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    }
+  },
+  "counts": {
+    "cases": 178,
+    "pii_cases": 122,
+    "negative_cases": 56,
+    "labels": 122,
+    "predicted_spans": 119,
+    "hit": 119,
+    "partial": 0,
+    "wrong_type": 0,
+    "miss": 3,
+    "false_positives": 0,
+    "fp_no_label": 0,
+    "fp_wrong_type": 0
+  },
+  "fn_samples": [
+    {
+      "case_id": "ho-employee_no-001",
+      "variant": "employee_no/canonical",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2008144",
+      "text": "급여 명세서 조회 권한이 없어요. 요청자 2008144 확인 부탁드립니다.",
+      "masked": "급여 명세서 조회 권한이 없어요. 요청자 2008144 확인 부탁드립니다."
+    },
+    {
+      "case_id": "ho-employee_no-002",
+      "variant": "employee_no/canonical",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2007268",
+      "text": "교육 이수 내역이 누락됐습니다. 수강자 2007268 기준으로 봐주세요.",
+      "masked": "교육 이수 내역이 누락됐습니다. 수강자 2007268 기준으로 봐주세요."
+    },
+    {
+      "case_id": "ho-employee_no-003",
+      "variant": "employee_no/canonical",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2019936",
+      "text": "2019936 명의로 발급된 인증서를 폐기해 주세요.",
+      "masked": "2019936 명의로 발급된 인증서를 폐기해 주세요."
+    }
+  ],
+  "fp_samples": []
+}

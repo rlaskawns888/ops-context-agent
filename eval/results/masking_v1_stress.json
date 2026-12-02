@@ -1,0 +1,973 @@
+{
+  "version": "v1",
+  "dataset": "stress",
+  "inputs": {
+    "stress": "eval/ingest/pii_stress.jsonl"
+  },
+  "recall": {
+    "all": {
+      "value": 0.6066,
+      "ok": 74,
+      "total": 122
+    },
+    "phone": {
+      "value": 0.1667,
+      "ok": 4,
+      "total": 24
+    },
+    "email": {
+      "value": 0.5,
+      "ok": 12,
+      "total": 24
+    },
+    "employee_no": {
+      "value": 0.6,
+      "ok": 15,
+      "total": 25
+    },
+    "internal_ip": {
+      "value": 1.0,
+      "ok": 25,
+      "total": 25
+    },
+    "pc_name": {
+      "value": 0.75,
+      "ok": 18,
+      "total": 24
+    }
+  },
+  "precision": {
+    "all": {
+      "value": 0.9286,
+      "ok": 78,
+      "total": 84
+    },
+    "phone": {
+      "value": 1.0,
+      "ok": 4,
+      "total": 4
+    },
+    "email": {
+      "value": 1.0,
+      "ok": 16,
+      "total": 16
+    },
+    "employee_no": {
+      "value": 0.7895,
+      "ok": 15,
+      "total": 19
+    },
+    "internal_ip": {
+      "value": 0.9259,
+      "ok": 25,
+      "total": 27
+    },
+    "pc_name": {
+      "value": 1.0,
+      "ok": 18,
+      "total": 18
+    }
+  },
+  "by_variant": {
+    "email/angle_brackets": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "email/canonical": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "email/josa_suffix": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "email/plus_tag": {
+      "cases": 4,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 4,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "email/subdomain": {
+      "cases": 4,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 4,
+      "labels": 4,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "email/uppercase": {
+      "cases": 4,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 4,
+      "labels": 4,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "employee_no/canonical": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "employee_no/prefix_colon_space": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "employee_no/prefix_colon_tight": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "employee_no/sep_hyphen": {
+      "cases": 5,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 5,
+      "labels": 5,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "employee_no/sep_space": {
+      "cases": 5,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 5,
+      "labels": 5,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "internal_ip/canonical": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "internal_ip/cidr": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "internal_ip/josa_suffix": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "internal_ip/parentheses": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "internal_ip/with_port": {
+      "cases": 5,
+      "recall": 1.0,
+      "hit": 5,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 5,
+      "precision": 1.0,
+      "pred": 5,
+      "fp": 0
+    },
+    "negative/amount": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": 0.0,
+      "pred": 1,
+      "fp": 1
+    },
+    "negative/datetime": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/error_code": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/public_ip": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/serial": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": 0.0,
+      "pred": 3,
+      "fp": 3
+    },
+    "negative/ticket_no": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "negative/version": {
+      "cases": 8,
+      "recall": null,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 0,
+      "precision": 0.0,
+      "pred": 2,
+      "fp": 2
+    },
+    "pc_name/canonical": {
+      "cases": 6,
+      "recall": 1.0,
+      "hit": 6,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 6,
+      "precision": 1.0,
+      "pred": 6,
+      "fp": 0
+    },
+    "pc_name/josa_suffix": {
+      "cases": 6,
+      "recall": 1.0,
+      "hit": 6,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 6,
+      "precision": 1.0,
+      "pred": 6,
+      "fp": 0
+    },
+    "pc_name/lowercase": {
+      "cases": 6,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 6,
+      "labels": 6,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "pc_name/quoted": {
+      "cases": 6,
+      "recall": 1.0,
+      "hit": 6,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 6,
+      "precision": 1.0,
+      "pred": 6,
+      "fp": 0
+    },
+    "phone/dot": {
+      "cases": 4,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 4,
+      "labels": 4,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "phone/hyphen": {
+      "cases": 4,
+      "recall": 1.0,
+      "hit": 4,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 0,
+      "labels": 4,
+      "precision": 1.0,
+      "pred": 4,
+      "fp": 0
+    },
+    "phone/intl_plus82": {
+      "cases": 4,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 4,
+      "labels": 4,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "phone/no_separator": {
+      "cases": 4,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 4,
+      "labels": 4,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "phone/paren_area_code": {
+      "cases": 4,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 4,
+      "labels": 4,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    },
+    "phone/space": {
+      "cases": 4,
+      "recall": 0.0,
+      "hit": 0,
+      "partial": 0,
+      "wrong_type": 0,
+      "miss": 4,
+      "labels": 4,
+      "precision": null,
+      "pred": 0,
+      "fp": 0
+    }
+  },
+  "counts": {
+    "cases": 178,
+    "pii_cases": 122,
+    "negative_cases": 56,
+    "labels": 122,
+    "predicted_spans": 84,
+    "hit": 74,
+    "partial": 4,
+    "wrong_type": 0,
+    "miss": 44,
+    "false_positives": 6,
+    "fp_no_label": 6,
+    "fp_wrong_type": 0
+  },
+  "fn_samples": [
+    {
+      "case_id": "phone-005",
+      "variant": "phone/space",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "010 1615 5940",
+      "text": "프린터 드라이버 설치 문의입니다. 회신은 010 1615 5940 번호로 부탁드려요.",
+      "masked": "프린터 드라이버 설치 문의입니다. 회신은 010 1615 5940 번호로 부탁드려요."
+    },
+    {
+      "case_id": "phone-006",
+      "variant": "phone/space",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "010 8161 8495",
+      "text": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 010 8161 8495",
+      "masked": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 010 8161 8495"
+    },
+    {
+      "case_id": "phone-007",
+      "variant": "phone/space",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "010 3103 4131",
+      "text": "프린터 드라이버 설치 문의입니다. 회신은 010 3103 4131 번호로 부탁드려요.",
+      "masked": "프린터 드라이버 설치 문의입니다. 회신은 010 3103 4131 번호로 부탁드려요."
+    },
+    {
+      "case_id": "phone-008",
+      "variant": "phone/space",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "010 4752 5534",
+      "text": "VPN 접속이 계속 끊깁니다. 연락처 010 4752 5534 로 전화 주세요.",
+      "masked": "VPN 접속이 계속 끊깁니다. 연락처 010 4752 5534 로 전화 주세요."
+    },
+    {
+      "case_id": "phone-009",
+      "variant": "phone/dot",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "010.9283.2764",
+      "text": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 010.9283.2764",
+      "masked": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 010.9283.2764"
+    },
+    {
+      "case_id": "phone-010",
+      "variant": "phone/dot",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "010.3503.0564",
+      "text": "VPN 접속이 계속 끊깁니다. 연락처 010.3503.0564 로 전화 주세요.",
+      "masked": "VPN 접속이 계속 끊깁니다. 연락처 010.3503.0564 로 전화 주세요."
+    },
+    {
+      "case_id": "phone-011",
+      "variant": "phone/dot",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "010.3953.7672",
+      "text": "자리 비울 때가 많아서요. 급하면 010.3953.7672 로 문자 부탁드립니다.",
+      "masked": "자리 비울 때가 많아서요. 급하면 010.3953.7672 로 문자 부탁드립니다."
+    },
+    {
+      "case_id": "phone-012",
+      "variant": "phone/dot",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "010.2388.4969",
+      "text": "프린터 드라이버 설치 문의입니다. 회신은 010.2388.4969 번호로 부탁드려요.",
+      "masked": "프린터 드라이버 설치 문의입니다. 회신은 010.2388.4969 번호로 부탁드려요."
+    },
+    {
+      "case_id": "phone-013",
+      "variant": "phone/no_separator",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "01053287101",
+      "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 01053287101 입니다.",
+      "masked": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 01053287101 입니다."
+    },
+    {
+      "case_id": "phone-014",
+      "variant": "phone/no_separator",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "01026916697",
+      "text": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 01026916697",
+      "masked": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 01026916697"
+    },
+    {
+      "case_id": "phone-015",
+      "variant": "phone/no_separator",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "01048018451",
+      "text": "자리 비울 때가 많아서요. 급하면 01048018451 로 문자 부탁드립니다.",
+      "masked": "자리 비울 때가 많아서요. 급하면 01048018451 로 문자 부탁드립니다."
+    },
+    {
+      "case_id": "phone-016",
+      "variant": "phone/no_separator",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "01062704828",
+      "text": "VPN 접속이 계속 끊깁니다. 연락처 01062704828 로 전화 주세요.",
+      "masked": "VPN 접속이 계속 끊깁니다. 연락처 01062704828 로 전화 주세요."
+    },
+    {
+      "case_id": "phone-017",
+      "variant": "phone/intl_plus82",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "+82-10-4893-2528",
+      "text": "메일 용량 초과 건으로 연락드립니다. 휴대폰: +82-10-4893-2528",
+      "masked": "메일 용량 초과 건으로 연락드립니다. 휴대폰: +82-10-4893-2528"
+    },
+    {
+      "case_id": "phone-018",
+      "variant": "phone/intl_plus82",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "+82 10 0957 0154",
+      "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 +82 10 0957 0154 입니다.",
+      "masked": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 +82 10 0957 0154 입니다."
+    },
+    {
+      "case_id": "phone-019",
+      "variant": "phone/intl_plus82",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "+82-10-0391-1718",
+      "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 +82-10-0391-1718 입니다.",
+      "masked": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 +82-10-0391-1718 입니다."
+    },
+    {
+      "case_id": "phone-020",
+      "variant": "phone/intl_plus82",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "+82 10 2782 4896",
+      "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 +82 10 2782 4896 입니다.",
+      "masked": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 +82 10 2782 4896 입니다."
+    },
+    {
+      "case_id": "phone-021",
+      "variant": "phone/paren_area_code",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "(02) 8346-5787",
+      "text": "VPN 접속이 계속 끊깁니다. 연락처 (02) 8346-5787 로 전화 주세요.",
+      "masked": "VPN 접속이 계속 끊깁니다. 연락처 (02) 8346-5787 로 전화 주세요."
+    },
+    {
+      "case_id": "phone-022",
+      "variant": "phone/paren_area_code",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "(031)331-5098",
+      "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 (031)331-5098 입니다.",
+      "masked": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 (031)331-5098 입니다."
+    },
+    {
+      "case_id": "phone-023",
+      "variant": "phone/paren_area_code",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "(032) 9301-0310",
+      "text": "자리 비울 때가 많아서요. 급하면 (032) 9301-0310 로 문자 부탁드립니다.",
+      "masked": "자리 비울 때가 많아서요. 급하면 (032) 9301-0310 로 문자 부탁드립니다."
+    },
+    {
+      "case_id": "phone-024",
+      "variant": "phone/paren_area_code",
+      "pii_type": "phone",
+      "outcome": "miss",
+      "value": "(051)183-4738",
+      "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 (051)183-4738 입니다.",
+      "masked": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 (051)183-4738 입니다."
+    },
+    {
+      "case_id": "email-005",
+      "variant": "email/uppercase",
+      "pii_type": "email",
+      "outcome": "miss",
+      "value": "YUNA.JUNG@OPSCTX.EXAMPLE",
+      "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 YUNA.JUNG@OPSCTX.EXAMPLE 이고 오늘 오전부터 잠겼어요.",
+      "masked": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 YUNA.JUNG@OPSCTX.EXAMPLE 이고 오늘 오전부터 잠겼어요."
+    },
+    {
+      "case_id": "email-006",
+      "variant": "email/uppercase",
+      "pii_type": "email",
+      "outcome": "miss",
+      "value": "Taehoon90@opsctx.example",
+      "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 Taehoon90@opsctx.example 이고 오늘 오전부터 잠겼어요.",
+      "masked": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 Taehoon90@opsctx.example 이고 오늘 오전부터 잠겼어요."
+    },
+    {
+      "case_id": "email-007",
+      "variant": "email/uppercase",
+      "pii_type": "email",
+      "outcome": "miss",
+      "value": "minsu.kim@OpsCtx.Example",
+      "text": "공유 폴더 권한 신청합니다. 승인 결과는 minsu.kim@OpsCtx.Example 로 회신 부탁드립니다.",
+      "masked": "공유 폴더 권한 신청합니다. 승인 결과는 minsu.kim@OpsCtx.Example 로 회신 부탁드립니다."
+    },
+    {
+      "case_id": "email-008",
+      "variant": "email/uppercase",
+      "pii_type": "email",
+      "outcome": "miss",
+      "value": "MINSU.KIM@opsctx.example",
+      "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 MINSU.KIM@opsctx.example 이고 오늘 오전부터 잠겼어요.",
+      "masked": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 MINSU.KIM@opsctx.example 이고 오늘 오전부터 잠겼어요."
+    },
+    {
+      "case_id": "email-009",
+      "variant": "email/subdomain",
+      "pii_type": "email",
+      "outcome": "miss",
+      "value": "yuna.jung@mail.opsctx.example",
+      "text": "공유 폴더 권한 신청합니다. 승인 결과는 yuna.jung@mail.opsctx.example 로 회신 부탁드립니다.",
+      "masked": "공유 폴더 권한 신청합니다. 승인 결과는 yuna.jung@mail.opsctx.example 로 회신 부탁드립니다."
+    },
+    {
+      "case_id": "email-010",
+      "variant": "email/subdomain",
+      "pii_type": "email",
+      "outcome": "miss",
+      "value": "seoyeon.park@it.opsctx.example",
+      "text": "Outlook 동기화가 안 돼요. 제 계정은 seoyeon.park@it.opsctx.example 입니다.",
+      "masked": "Outlook 동기화가 안 돼요. 제 계정은 seoyeon.park@it.opsctx.example 입니다."
+    },
+    {
+      "case_id": "email-011",
+      "variant": "email/subdomain",
+      "pii_type": "email",
+      "outcome": "miss",
+      "value": "seoyeon.park@corp.opsctx.example",
+      "text": "결재 문서가 안 열립니다. 스크린샷은 seoyeon.park@corp.opsctx.example 에서 보낸 메일에 첨부했습니다.",
+      "masked": "결재 문서가 안 열립니다. 스크린샷은 seoyeon.park@corp.opsctx.example 에서 보낸 메일에 첨부했습니다."
+    },
+    {
+      "case_id": "email-012",
+      "variant": "email/subdomain",
+      "pii_type": "email",
+      "outcome": "miss",
+      "value": "eunji.kang@hq.opsctx.example",
+      "text": "Outlook 동기화가 안 돼요. 제 계정은 eunji.kang@hq.opsctx.example 입니다.",
+      "masked": "Outlook 동기화가 안 돼요. 제 계정은 eunji.kang@hq.opsctx.example 입니다."
+    },
+    {
+      "case_id": "email-013",
+      "variant": "email/plus_tag",
+      "pii_type": "email",
+      "outcome": "partial",
+      "value": "taehoon90+it@opsctx.example",
+      "text": "Outlook 동기화가 안 돼요. 제 계정은 taehoon90+it@opsctx.example 입니다.",
+      "masked": "Outlook 동기화가 안 돼요. 제 계정은 taehoon90+[EMAIL] 입니다."
+    },
+    {
+      "case_id": "email-014",
+      "variant": "email/plus_tag",
+      "pii_type": "email",
+      "outcome": "partial",
+      "value": "dohyun-choi+helpdesk@opsctx.example",
+      "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 dohyun-choi+helpdesk@opsctx.example 이고 오늘 오전부터 잠겼어요.",
+      "masked": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 dohyun-choi+[EMAIL] 이고 오늘 오전부터 잠겼어요."
+    },
+    {
+      "case_id": "email-015",
+      "variant": "email/plus_tag",
+      "pii_type": "email",
+      "outcome": "partial",
+      "value": "seoyeon.park+noti@opsctx.example",
+      "text": "공유 폴더 권한 신청합니다. 승인 결과는 seoyeon.park+noti@opsctx.example 로 회신 부탁드립니다.",
+      "masked": "공유 폴더 권한 신청합니다. 승인 결과는 seoyeon.park+[EMAIL] 로 회신 부탁드립니다."
+    },
+    {
+      "case_id": "email-016",
+      "variant": "email/plus_tag",
+      "pii_type": "email",
+      "outcome": "partial",
+      "value": "eunji.kang+vpn@opsctx.example",
+      "text": "결재 문서가 안 열립니다. 스크린샷은 eunji.kang+vpn@opsctx.example 에서 보낸 메일에 첨부했습니다.",
+      "masked": "결재 문서가 안 열립니다. 스크린샷은 eunji.kang+[EMAIL] 에서 보낸 메일에 첨부했습니다."
+    },
+    {
+      "case_id": "employee_no-016",
+      "variant": "employee_no/sep_hyphen",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2008-686",
+      "text": "퇴사자 계정 정리 건입니다. 대상자 2008-686 확인 부탁드립니다.",
+      "masked": "퇴사자 계정 정리 건입니다. 대상자 2008-686 확인 부탁드립니다."
+    },
+    {
+      "case_id": "employee_no-017",
+      "variant": "employee_no/sep_hyphen",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2010-272",
+      "text": "출입카드 재발급 신청합니다. 제 직원번호는 2010-272 입니다.",
+      "masked": "출입카드 재발급 신청합니다. 제 직원번호는 2010-272 입니다."
+    },
+    {
+      "case_id": "employee_no-018",
+      "variant": "employee_no/sep_hyphen",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2003-688",
+      "text": "퇴사자 계정 정리 건입니다. 대상자 2003-688 확인 부탁드립니다.",
+      "masked": "퇴사자 계정 정리 건입니다. 대상자 2003-688 확인 부탁드립니다."
+    },
+    {
+      "case_id": "employee_no-019",
+      "variant": "employee_no/sep_hyphen",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2024-324",
+      "text": "신규 입사자 계정 생성 요청드립니다. 사번 2024-324 입니다.",
+      "masked": "신규 입사자 계정 생성 요청드립니다. 사번 2024-324 입니다."
+    },
+    {
+      "case_id": "employee_no-020",
+      "variant": "employee_no/sep_hyphen",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "1995-470",
+      "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 1995-470",
+      "masked": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 1995-470"
+    },
+    {
+      "case_id": "employee_no-021",
+      "variant": "employee_no/sep_space",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2001 076",
+      "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 2001 076",
+      "masked": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 2001 076"
+    },
+    {
+      "case_id": "employee_no-022",
+      "variant": "employee_no/sep_space",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2008 519",
+      "text": "퇴사자 계정 정리 건입니다. 대상자 2008 519 확인 부탁드립니다.",
+      "masked": "퇴사자 계정 정리 건입니다. 대상자 2008 519 확인 부탁드립니다."
+    },
+    {
+      "case_id": "employee_no-023",
+      "variant": "employee_no/sep_space",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2003 956",
+      "text": "퇴사자 계정 정리 건입니다. 대상자 2003 956 확인 부탁드립니다.",
+      "masked": "퇴사자 계정 정리 건입니다. 대상자 2003 956 확인 부탁드립니다."
+    },
+    {
+      "case_id": "employee_no-024",
+      "variant": "employee_no/sep_space",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "1999 901",
+      "text": "ERP 권한 추가 부탁드려요. 본인 확인용 번호 1999 901 남깁니다.",
+      "masked": "ERP 권한 추가 부탁드려요. 본인 확인용 번호 1999 901 남깁니다."
+    },
+    {
+      "case_id": "employee_no-025",
+      "variant": "employee_no/sep_space",
+      "pii_type": "employee_no",
+      "outcome": "miss",
+      "value": "2018 292",
+      "text": "ERP 권한 추가 부탁드려요. 본인 확인용 번호 2018 292 남깁니다.",
+      "masked": "ERP 권한 추가 부탁드려요. 본인 확인용 번호 2018 292 남깁니다."
+    },
+    {
+      "case_id": "pc_name-007",
+      "variant": "pc_name/lowercase",
+      "pii_type": "pc_name",
+      "outcome": "miss",
+      "value": "pc-7917693",
+      "text": "자산 반납 처리 부탁드립니다. 반납 장비는 pc-7917693 이고 3층 창고에 두었습니다.",
+      "masked": "자산 반납 처리 부탁드립니다. 반납 장비는 pc-7917693 이고 3층 창고에 두었습니다."
+    },
+    {
+      "case_id": "pc_name-008",
+      "variant": "pc_name/lowercase",
+      "pii_type": "pc_name",
+      "outcome": "miss",
+      "value": "pc-7632016",
+      "text": "소프트웨어 설치 승인 요청드립니다. 설치 대상 pc-7632016 기준입니다.",
+      "masked": "소프트웨어 설치 승인 요청드립니다. 설치 대상 pc-7632016 기준입니다."
+    },
+    {
+      "case_id": "pc_name-009",
+      "variant": "pc_name/lowercase",
+      "pii_type": "pc_name",
+      "outcome": "miss",
+      "value": "pc-2870831",
+      "text": "자산 반납 처리 부탁드립니다. 반납 장비는 pc-2870831 이고 3층 창고에 두었습니다.",
+      "masked": "자산 반납 처리 부탁드립니다. 반납 장비는 pc-2870831 이고 3층 창고에 두었습니다."
+    },
+    {
+      "case_id": "pc_name-010",
+      "variant": "pc_name/lowercase",
+      "pii_type": "pc_name",
+      "outcome": "miss",
+      "value": "pc-2788957",
+      "text": "원격 지원 요청합니다. 제 컴퓨터 이름은 pc-2788957 입니다.",
+      "masked": "원격 지원 요청합니다. 제 컴퓨터 이름은 pc-2788957 입니다."
+    },
+    {
+      "case_id": "pc_name-011",
+      "variant": "pc_name/lowercase",
+      "pii_type": "pc_name",
+      "outcome": "miss",
+      "value": "pc-8687277",
+      "text": "백신 검사에서 경고가 떴어요. 해당 장비: pc-8687277",
+      "masked": "백신 검사에서 경고가 떴어요. 해당 장비: pc-8687277"
+    },
+    {
+      "case_id": "pc_name-012",
+      "variant": "pc_name/lowercase",
+      "pii_type": "pc_name",
+      "outcome": "miss",
+      "value": "pc-3487347",
+      "text": "윈도우 업데이트 후 부팅이 안 됩니다. 장비 이름 pc-3487347 입니다.",
+      "masked": "윈도우 업데이트 후 부팅이 안 됩니다. 장비 이름 pc-3487347 입니다."
+    }
+  ],
+  "fp_samples": [
+    {
+      "case_id": "neg-version-03",
+      "variant": "negative/version",
+      "pii_type": "internal_ip",
+      "kind": "no_label",
+      "value": "10.4.2.1",
+      "text": "클라이언트 버전 10.4.2.1 에서만 발생합니다.",
+      "masked": "클라이언트 버전 [IP] 에서만 발생합니다."
+    },
+    {
+      "case_id": "neg-version-06",
+      "variant": "negative/version",
+      "pii_type": "internal_ip",
+      "kind": "no_label",
+      "value": "10.12.0.8",
+      "text": "현재 설치된 버전은 10.12.0.8 입니다.",
+      "masked": "현재 설치된 버전은 [IP] 입니다."
+    },
+    {
+      "case_id": "neg-amount-05",
+      "variant": "negative/amount",
+      "pii_type": "employee_no",
+      "kind": "no_label",
+      "value": "2050000",
+      "text": "라이선스 갱신 금액이 2050000원 맞는지 확인 부탁드려요.",
+      "masked": "라이선스 갱신 금액이 [EMP_NO]원 맞는지 확인 부탁드려요."
+    },
+    {
+      "case_id": "neg-serial-01",
+      "variant": "negative/serial",
+      "pii_type": "employee_no",
+      "kind": "no_label",
+      "value": "2019001",
+      "text": "주문번호 2019001 장비가 아직 안 왔어요.",
+      "masked": "주문번호 [EMP_NO] 장비가 아직 안 왔어요."
+    },
+    {
+      "case_id": "neg-serial-03",
+      "variant": "negative/serial",
+      "pii_type": "employee_no",
+      "kind": "no_label",
+      "value": "2024117",
+      "text": "주문번호 2024117 장비가 아직 안 왔어요.",
+      "masked": "주문번호 [EMP_NO] 장비가 아직 안 왔어요."
+    },
+    {
+      "case_id": "neg-serial-06",
+      "variant": "negative/serial",
+      "pii_type": "employee_no",
+      "kind": "no_label",
+      "value": "2025013",
+      "text": "주문번호 2025013 장비가 아직 안 왔어요.",
+      "masked": "주문번호 [EMP_NO] 장비가 아직 안 왔어요."
+    }
+  ]
+}

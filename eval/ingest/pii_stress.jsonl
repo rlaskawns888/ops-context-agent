@@ -1,0 +1,178 @@
+{"case_id": "phone-001", "text": "VPN 접속이 계속 끊깁니다. 연락처 010-1043-3218 로 전화 주세요.", "variant": "phone/hyphen", "labels": [{"pii_type": "phone", "value": "010-1043-3218", "start": 21, "end": 34}]}
+{"case_id": "phone-002", "text": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 010-9600-1338", "variant": "phone/hyphen", "labels": [{"pii_type": "phone", "value": "010-9600-1338", "start": 26, "end": 39}]}
+{"case_id": "phone-003", "text": "자리 비울 때가 많아서요. 급하면 010-0838-6379 로 문자 부탁드립니다.", "variant": "phone/hyphen", "labels": [{"pii_type": "phone", "value": "010-0838-6379", "start": 19, "end": 32}]}
+{"case_id": "phone-004", "text": "VPN 접속이 계속 끊깁니다. 연락처 010-0265-4235 로 전화 주세요.", "variant": "phone/hyphen", "labels": [{"pii_type": "phone", "value": "010-0265-4235", "start": 21, "end": 34}]}
+{"case_id": "phone-005", "text": "프린터 드라이버 설치 문의입니다. 회신은 010 1615 5940 번호로 부탁드려요.", "variant": "phone/space", "labels": [{"pii_type": "phone", "value": "010 1615 5940", "start": 23, "end": 36}]}
+{"case_id": "phone-006", "text": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 010 8161 8495", "variant": "phone/space", "labels": [{"pii_type": "phone", "value": "010 8161 8495", "start": 26, "end": 39}]}
+{"case_id": "phone-007", "text": "프린터 드라이버 설치 문의입니다. 회신은 010 3103 4131 번호로 부탁드려요.", "variant": "phone/space", "labels": [{"pii_type": "phone", "value": "010 3103 4131", "start": 23, "end": 36}]}
+{"case_id": "phone-008", "text": "VPN 접속이 계속 끊깁니다. 연락처 010 4752 5534 로 전화 주세요.", "variant": "phone/space", "labels": [{"pii_type": "phone", "value": "010 4752 5534", "start": 21, "end": 34}]}
+{"case_id": "phone-009", "text": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 010.9283.2764", "variant": "phone/dot", "labels": [{"pii_type": "phone", "value": "010.9283.2764", "start": 26, "end": 39}]}
+{"case_id": "phone-010", "text": "VPN 접속이 계속 끊깁니다. 연락처 010.3503.0564 로 전화 주세요.", "variant": "phone/dot", "labels": [{"pii_type": "phone", "value": "010.3503.0564", "start": 21, "end": 34}]}
+{"case_id": "phone-011", "text": "자리 비울 때가 많아서요. 급하면 010.3953.7672 로 문자 부탁드립니다.", "variant": "phone/dot", "labels": [{"pii_type": "phone", "value": "010.3953.7672", "start": 19, "end": 32}]}
+{"case_id": "phone-012", "text": "프린터 드라이버 설치 문의입니다. 회신은 010.2388.4969 번호로 부탁드려요.", "variant": "phone/dot", "labels": [{"pii_type": "phone", "value": "010.2388.4969", "start": 23, "end": 36}]}
+{"case_id": "phone-013", "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 01053287101 입니다.", "variant": "phone/no_separator", "labels": [{"pii_type": "phone", "value": "01053287101", "start": 30, "end": 41}]}
+{"case_id": "phone-014", "text": "메일 용량 초과 건으로 연락드립니다. 휴대폰: 01026916697", "variant": "phone/no_separator", "labels": [{"pii_type": "phone", "value": "01026916697", "start": 26, "end": 37}]}
+{"case_id": "phone-015", "text": "자리 비울 때가 많아서요. 급하면 01048018451 로 문자 부탁드립니다.", "variant": "phone/no_separator", "labels": [{"pii_type": "phone", "value": "01048018451", "start": 19, "end": 30}]}
+{"case_id": "phone-016", "text": "VPN 접속이 계속 끊깁니다. 연락처 01062704828 로 전화 주세요.", "variant": "phone/no_separator", "labels": [{"pii_type": "phone", "value": "01062704828", "start": 21, "end": 32}]}
+{"case_id": "phone-017", "text": "메일 용량 초과 건으로 연락드립니다. 휴대폰: +82-10-4893-2528", "variant": "phone/intl_plus82", "labels": [{"pii_type": "phone", "value": "+82-10-4893-2528", "start": 26, "end": 42}]}
+{"case_id": "phone-018", "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 +82 10 0957 0154 입니다.", "variant": "phone/intl_plus82", "labels": [{"pii_type": "phone", "value": "+82 10 0957 0154", "start": 30, "end": 46}]}
+{"case_id": "phone-019", "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 +82-10-0391-1718 입니다.", "variant": "phone/intl_plus82", "labels": [{"pii_type": "phone", "value": "+82-10-0391-1718", "start": 30, "end": 46}]}
+{"case_id": "phone-020", "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 +82 10 2782 4896 입니다.", "variant": "phone/intl_plus82", "labels": [{"pii_type": "phone", "value": "+82 10 2782 4896", "start": 30, "end": 46}]}
+{"case_id": "phone-021", "text": "VPN 접속이 계속 끊깁니다. 연락처 (02) 8346-5787 로 전화 주세요.", "variant": "phone/paren_area_code", "labels": [{"pii_type": "phone", "value": "(02) 8346-5787", "start": 21, "end": 35}]}
+{"case_id": "phone-022", "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 (031)331-5098 입니다.", "variant": "phone/paren_area_code", "labels": [{"pii_type": "phone", "value": "(031)331-5098", "start": 30, "end": 43}]}
+{"case_id": "phone-023", "text": "자리 비울 때가 많아서요. 급하면 (032) 9301-0310 로 문자 부탁드립니다.", "variant": "phone/paren_area_code", "labels": [{"pii_type": "phone", "value": "(032) 9301-0310", "start": 19, "end": 34}]}
+{"case_id": "phone-024", "text": "안녕하세요, 비밀번호 초기화 요청드립니다. 제 번호는 (051)183-4738 입니다.", "variant": "phone/paren_area_code", "labels": [{"pii_type": "phone", "value": "(051)183-4738", "start": 30, "end": 43}]}
+{"case_id": "email-001", "text": "Outlook 동기화가 안 돼요. 제 계정은 eunji.kang@opsctx.example 입니다.", "variant": "email/canonical", "labels": [{"pii_type": "email", "value": "eunji.kang@opsctx.example", "start": 25, "end": 50}]}
+{"case_id": "email-002", "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 eunji.kang@opsctx.example 이고 오늘 오전부터 잠겼어요.", "variant": "email/canonical", "labels": [{"pii_type": "email", "value": "eunji.kang@opsctx.example", "start": 27, "end": 52}]}
+{"case_id": "email-003", "text": "공유 폴더 권한 신청합니다. 승인 결과는 seoyeon.park@opsctx.example 로 회신 부탁드립니다.", "variant": "email/canonical", "labels": [{"pii_type": "email", "value": "seoyeon.park@opsctx.example", "start": 23, "end": 50}]}
+{"case_id": "email-004", "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 jiyoung_lee@opsctx.example 이고 오늘 오전부터 잠겼어요.", "variant": "email/canonical", "labels": [{"pii_type": "email", "value": "jiyoung_lee@opsctx.example", "start": 27, "end": 53}]}
+{"case_id": "email-005", "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 YUNA.JUNG@OPSCTX.EXAMPLE 이고 오늘 오전부터 잠겼어요.", "variant": "email/uppercase", "labels": [{"pii_type": "email", "value": "YUNA.JUNG@OPSCTX.EXAMPLE", "start": 27, "end": 51}]}
+{"case_id": "email-006", "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 Taehoon90@opsctx.example 이고 오늘 오전부터 잠겼어요.", "variant": "email/uppercase", "labels": [{"pii_type": "email", "value": "Taehoon90@opsctx.example", "start": 27, "end": 51}]}
+{"case_id": "email-007", "text": "공유 폴더 권한 신청합니다. 승인 결과는 minsu.kim@OpsCtx.Example 로 회신 부탁드립니다.", "variant": "email/uppercase", "labels": [{"pii_type": "email", "value": "minsu.kim@OpsCtx.Example", "start": 23, "end": 47}]}
+{"case_id": "email-008", "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 MINSU.KIM@opsctx.example 이고 오늘 오전부터 잠겼어요.", "variant": "email/uppercase", "labels": [{"pii_type": "email", "value": "MINSU.KIM@opsctx.example", "start": 27, "end": 51}]}
+{"case_id": "email-009", "text": "공유 폴더 권한 신청합니다. 승인 결과는 yuna.jung@mail.opsctx.example 로 회신 부탁드립니다.", "variant": "email/subdomain", "labels": [{"pii_type": "email", "value": "yuna.jung@mail.opsctx.example", "start": 23, "end": 52}]}
+{"case_id": "email-010", "text": "Outlook 동기화가 안 돼요. 제 계정은 seoyeon.park@it.opsctx.example 입니다.", "variant": "email/subdomain", "labels": [{"pii_type": "email", "value": "seoyeon.park@it.opsctx.example", "start": 25, "end": 55}]}
+{"case_id": "email-011", "text": "결재 문서가 안 열립니다. 스크린샷은 seoyeon.park@corp.opsctx.example 에서 보낸 메일에 첨부했습니다.", "variant": "email/subdomain", "labels": [{"pii_type": "email", "value": "seoyeon.park@corp.opsctx.example", "start": 21, "end": 53}]}
+{"case_id": "email-012", "text": "Outlook 동기화가 안 돼요. 제 계정은 eunji.kang@hq.opsctx.example 입니다.", "variant": "email/subdomain", "labels": [{"pii_type": "email", "value": "eunji.kang@hq.opsctx.example", "start": 25, "end": 53}]}
+{"case_id": "email-013", "text": "Outlook 동기화가 안 돼요. 제 계정은 taehoon90+it@opsctx.example 입니다.", "variant": "email/plus_tag", "labels": [{"pii_type": "email", "value": "taehoon90+it@opsctx.example", "start": 25, "end": 52}]}
+{"case_id": "email-014", "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 dohyun-choi+helpdesk@opsctx.example 이고 오늘 오전부터 잠겼어요.", "variant": "email/plus_tag", "labels": [{"pii_type": "email", "value": "dohyun-choi+helpdesk@opsctx.example", "start": 27, "end": 62}]}
+{"case_id": "email-015", "text": "공유 폴더 권한 신청합니다. 승인 결과는 seoyeon.park+noti@opsctx.example 로 회신 부탁드립니다.", "variant": "email/plus_tag", "labels": [{"pii_type": "email", "value": "seoyeon.park+noti@opsctx.example", "start": 23, "end": 55}]}
+{"case_id": "email-016", "text": "결재 문서가 안 열립니다. 스크린샷은 eunji.kang+vpn@opsctx.example 에서 보낸 메일에 첨부했습니다.", "variant": "email/plus_tag", "labels": [{"pii_type": "email", "value": "eunji.kang+vpn@opsctx.example", "start": 21, "end": 50}]}
+{"case_id": "email-017", "text": "공유 폴더 권한 신청합니다. 승인 결과는 <jiyoung_lee@opsctx.example> 로 회신 부탁드립니다.", "variant": "email/angle_brackets", "labels": [{"pii_type": "email", "value": "jiyoung_lee@opsctx.example", "start": 24, "end": 50}]}
+{"case_id": "email-018", "text": "공유 폴더 권한 신청합니다. 승인 결과는 <minsu.kim@opsctx.example> 로 회신 부탁드립니다.", "variant": "email/angle_brackets", "labels": [{"pii_type": "email", "value": "minsu.kim@opsctx.example", "start": 24, "end": 48}]}
+{"case_id": "email-019", "text": "Outlook 동기화가 안 돼요. 제 계정은 <seoyeon.park@opsctx.example> 입니다.", "variant": "email/angle_brackets", "labels": [{"pii_type": "email", "value": "seoyeon.park@opsctx.example", "start": 26, "end": 53}]}
+{"case_id": "email-020", "text": "계정 잠김 해제 요청드립니다. 대상 메일 주소는 <taehoon90@opsctx.example> 이고 오늘 오전부터 잠겼어요.", "variant": "email/angle_brackets", "labels": [{"pii_type": "email", "value": "taehoon90@opsctx.example", "start": 28, "end": 52}]}
+{"case_id": "email-021", "text": "로그 파일은 eunji.kang@opsctx.example로 회신 부탁드려요.", "variant": "email/josa_suffix", "labels": [{"pii_type": "email", "value": "eunji.kang@opsctx.example", "start": 7, "end": 32}]}
+{"case_id": "email-022", "text": "처리 결과는 taehoon90@opsctx.example으로 보내주세요.", "variant": "email/josa_suffix", "labels": [{"pii_type": "email", "value": "taehoon90@opsctx.example", "start": 7, "end": 31}]}
+{"case_id": "email-023", "text": "알림은 hyunwoo@opsctx.example에서 받고 있어요.", "variant": "email/josa_suffix", "labels": [{"pii_type": "email", "value": "hyunwoo@opsctx.example", "start": 4, "end": 26}]}
+{"case_id": "email-024", "text": "알림은 minsu.kim@opsctx.example에서 받고 있어요.", "variant": "email/josa_suffix", "labels": [{"pii_type": "email", "value": "minsu.kim@opsctx.example", "start": 4, "end": 28}]}
+{"case_id": "employee_no-001", "text": "출입카드 재발급 신청합니다. 제 직원번호는 2011949 입니다.", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "2011949", "start": 24, "end": 31}]}
+{"case_id": "employee_no-002", "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 2013434", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "2013434", "start": 27, "end": 34}]}
+{"case_id": "employee_no-003", "text": "ERP 권한 추가 부탁드려요. 본인 확인용 번호 2026159 남깁니다.", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "2026159", "start": 27, "end": 34}]}
+{"case_id": "employee_no-004", "text": "신규 입사자 계정 생성 요청드립니다. 사번 2013223 입니다.", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "2013223", "start": 24, "end": 31}]}
+{"case_id": "employee_no-005", "text": "퇴사자 계정 정리 건입니다. 대상자 1998766 확인 부탁드립니다.", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "1998766", "start": 20, "end": 27}]}
+{"case_id": "employee_no-006", "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 사번: 1998052", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "1998052", "start": 31, "end": 38}]}
+{"case_id": "employee_no-007", "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 사번: 2025515", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "2025515", "start": 31, "end": 38}]}
+{"case_id": "employee_no-008", "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 사번: 2005059", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "2005059", "start": 31, "end": 38}]}
+{"case_id": "employee_no-009", "text": "ERP 권한 추가 부탁드려요. 본인 확인용 번호 사번: 2000872 남깁니다.", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "2000872", "start": 31, "end": 38}]}
+{"case_id": "employee_no-010", "text": "신규 입사자 계정 생성 요청드립니다. 사번 사번: 1999610 입니다.", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "1999610", "start": 28, "end": 35}]}
+{"case_id": "employee_no-011", "text": "신규 입사자 계정 생성 요청드립니다. 사번 사번:2010414 입니다.", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "2010414", "start": 27, "end": 34}]}
+{"case_id": "employee_no-012", "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 사번:2010593", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "2010593", "start": 30, "end": 37}]}
+{"case_id": "employee_no-013", "text": "신규 입사자 계정 생성 요청드립니다. 사번 사번:1997635 입니다.", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "1997635", "start": 27, "end": 34}]}
+{"case_id": "employee_no-014", "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 사번:2021674", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "2021674", "start": 30, "end": 37}]}
+{"case_id": "employee_no-015", "text": "퇴사자 계정 정리 건입니다. 대상자 사번:2015958 확인 부탁드립니다.", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "2015958", "start": 23, "end": 30}]}
+{"case_id": "employee_no-016", "text": "퇴사자 계정 정리 건입니다. 대상자 2008-686 확인 부탁드립니다.", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "2008-686", "start": 20, "end": 28}]}
+{"case_id": "employee_no-017", "text": "출입카드 재발급 신청합니다. 제 직원번호는 2010-272 입니다.", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "2010-272", "start": 24, "end": 32}]}
+{"case_id": "employee_no-018", "text": "퇴사자 계정 정리 건입니다. 대상자 2003-688 확인 부탁드립니다.", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "2003-688", "start": 20, "end": 28}]}
+{"case_id": "employee_no-019", "text": "신규 입사자 계정 생성 요청드립니다. 사번 2024-324 입니다.", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "2024-324", "start": 24, "end": 32}]}
+{"case_id": "employee_no-020", "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 1995-470", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "1995-470", "start": 27, "end": 35}]}
+{"case_id": "employee_no-021", "text": "인사 시스템에서 조회가 안 됩니다. 조회 번호: 2001 076", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "2001 076", "start": 27, "end": 35}]}
+{"case_id": "employee_no-022", "text": "퇴사자 계정 정리 건입니다. 대상자 2008 519 확인 부탁드립니다.", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "2008 519", "start": 20, "end": 28}]}
+{"case_id": "employee_no-023", "text": "퇴사자 계정 정리 건입니다. 대상자 2003 956 확인 부탁드립니다.", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "2003 956", "start": 20, "end": 28}]}
+{"case_id": "employee_no-024", "text": "ERP 권한 추가 부탁드려요. 본인 확인용 번호 1999 901 남깁니다.", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "1999 901", "start": 27, "end": 35}]}
+{"case_id": "employee_no-025", "text": "ERP 권한 추가 부탁드려요. 본인 확인용 번호 2018 292 남깁니다.", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "2018 292", "start": 27, "end": 35}]}
+{"case_id": "internal_ip-001", "text": "공유 프린터 연결이 안 돼요. 프린터 쪽 주소: 172.25.4.171", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "172.25.4.171", "start": 27, "end": 39}]}
+{"case_id": "internal_ip-002", "text": "사내망 접속이 안 됩니다. ipconfig로 보니 172.19.68.68 로 잡혀 있어요.", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "172.19.68.68", "start": 28, "end": 40}]}
+{"case_id": "internal_ip-003", "text": "공유 프린터 연결이 안 돼요. 프린터 쪽 주소: 10.79.139.73", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "10.79.139.73", "start": 27, "end": 39}]}
+{"case_id": "internal_ip-004", "text": "방화벽 예외 등록 부탁드립니다. 출발지 10.175.104.176 기준입니다.", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "10.175.104.176", "start": 22, "end": 36}]}
+{"case_id": "internal_ip-005", "text": "사내망 접속이 안 됩니다. ipconfig로 보니 192.168.250.65 로 잡혀 있어요.", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "192.168.250.65", "start": 28, "end": 42}]}
+{"case_id": "internal_ip-006", "text": "사내망 접속이 안 됩니다. ipconfig로 보니 10.216.141.12:8080 로 잡혀 있어요.", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "10.216.141.12", "start": 28, "end": 41}]}
+{"case_id": "internal_ip-007", "text": "네트워크 드라이브가 끊깁니다. 현재 할당된 주소는 172.20.134.42:3389 입니다.", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "172.20.134.42", "start": 28, "end": 41}]}
+{"case_id": "internal_ip-008", "text": "사내망 접속이 안 됩니다. ipconfig로 보니 192.168.218.144:443 로 잡혀 있어요.", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "192.168.218.144", "start": 28, "end": 43}]}
+{"case_id": "internal_ip-009", "text": "사내망 접속이 안 됩니다. ipconfig로 보니 10.38.76.140:22 로 잡혀 있어요.", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "10.38.76.140", "start": 28, "end": 40}]}
+{"case_id": "internal_ip-010", "text": "사내망 접속이 안 됩니다. ipconfig로 보니 172.20.220.33:5432 로 잡혀 있어요.", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "172.20.220.33", "start": 28, "end": 41}]}
+{"case_id": "internal_ip-011", "text": "방화벽 예외 등록 부탁드립니다. 출발지 172.27.20.231/24 기준입니다.", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "172.27.20.231", "start": 22, "end": 35}]}
+{"case_id": "internal_ip-012", "text": "공유 프린터 연결이 안 돼요. 프린터 쪽 주소: 10.127.52.91/16", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "10.127.52.91", "start": 27, "end": 39}]}
+{"case_id": "internal_ip-013", "text": "원격 데스크톱 연결 요청드립니다. 대상 PC 주소 172.20.121.222/32 입니다.", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "172.20.121.222", "start": 28, "end": 42}]}
+{"case_id": "internal_ip-014", "text": "방화벽 예외 등록 부탁드립니다. 출발지 10.211.12.46/28 기준입니다.", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "10.211.12.46", "start": 22, "end": 34}]}
+{"case_id": "internal_ip-015", "text": "사내망 접속이 안 됩니다. ipconfig로 보니 172.23.136.41/8 로 잡혀 있어요.", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "172.23.136.41", "start": 28, "end": 41}]}
+{"case_id": "internal_ip-016", "text": "원격 데스크톱 연결 요청드립니다. 대상 PC 주소 (172.17.240.57) 입니다.", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "172.17.240.57", "start": 29, "end": 42}]}
+{"case_id": "internal_ip-017", "text": "원격 데스크톱 연결 요청드립니다. 대상 PC 주소 (172.27.156.211) 입니다.", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "172.27.156.211", "start": 29, "end": 43}]}
+{"case_id": "internal_ip-018", "text": "방화벽 예외 등록 부탁드립니다. 출발지 (10.12.98.103) 기준입니다.", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "10.12.98.103", "start": 23, "end": 35}]}
+{"case_id": "internal_ip-019", "text": "공유 프린터 연결이 안 돼요. 프린터 쪽 주소: (172.18.142.90)", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "172.18.142.90", "start": 28, "end": 41}]}
+{"case_id": "internal_ip-020", "text": "방화벽 예외 등록 부탁드립니다. 출발지 (172.26.14.30) 기준입니다.", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "172.26.14.30", "start": 23, "end": 35}]}
+{"case_id": "internal_ip-021", "text": "서버 10.135.19.28로 접속하면 타임아웃 나요.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "10.135.19.28", "start": 3, "end": 15}]}
+{"case_id": "internal_ip-022", "text": "원격 접속은 172.26.223.156에서 시도했습니다.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "172.26.223.156", "start": 7, "end": 21}]}
+{"case_id": "internal_ip-023", "text": "서버 172.22.130.12로 접속하면 타임아웃 나요.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "172.22.130.12", "start": 3, "end": 16}]}
+{"case_id": "internal_ip-024", "text": "원격 접속은 10.100.186.111에서 시도했습니다.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "10.100.186.111", "start": 7, "end": 21}]}
+{"case_id": "internal_ip-025", "text": "192.168.169.160에 핑이 안 갑니다.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "192.168.169.160", "start": 0, "end": 15}]}
+{"case_id": "pc_name-001", "text": "백신 검사에서 경고가 떴어요. 해당 장비: PC-1484656", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-1484656", "start": 24, "end": 34}]}
+{"case_id": "pc_name-002", "text": "원격 지원 요청합니다. 제 컴퓨터 이름은 PC-8236629 입니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-8236629", "start": 23, "end": 33}]}
+{"case_id": "pc_name-003", "text": "자산 반납 처리 부탁드립니다. 반납 장비는 PC-4680443 이고 3층 창고에 두었습니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-4680443", "start": 24, "end": 34}]}
+{"case_id": "pc_name-004", "text": "원격 지원 요청합니다. 제 컴퓨터 이름은 PC-9957773 입니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-9957773", "start": 23, "end": 33}]}
+{"case_id": "pc_name-005", "text": "윈도우 업데이트 후 부팅이 안 됩니다. 장비 이름 PC-7214895 입니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-7214895", "start": 28, "end": 38}]}
+{"case_id": "pc_name-006", "text": "소프트웨어 설치 승인 요청드립니다. 설치 대상 PC-3433200 기준입니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-3433200", "start": 26, "end": 36}]}
+{"case_id": "pc_name-007", "text": "자산 반납 처리 부탁드립니다. 반납 장비는 pc-7917693 이고 3층 창고에 두었습니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-7917693", "start": 24, "end": 34}]}
+{"case_id": "pc_name-008", "text": "소프트웨어 설치 승인 요청드립니다. 설치 대상 pc-7632016 기준입니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-7632016", "start": 26, "end": 36}]}
+{"case_id": "pc_name-009", "text": "자산 반납 처리 부탁드립니다. 반납 장비는 pc-2870831 이고 3층 창고에 두었습니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-2870831", "start": 24, "end": 34}]}
+{"case_id": "pc_name-010", "text": "원격 지원 요청합니다. 제 컴퓨터 이름은 pc-2788957 입니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-2788957", "start": 23, "end": 33}]}
+{"case_id": "pc_name-011", "text": "백신 검사에서 경고가 떴어요. 해당 장비: pc-8687277", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-8687277", "start": 24, "end": 34}]}
+{"case_id": "pc_name-012", "text": "윈도우 업데이트 후 부팅이 안 됩니다. 장비 이름 pc-3487347 입니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-3487347", "start": 28, "end": 38}]}
+{"case_id": "pc_name-013", "text": "라이선스는 PC-4345581으로 등록해 주세요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-4345581", "start": 6, "end": 16}]}
+{"case_id": "pc_name-014", "text": "PC-2362316로 원격 연결 부탁드려요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-2362316", "start": 0, "end": 10}]}
+{"case_id": "pc_name-015", "text": "PC-5876036로 원격 연결 부탁드려요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-5876036", "start": 0, "end": 10}]}
+{"case_id": "pc_name-016", "text": "프로그램을 PC-9096705에 설치해 주세요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-9096705", "start": 6, "end": 16}]}
+{"case_id": "pc_name-017", "text": "라이선스는 PC-6688937으로 등록해 주세요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-6688937", "start": 6, "end": 16}]}
+{"case_id": "pc_name-018", "text": "라이선스는 PC-4670656으로 등록해 주세요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-4670656", "start": 6, "end": 16}]}
+{"case_id": "pc_name-019", "text": "원격 지원 요청합니다. 제 컴퓨터 이름은 \"PC-7298069\" 입니다.", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-7298069", "start": 24, "end": 34}]}
+{"case_id": "pc_name-020", "text": "백신 검사에서 경고가 떴어요. 해당 장비: 'PC-0162720'", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-0162720", "start": 25, "end": 35}]}
+{"case_id": "pc_name-021", "text": "백신 검사에서 경고가 떴어요. 해당 장비: “PC-6537556”", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-6537556", "start": 25, "end": 35}]}
+{"case_id": "pc_name-022", "text": "백신 검사에서 경고가 떴어요. 해당 장비: `PC-6417080`", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-6417080", "start": 25, "end": 35}]}
+{"case_id": "pc_name-023", "text": "원격 지원 요청합니다. 제 컴퓨터 이름은 \"PC-3100330\" 입니다.", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-3100330", "start": 24, "end": 34}]}
+{"case_id": "pc_name-024", "text": "자산 반납 처리 부탁드립니다. 반납 장비는 'PC-2327193' 이고 3층 창고에 두었습니다.", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-2327193", "start": 25, "end": 35}]}
+{"case_id": "neg-error_code-01", "text": "업데이트가 E-102 코드로 실패했습니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "neg-error_code-02", "text": "인쇄하려고 하면 E-4031 에러가 나요.", "variant": "negative/error_code", "labels": []}
+{"case_id": "neg-error_code-03", "text": "인쇄하려고 하면 ERR-2019 에러가 나요.", "variant": "negative/error_code", "labels": []}
+{"case_id": "neg-error_code-04", "text": "로그인할 때 오류코드 AUTH-1001 가 뜹니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "neg-error_code-05", "text": "업데이트가 0x80070005 코드로 실패했습니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "neg-error_code-06", "text": "업데이트가 E-2023001 코드로 실패했습니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "neg-error_code-07", "text": "업데이트가 NET-0420 코드로 실패했습니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "neg-error_code-08", "text": "업데이트가 0x800704CF 코드로 실패했습니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "neg-ticket_no-01", "text": "지난주에 올린 SR-2026-01234 건 진행 상황 궁금합니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "neg-ticket_no-02", "text": "지난주에 올린 SR-20261126-0042 건 진행 상황 궁금합니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "neg-ticket_no-03", "text": "SR-2024117 티켓과 같은 증상입니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "neg-ticket_no-04", "text": "지난주에 올린 INC2023045 건 진행 상황 궁금합니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "neg-ticket_no-05", "text": "참고로 이전 요청 번호는 REQ-000981 입니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "neg-ticket_no-06", "text": "지난주에 올린 SR-1029384 건 진행 상황 궁금합니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "neg-ticket_no-07", "text": "CHG-2025-0007 티켓과 같은 증상입니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "neg-ticket_no-08", "text": "참고로 이전 요청 번호는 SR-2019-0815 입니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "neg-datetime-01", "text": "마지막 정상 접속은 2026-11-26 14:30 였습니다.", "variant": "negative/datetime", "labels": []}
+{"case_id": "neg-datetime-02", "text": "작업 예정 시각이 2026.11.26 맞나요?", "variant": "negative/datetime", "labels": []}
+{"case_id": "neg-datetime-03", "text": "작업 예정 시각이 11/26 09:00 맞나요?", "variant": "negative/datetime", "labels": []}
+{"case_id": "neg-datetime-04", "text": "마지막 정상 접속은 20261126 였습니다.", "variant": "negative/datetime", "labels": []}
+{"case_id": "neg-datetime-05", "text": "증상은 2026년 11월 26일 오후 3시 부터 시작됐어요.", "variant": "negative/datetime", "labels": []}
+{"case_id": "neg-datetime-06", "text": "증상은 14:30:05 부터 시작됐어요.", "variant": "negative/datetime", "labels": []}
+{"case_id": "neg-datetime-07", "text": "마지막 정상 접속은 2025-01-02T08:15:00 였습니다.", "variant": "negative/datetime", "labels": []}
+{"case_id": "neg-datetime-08", "text": "마지막 정상 접속은 2026/11/25 23:59 였습니다.", "variant": "negative/datetime", "labels": []}
+{"case_id": "neg-version-01", "text": "현재 설치된 버전은 1.2.3.4 입니다.", "variant": "negative/version", "labels": []}
+{"case_id": "neg-version-02", "text": "클라이언트 버전 10.0.19045.3693 에서만 발생합니다.", "variant": "negative/version", "labels": []}
+{"case_id": "neg-version-03", "text": "클라이언트 버전 10.4.2.1 에서만 발생합니다.", "variant": "negative/version", "labels": []}
+{"case_id": "neg-version-04", "text": "현재 설치된 버전은 3.12.7 입니다.", "variant": "negative/version", "labels": []}
+{"case_id": "neg-version-05", "text": "VPN 에이전트를 2.0.1.15 로 올린 뒤부터 안 됩니다.", "variant": "negative/version", "labels": []}
+{"case_id": "neg-version-06", "text": "현재 설치된 버전은 10.12.0.8 입니다.", "variant": "negative/version", "labels": []}
+{"case_id": "neg-version-07", "text": "현재 설치된 버전은 6.5.1 입니다.", "variant": "negative/version", "labels": []}
+{"case_id": "neg-version-08", "text": "클라이언트 버전 4.18.2311.2 에서만 발생합니다.", "variant": "negative/version", "labels": []}
+{"case_id": "neg-public_ip-01", "text": "고객사 서버 주소 8.8.8.8 방화벽 오픈 부탁드립니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "neg-public_ip-02", "text": "DNS를 1.1.1.1 로 바꾸면 접속이 됩니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "neg-public_ip-03", "text": "외부 사이트 168.126.63.1 에 연결이 안 돼요.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "neg-public_ip-04", "text": "고객사 서버 주소 203.248.252.2 방화벽 오픈 부탁드립니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "neg-public_ip-05", "text": "외부 사이트 172.15.0.1 에 연결이 안 돼요.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "neg-public_ip-06", "text": "고객사 서버 주소 192.169.1.1 방화벽 오픈 부탁드립니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "neg-public_ip-07", "text": "외부 사이트 11.0.0.1 에 연결이 안 돼요.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "neg-public_ip-08", "text": "DNS를 172.32.0.5 로 바꾸면 접속이 됩니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "neg-amount-01", "text": "지난달 통신비가 1,234,567원 나왔습니다.", "variant": "negative/amount", "labels": []}
+{"case_id": "neg-amount-02", "text": "지난달 통신비가 2,019,500원 나왔습니다.", "variant": "negative/amount", "labels": []}
+{"case_id": "neg-amount-03", "text": "라이선스 갱신 금액이 ₩3,500,000 맞는지 확인 부탁드려요.", "variant": "negative/amount", "labels": []}
+{"case_id": "neg-amount-04", "text": "모니터 구매 비용 20,230,000원 결재 올렸습니다.", "variant": "negative/amount", "labels": []}
+{"case_id": "neg-amount-05", "text": "라이선스 갱신 금액이 2050000원 맞는지 확인 부탁드려요.", "variant": "negative/amount", "labels": []}
+{"case_id": "neg-amount-06", "text": "라이선스 갱신 금액이 45,000원 맞는지 확인 부탁드려요.", "variant": "negative/amount", "labels": []}
+{"case_id": "neg-amount-07", "text": "모니터 구매 비용 1,999,000 결재 올렸습니다.", "variant": "negative/amount", "labels": []}
+{"case_id": "neg-amount-08", "text": "라이선스 갱신 금액이 2,026,000원 맞는지 확인 부탁드려요.", "variant": "negative/amount", "labels": []}
+{"case_id": "neg-serial-01", "text": "주문번호 2019001 장비가 아직 안 왔어요.", "variant": "negative/serial", "labels": []}
+{"case_id": "neg-serial-02", "text": "모니터 시리얼 20231105 교체 요청드립니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "neg-serial-03", "text": "주문번호 2024117 장비가 아직 안 왔어요.", "variant": "negative/serial", "labels": []}
+{"case_id": "neg-serial-04", "text": "모니터 시리얼 000123 교체 요청드립니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "neg-serial-05", "text": "노트북 자산번호 1234567 반납합니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "neg-serial-06", "text": "주문번호 2025013 장비가 아직 안 왔어요.", "variant": "negative/serial", "labels": []}
+{"case_id": "neg-serial-07", "text": "노트북 자산번호 SN2023045 반납합니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "neg-serial-08", "text": "모니터 시리얼 19980712 교체 요청드립니다.", "variant": "negative/serial", "labels": []}

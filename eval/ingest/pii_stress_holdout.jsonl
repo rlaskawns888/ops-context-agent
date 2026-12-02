@@ -1,0 +1,178 @@
+{"case_id": "ho-phone-001", "text": "보안 USB 등록 요청합니다. 통화 가능한 번호: 010-0427-5179", "variant": "phone/hyphen", "labels": [{"pii_type": "phone", "value": "010-0427-5179", "start": 28, "end": 41}]}
+{"case_id": "ho-phone-002", "text": "보안 USB 등록 요청합니다. 통화 가능한 번호: 010-9086-9598", "variant": "phone/hyphen", "labels": [{"pii_type": "phone", "value": "010-9086-9598", "start": 28, "end": 41}]}
+{"case_id": "ho-phone-003", "text": "재택 근무용 보안 토큰이 아직 안 왔어요. 담당자 번호 010-6201-1621 입니다.", "variant": "phone/hyphen", "labels": [{"pii_type": "phone", "value": "010-6201-1621", "start": 31, "end": 44}]}
+{"case_id": "ho-phone-004", "text": "재택 근무용 보안 토큰이 아직 안 왔어요. 담당자 번호 010-8726-9849 입니다.", "variant": "phone/hyphen", "labels": [{"pii_type": "phone", "value": "010-8726-9849", "start": 31, "end": 44}]}
+{"case_id": "ho-phone-005", "text": "모니터가 계속 깜빡거립니다. 외근 중이라 010 6109 0202 로 연락 바랍니다.", "variant": "phone/space", "labels": [{"pii_type": "phone", "value": "010 6109 0202", "start": 23, "end": 36}]}
+{"case_id": "ho-phone-006", "text": "그룹웨어 알림 설정 문의예요. 제 연락처는 010 4189 1901 이고 오후엔 회의가 있습니다.", "variant": "phone/space", "labels": [{"pii_type": "phone", "value": "010 4189 1901", "start": 24, "end": 37}]}
+{"case_id": "ho-phone-007", "text": "모니터가 계속 깜빡거립니다. 외근 중이라 010 7558 7221 로 연락 바랍니다.", "variant": "phone/space", "labels": [{"pii_type": "phone", "value": "010 7558 7221", "start": 23, "end": 36}]}
+{"case_id": "ho-phone-008", "text": "노트북 지급 일정 문의드립니다. 연락은 010 0945 2918 로 주시면 됩니다.", "variant": "phone/space", "labels": [{"pii_type": "phone", "value": "010 0945 2918", "start": 22, "end": 35}]}
+{"case_id": "ho-phone-009", "text": "노트북 지급 일정 문의드립니다. 연락은 010.4756.0769 로 주시면 됩니다.", "variant": "phone/dot", "labels": [{"pii_type": "phone", "value": "010.4756.0769", "start": 22, "end": 35}]}
+{"case_id": "ho-phone-010", "text": "보안 USB 등록 요청합니다. 통화 가능한 번호: 010.5212.9418", "variant": "phone/dot", "labels": [{"pii_type": "phone", "value": "010.5212.9418", "start": 28, "end": 41}]}
+{"case_id": "ho-phone-011", "text": "노트북 지급 일정 문의드립니다. 연락은 010.7902.0112 로 주시면 됩니다.", "variant": "phone/dot", "labels": [{"pii_type": "phone", "value": "010.7902.0112", "start": 22, "end": 35}]}
+{"case_id": "ho-phone-012", "text": "노트북 지급 일정 문의드립니다. 연락은 010.5187.4756 로 주시면 됩니다.", "variant": "phone/dot", "labels": [{"pii_type": "phone", "value": "010.5187.4756", "start": 22, "end": 35}]}
+{"case_id": "ho-phone-013", "text": "그룹웨어 알림 설정 문의예요. 제 연락처는 01001363964 이고 오후엔 회의가 있습니다.", "variant": "phone/no_separator", "labels": [{"pii_type": "phone", "value": "01001363964", "start": 24, "end": 35}]}
+{"case_id": "ho-phone-014", "text": "재택 근무용 보안 토큰이 아직 안 왔어요. 담당자 번호 01096565028 입니다.", "variant": "phone/no_separator", "labels": [{"pii_type": "phone", "value": "01096565028", "start": 31, "end": 42}]}
+{"case_id": "ho-phone-015", "text": "보안 USB 등록 요청합니다. 통화 가능한 번호: 01030343533", "variant": "phone/no_separator", "labels": [{"pii_type": "phone", "value": "01030343533", "start": 28, "end": 39}]}
+{"case_id": "ho-phone-016", "text": "노트북 지급 일정 문의드립니다. 연락은 01063078010 로 주시면 됩니다.", "variant": "phone/no_separator", "labels": [{"pii_type": "phone", "value": "01063078010", "start": 22, "end": 33}]}
+{"case_id": "ho-phone-017", "text": "모니터가 계속 깜빡거립니다. 외근 중이라 +82 10-8988-8195 로 연락 바랍니다.", "variant": "phone/intl_plus82", "labels": [{"pii_type": "phone", "value": "+82 10-8988-8195", "start": 23, "end": 39}]}
+{"case_id": "ho-phone-018", "text": "재택 근무용 보안 토큰이 아직 안 왔어요. 담당자 번호 +821032762301 입니다.", "variant": "phone/intl_plus82", "labels": [{"pii_type": "phone", "value": "+821032762301", "start": 31, "end": 44}]}
+{"case_id": "ho-phone-019", "text": "노트북 지급 일정 문의드립니다. 연락은 +82 10-1996-3661 로 주시면 됩니다.", "variant": "phone/intl_plus82", "labels": [{"pii_type": "phone", "value": "+82 10-1996-3661", "start": 22, "end": 38}]}
+{"case_id": "ho-phone-020", "text": "그룹웨어 알림 설정 문의예요. 제 연락처는 +821026155482 이고 오후엔 회의가 있습니다.", "variant": "phone/intl_plus82", "labels": [{"pii_type": "phone", "value": "+821026155482", "start": 24, "end": 37}]}
+{"case_id": "ho-phone-021", "text": "보안 USB 등록 요청합니다. 통화 가능한 번호: (053) 9233-3014", "variant": "phone/paren_area_code", "labels": [{"pii_type": "phone", "value": "(053) 9233-3014", "start": 28, "end": 43}]}
+{"case_id": "ho-phone-022", "text": "노트북 지급 일정 문의드립니다. 연락은 (062)417-5253 로 주시면 됩니다.", "variant": "phone/paren_area_code", "labels": [{"pii_type": "phone", "value": "(062)417-5253", "start": 22, "end": 35}]}
+{"case_id": "ho-phone-023", "text": "보안 USB 등록 요청합니다. 통화 가능한 번호: (042) 3724-9747", "variant": "phone/paren_area_code", "labels": [{"pii_type": "phone", "value": "(042) 3724-9747", "start": 28, "end": 43}]}
+{"case_id": "ho-phone-024", "text": "그룹웨어 알림 설정 문의예요. 제 연락처는 (064)487-8966 이고 오후엔 회의가 있습니다.", "variant": "phone/paren_area_code", "labels": [{"pii_type": "phone", "value": "(064)487-8966", "start": 24, "end": 37}]}
+{"case_id": "ho-email-001", "text": "메일링 리스트 추가 부탁드립니다. 추가할 주소: sora_han@opsctx.example", "variant": "email/canonical", "labels": [{"pii_type": "email", "value": "sora_han@opsctx.example", "start": 27, "end": 50}]}
+{"case_id": "ho-email-002", "text": "스팸으로 분류된 메일이 있어요. 발신자는 minji-yoon@opsctx.example 이고 내부 직원입니다.", "variant": "email/canonical", "labels": [{"pii_type": "email", "value": "minji-yoon@opsctx.example", "start": 23, "end": 48}]}
+{"case_id": "ho-email-003", "text": "외부 메일 수신이 차단됩니다. 확인할 주소는 jaehyun.oh@opsctx.example 입니다.", "variant": "email/canonical", "labels": [{"pii_type": "email", "value": "jaehyun.oh@opsctx.example", "start": 25, "end": 50}]}
+{"case_id": "ho-email-004", "text": "메일링 리스트 추가 부탁드립니다. 추가할 주소: sora_han@opsctx.example", "variant": "email/canonical", "labels": [{"pii_type": "email", "value": "sora_han@opsctx.example", "start": 27, "end": 50}]}
+{"case_id": "ho-email-005", "text": "메일링 리스트 추가 부탁드립니다. 추가할 주소: KYUNGHO.LIM@OPSCTX.EXAMPLE", "variant": "email/uppercase", "labels": [{"pii_type": "email", "value": "KYUNGHO.LIM@OPSCTX.EXAMPLE", "start": 27, "end": 53}]}
+{"case_id": "ho-email-006", "text": "팀즈 초대가 안 갑니다. 초대 대상 Jaehyun.Oh@opsctx.example 확인 부탁드려요.", "variant": "email/uppercase", "labels": [{"pii_type": "email", "value": "Jaehyun.Oh@opsctx.example", "start": 20, "end": 45}]}
+{"case_id": "ho-email-007", "text": "비밀번호 재설정 링크를 minji-yoon@OpsCtx.Example 로 보내주세요.", "variant": "email/uppercase", "labels": [{"pii_type": "email", "value": "minji-yoon@OpsCtx.Example", "start": 13, "end": 38}]}
+{"case_id": "ho-email-008", "text": "비밀번호 재설정 링크를 DAHYE.SONG@opsctx.example 로 보내주세요.", "variant": "email/uppercase", "labels": [{"pii_type": "email", "value": "DAHYE.SONG@opsctx.example", "start": 13, "end": 38}]}
+{"case_id": "ho-email-009", "text": "외부 메일 수신이 차단됩니다. 확인할 주소는 haneul@dev.opsctx.example 입니다.", "variant": "email/subdomain", "labels": [{"pii_type": "email", "value": "haneul@dev.opsctx.example", "start": 25, "end": 50}]}
+{"case_id": "ho-email-010", "text": "비밀번호 재설정 링크를 jisoo.bae@sales.opsctx.example 로 보내주세요.", "variant": "email/subdomain", "labels": [{"pii_type": "email", "value": "jisoo.bae@sales.opsctx.example", "start": 13, "end": 43}]}
+{"case_id": "ho-email-011", "text": "팀즈 초대가 안 갑니다. 초대 대상 dahye.song@seoul.opsctx.example 확인 부탁드려요.", "variant": "email/subdomain", "labels": [{"pii_type": "email", "value": "dahye.song@seoul.opsctx.example", "start": 20, "end": 51}]}
+{"case_id": "ho-email-012", "text": "메일링 리스트 추가 부탁드립니다. 추가할 주소: dahye.song@vpn.opsctx.example", "variant": "email/subdomain", "labels": [{"pii_type": "email", "value": "dahye.song@vpn.opsctx.example", "start": 27, "end": 56}]}
+{"case_id": "ho-email-013", "text": "팀즈 초대가 안 갑니다. 초대 대상 sora_han+hr@opsctx.example 확인 부탁드려요.", "variant": "email/plus_tag", "labels": [{"pii_type": "email", "value": "sora_han+hr@opsctx.example", "start": 20, "end": 46}]}
+{"case_id": "ho-email-014", "text": "팀즈 초대가 안 갑니다. 초대 대상 jisoo.bae+alert@opsctx.example 확인 부탁드려요.", "variant": "email/plus_tag", "labels": [{"pii_type": "email", "value": "jisoo.bae+alert@opsctx.example", "start": 20, "end": 50}]}
+{"case_id": "ho-email-015", "text": "외부 메일 수신이 차단됩니다. 확인할 주소는 jisoo.bae+ticket@opsctx.example 입니다.", "variant": "email/plus_tag", "labels": [{"pii_type": "email", "value": "jisoo.bae+ticket@opsctx.example", "start": 25, "end": 56}]}
+{"case_id": "ho-email-016", "text": "비밀번호 재설정 링크를 woojin77+backup@opsctx.example 로 보내주세요.", "variant": "email/plus_tag", "labels": [{"pii_type": "email", "value": "woojin77+backup@opsctx.example", "start": 13, "end": 43}]}
+{"case_id": "ho-email-017", "text": "팀즈 초대가 안 갑니다. 초대 대상 <jisoo.bae@opsctx.example> 확인 부탁드려요.", "variant": "email/angle_brackets", "labels": [{"pii_type": "email", "value": "jisoo.bae@opsctx.example", "start": 21, "end": 45}]}
+{"case_id": "ho-email-018", "text": "메일링 리스트 추가 부탁드립니다. 추가할 주소: <kyungho.lim@opsctx.example>", "variant": "email/angle_brackets", "labels": [{"pii_type": "email", "value": "kyungho.lim@opsctx.example", "start": 28, "end": 54}]}
+{"case_id": "ho-email-019", "text": "메일링 리스트 추가 부탁드립니다. 추가할 주소: <dahye.song@opsctx.example>", "variant": "email/angle_brackets", "labels": [{"pii_type": "email", "value": "dahye.song@opsctx.example", "start": 28, "end": 53}]}
+{"case_id": "ho-email-020", "text": "팀즈 초대가 안 갑니다. 초대 대상 <jisoo.bae@opsctx.example> 확인 부탁드려요.", "variant": "email/angle_brackets", "labels": [{"pii_type": "email", "value": "jisoo.bae@opsctx.example", "start": 21, "end": 45}]}
+{"case_id": "ho-email-021", "text": "견적서는 woojin77@opsctx.example로 전달했습니다.", "variant": "email/josa_suffix", "labels": [{"pii_type": "email", "value": "woojin77@opsctx.example", "start": 5, "end": 28}]}
+{"case_id": "ho-email-022", "text": "계정 생성 안내는 haneul@opsctx.example으로 부탁합니다.", "variant": "email/josa_suffix", "labels": [{"pii_type": "email", "value": "haneul@opsctx.example", "start": 10, "end": 31}]}
+{"case_id": "ho-email-023", "text": "공지 메일이 minji-yoon@opsctx.example에는 왜 안 오죠?", "variant": "email/josa_suffix", "labels": [{"pii_type": "email", "value": "minji-yoon@opsctx.example", "start": 7, "end": 32}]}
+{"case_id": "ho-email-024", "text": "견적서는 minji-yoon@opsctx.example로 전달했습니다.", "variant": "email/josa_suffix", "labels": [{"pii_type": "email", "value": "minji-yoon@opsctx.example", "start": 5, "end": 30}]}
+{"case_id": "ho-employee_no-001", "text": "급여 명세서 조회 권한이 없어요. 요청자 2008144 확인 부탁드립니다.", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "2008144", "start": 23, "end": 30}]}
+{"case_id": "ho-employee_no-002", "text": "교육 이수 내역이 누락됐습니다. 수강자 2007268 기준으로 봐주세요.", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "2007268", "start": 22, "end": 29}]}
+{"case_id": "ho-employee_no-003", "text": "2019936 명의로 발급된 인증서를 폐기해 주세요.", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "2019936", "start": 0, "end": 7}]}
+{"case_id": "ho-employee_no-004", "text": "법인카드 사용자 등록 요청드립니다. 임직원번호 2006261 입니다.", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "2006261", "start": 26, "end": 33}]}
+{"case_id": "ho-employee_no-005", "text": "법인카드 사용자 등록 요청드립니다. 임직원번호 2018137 입니다.", "variant": "employee_no/canonical", "labels": [{"pii_type": "employee_no", "value": "2018137", "start": 26, "end": 33}]}
+{"case_id": "ho-employee_no-006", "text": "사번: 2022316 명의로 발급된 인증서를 폐기해 주세요.", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "2022316", "start": 4, "end": 11}]}
+{"case_id": "ho-employee_no-007", "text": "급여 명세서 조회 권한이 없어요. 요청자 사번: 2011098 확인 부탁드립니다.", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "2011098", "start": 27, "end": 34}]}
+{"case_id": "ho-employee_no-008", "text": "교육 이수 내역이 누락됐습니다. 수강자 사번: 2020053 기준으로 봐주세요.", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "2020053", "start": 26, "end": 33}]}
+{"case_id": "ho-employee_no-009", "text": "교육 이수 내역이 누락됐습니다. 수강자 사번: 2023647 기준으로 봐주세요.", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "2023647", "start": 26, "end": 33}]}
+{"case_id": "ho-employee_no-010", "text": "법인카드 사용자 등록 요청드립니다. 임직원번호 사번: 2025556 입니다.", "variant": "employee_no/prefix_colon_space", "labels": [{"pii_type": "employee_no", "value": "2025556", "start": 30, "end": 37}]}
+{"case_id": "ho-employee_no-011", "text": "교육 이수 내역이 누락됐습니다. 수강자 사번:1995692 기준으로 봐주세요.", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "1995692", "start": 25, "end": 32}]}
+{"case_id": "ho-employee_no-012", "text": "법인카드 사용자 등록 요청드립니다. 임직원번호 사번:2025838 입니다.", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "2025838", "start": 29, "end": 36}]}
+{"case_id": "ho-employee_no-013", "text": "급여 명세서 조회 권한이 없어요. 요청자 사번:2013111 확인 부탁드립니다.", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "2013111", "start": 26, "end": 33}]}
+{"case_id": "ho-employee_no-014", "text": "법인카드 사용자 등록 요청드립니다. 임직원번호 사번:2023716 입니다.", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "2023716", "start": 29, "end": 36}]}
+{"case_id": "ho-employee_no-015", "text": "급여 명세서 조회 권한이 없어요. 요청자 사번:2022491 확인 부탁드립니다.", "variant": "employee_no/prefix_colon_tight", "labels": [{"pii_type": "employee_no", "value": "2022491", "start": 26, "end": 33}]}
+{"case_id": "ho-employee_no-016", "text": "법인카드 사용자 등록 요청드립니다. 임직원번호 2006-368 입니다.", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "2006-368", "start": 26, "end": 34}]}
+{"case_id": "ho-employee_no-017", "text": "휴직자 계정 일시 정지 부탁드립니다. 대상 사원번호는 2000-272 입니다.", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "2000-272", "start": 30, "end": 38}]}
+{"case_id": "ho-employee_no-018", "text": "1997-091 명의로 발급된 인증서를 폐기해 주세요.", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "1997-091", "start": 0, "end": 8}]}
+{"case_id": "ho-employee_no-019", "text": "법인카드 사용자 등록 요청드립니다. 임직원번호 2015-190 입니다.", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "2015-190", "start": 26, "end": 34}]}
+{"case_id": "ho-employee_no-020", "text": "휴직자 계정 일시 정지 부탁드립니다. 대상 사원번호는 2017-210 입니다.", "variant": "employee_no/sep_hyphen", "labels": [{"pii_type": "employee_no", "value": "2017-210", "start": 30, "end": 38}]}
+{"case_id": "ho-employee_no-021", "text": "교육 이수 내역이 누락됐습니다. 수강자 2002 425 기준으로 봐주세요.", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "2002 425", "start": 22, "end": 30}]}
+{"case_id": "ho-employee_no-022", "text": "법인카드 사용자 등록 요청드립니다. 임직원번호 1998 012 입니다.", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "1998 012", "start": 26, "end": 34}]}
+{"case_id": "ho-employee_no-023", "text": "법인카드 사용자 등록 요청드립니다. 임직원번호 2009 916 입니다.", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "2009 916", "start": 26, "end": 34}]}
+{"case_id": "ho-employee_no-024", "text": "급여 명세서 조회 권한이 없어요. 요청자 2007 629 확인 부탁드립니다.", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "2007 629", "start": 23, "end": 31}]}
+{"case_id": "ho-employee_no-025", "text": "교육 이수 내역이 누락됐습니다. 수강자 2010 044 기준으로 봐주세요.", "variant": "employee_no/sep_space", "labels": [{"pii_type": "employee_no", "value": "2010 044", "start": 22, "end": 30}]}
+{"case_id": "ho-internal_ip-001", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 10.56.50.78 로 나옵니다.", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "10.56.50.78", "start": 25, "end": 36}]}
+{"case_id": "ho-internal_ip-002", "text": "서버실 장비 점검 요청드립니다. 문제 장비 IP: 10.114.132.72", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "10.114.132.72", "start": 28, "end": 41}]}
+{"case_id": "ho-internal_ip-003", "text": "DHCP 할당이 이상해요. 고정으로 192.168.95.203 쓰고 싶습니다.", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "192.168.95.203", "start": 20, "end": 34}]}
+{"case_id": "ho-internal_ip-004", "text": "보안 관제에서 192.168.164.126 쪽 이상 트래픽 알림이 왔어요.", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "192.168.164.126", "start": 8, "end": 23}]}
+{"case_id": "ho-internal_ip-005", "text": "NAS 접속 권한 요청합니다. NAS 주소는 172.29.168.118 입니다.", "variant": "internal_ip/canonical", "labels": [{"pii_type": "internal_ip", "value": "172.29.168.118", "start": 25, "end": 39}]}
+{"case_id": "ho-internal_ip-006", "text": "서버실 장비 점검 요청드립니다. 문제 장비 IP: 192.168.104.114:1433", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "192.168.104.114", "start": 28, "end": 43}]}
+{"case_id": "ho-internal_ip-007", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 192.168.248.212:8443 로 나옵니다.", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "192.168.248.212", "start": 25, "end": 40}]}
+{"case_id": "ho-internal_ip-008", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 192.168.79.113:3306 로 나옵니다.", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "192.168.79.113", "start": 25, "end": 39}]}
+{"case_id": "ho-internal_ip-009", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 192.168.91.197:53 로 나옵니다.", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "192.168.91.197", "start": 25, "end": 39}]}
+{"case_id": "ho-internal_ip-010", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 10.227.39.119:9000 로 나옵니다.", "variant": "internal_ip/with_port", "labels": [{"pii_type": "internal_ip", "value": "10.227.39.119", "start": 25, "end": 38}]}
+{"case_id": "ho-internal_ip-011", "text": "보안 관제에서 10.10.128.248/25 쪽 이상 트래픽 알림이 왔어요.", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "10.10.128.248", "start": 8, "end": 21}]}
+{"case_id": "ho-internal_ip-012", "text": "서버실 장비 점검 요청드립니다. 문제 장비 IP: 192.168.201.60/20", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "192.168.201.60", "start": 28, "end": 42}]}
+{"case_id": "ho-internal_ip-013", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 10.123.160.94/30 로 나옵니다.", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "10.123.160.94", "start": 25, "end": 38}]}
+{"case_id": "ho-internal_ip-014", "text": "보안 관제에서 172.18.66.3/12 쪽 이상 트래픽 알림이 왔어요.", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "172.18.66.3", "start": 8, "end": 19}]}
+{"case_id": "ho-internal_ip-015", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 192.168.36.168/26 로 나옵니다.", "variant": "internal_ip/cidr", "labels": [{"pii_type": "internal_ip", "value": "192.168.36.168", "start": 25, "end": 39}]}
+{"case_id": "ho-internal_ip-016", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 (172.17.32.52) 로 나옵니다.", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "172.17.32.52", "start": 26, "end": 38}]}
+{"case_id": "ho-internal_ip-017", "text": "보안 관제에서 (192.168.220.208) 쪽 이상 트래픽 알림이 왔어요.", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "192.168.220.208", "start": 9, "end": 24}]}
+{"case_id": "ho-internal_ip-018", "text": "NAS 접속 권한 요청합니다. NAS 주소는 (10.182.164.96) 입니다.", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "10.182.164.96", "start": 26, "end": 39}]}
+{"case_id": "ho-internal_ip-019", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 (192.168.217.140) 로 나옵니다.", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "192.168.217.140", "start": 26, "end": 41}]}
+{"case_id": "ho-internal_ip-020", "text": "사내 위키가 안 열립니다. 제 컴퓨터 주소가 (172.18.14.157) 로 나옵니다.", "variant": "internal_ip/parentheses", "labels": [{"pii_type": "internal_ip", "value": "172.18.14.157", "start": 26, "end": 39}]}
+{"case_id": "ho-internal_ip-021", "text": "백업 서버 10.10.218.70에서 응답이 없어요.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "10.10.218.70", "start": 6, "end": 18}]}
+{"case_id": "ho-internal_ip-022", "text": "백업 서버 192.168.152.7에서 응답이 없어요.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "192.168.152.7", "start": 6, "end": 19}]}
+{"case_id": "ho-internal_ip-023", "text": "로그를 보니 172.25.16.32이 계속 재시도합니다.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "172.25.16.32", "start": 7, "end": 19}]}
+{"case_id": "ho-internal_ip-024", "text": "백업 서버 172.24.160.21에서 응답이 없어요.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "172.24.160.21", "start": 6, "end": 19}]}
+{"case_id": "ho-internal_ip-025", "text": "백업 서버 10.110.63.107에서 응답이 없어요.", "variant": "internal_ip/josa_suffix", "labels": [{"pii_type": "internal_ip", "value": "10.110.63.107", "start": 6, "end": 19}]}
+{"case_id": "ho-pc_name-001", "text": "PC-5974175 장비의 디스크 용량이 부족합니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-5974175", "start": 0, "end": 10}]}
+{"case_id": "ho-pc_name-002", "text": "오피스 정품 인증이 풀렸어요. 대상 컴퓨터: PC-2176672", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-2176672", "start": 25, "end": 35}]}
+{"case_id": "ho-pc_name-003", "text": "드라이브 암호화 해제 요청합니다. 장비명은 PC-9447615 이고 재무팀 소속입니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-9447615", "start": 24, "end": 34}]}
+{"case_id": "ho-pc_name-004", "text": "프린터 기본값 설정 부탁드립니다. 제 자리 장비는 PC-4198878 입니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-4198878", "start": 28, "end": 38}]}
+{"case_id": "ho-pc_name-005", "text": "드라이브 암호화 해제 요청합니다. 장비명은 PC-4660002 이고 재무팀 소속입니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-4660002", "start": 24, "end": 34}]}
+{"case_id": "ho-pc_name-006", "text": "PC-3595289 장비의 디스크 용량이 부족합니다.", "variant": "pc_name/canonical", "labels": [{"pii_type": "pc_name", "value": "PC-3595289", "start": 0, "end": 10}]}
+{"case_id": "ho-pc_name-007", "text": "드라이브 암호화 해제 요청합니다. 장비명은 pc-7690438 이고 재무팀 소속입니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-7690438", "start": 24, "end": 34}]}
+{"case_id": "ho-pc_name-008", "text": "드라이브 암호화 해제 요청합니다. 장비명은 pc-4909820 이고 재무팀 소속입니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-4909820", "start": 24, "end": 34}]}
+{"case_id": "ho-pc_name-009", "text": "모니터 해상도가 이상합니다. 사용 중인 장비 pc-2175423 입니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-2175423", "start": 25, "end": 35}]}
+{"case_id": "ho-pc_name-010", "text": "모니터 해상도가 이상합니다. 사용 중인 장비 pc-1442978 입니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-1442978", "start": 25, "end": 35}]}
+{"case_id": "ho-pc_name-011", "text": "pc-2164892 장비의 디스크 용량이 부족합니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-2164892", "start": 0, "end": 10}]}
+{"case_id": "ho-pc_name-012", "text": "프린터 기본값 설정 부탁드립니다. 제 자리 장비는 pc-5159751 입니다.", "variant": "pc_name/lowercase", "labels": [{"pii_type": "pc_name", "value": "pc-5159751", "start": 28, "end": 38}]}
+{"case_id": "ho-pc_name-013", "text": "프린터를 PC-9112276에 연결해 주세요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-9112276", "start": 5, "end": 15}]}
+{"case_id": "ho-pc_name-014", "text": "프린터를 PC-5406279에 연결해 주세요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-5406279", "start": 5, "end": 15}]}
+{"case_id": "ho-pc_name-015", "text": "PC-5902325에 보안 패치가 안 깔립니다.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-5902325", "start": 0, "end": 10}]}
+{"case_id": "ho-pc_name-016", "text": "PC-8706548으로 자산 이관 부탁합니다.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-8706548", "start": 0, "end": 10}]}
+{"case_id": "ho-pc_name-017", "text": "프린터를 PC-3368986에 연결해 주세요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-3368986", "start": 5, "end": 15}]}
+{"case_id": "ho-pc_name-018", "text": "프린터를 PC-3353714에 연결해 주세요.", "variant": "pc_name/josa_suffix", "labels": [{"pii_type": "pc_name", "value": "PC-3353714", "start": 5, "end": 15}]}
+{"case_id": "ho-pc_name-019", "text": "드라이브 암호화 해제 요청합니다. 장비명은 [PC-1751600] 이고 재무팀 소속입니다.", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-1751600", "start": 25, "end": 35}]}
+{"case_id": "ho-pc_name-020", "text": "‘PC-5340690’ 장비의 디스크 용량이 부족합니다.", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-5340690", "start": 1, "end": 11}]}
+{"case_id": "ho-pc_name-021", "text": "오피스 정품 인증이 풀렸어요. 대상 컴퓨터: 「PC-5007613」", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-5007613", "start": 26, "end": 36}]}
+{"case_id": "ho-pc_name-022", "text": "모니터 해상도가 이상합니다. 사용 중인 장비 (PC-0965183) 입니다.", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-0965183", "start": 26, "end": 36}]}
+{"case_id": "ho-pc_name-023", "text": "[PC-4071357] 장비의 디스크 용량이 부족합니다.", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-4071357", "start": 1, "end": 11}]}
+{"case_id": "ho-pc_name-024", "text": "오피스 정품 인증이 풀렸어요. 대상 컴퓨터: ‘PC-6855164’", "variant": "pc_name/quoted", "labels": [{"pii_type": "pc_name", "value": "PC-6855164", "start": 26, "end": 36}]}
+{"case_id": "ho-neg-error_code-01", "text": "결재 상신하면 E-7710 메시지가 떠요.", "variant": "negative/error_code", "labels": []}
+{"case_id": "ho-neg-error_code-02", "text": "설치 로그에 0xC0000005 가 찍혀 있습니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "ho-neg-error_code-03", "text": "결재 상신하면 ERR-2021 메시지가 떠요.", "variant": "negative/error_code", "labels": []}
+{"case_id": "ho-neg-error_code-04", "text": "결재 상신하면 SVC-3002 메시지가 떠요.", "variant": "negative/error_code", "labels": []}
+{"case_id": "ho-neg-error_code-05", "text": "설치 로그에 E-2024015 가 찍혀 있습니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "ho-neg-error_code-06", "text": "프로그램 실행 시 AUTH-0403 오류가 표시됩니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "ho-neg-error_code-07", "text": "설치 로그에 0x8024402C 가 찍혀 있습니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "ho-neg-error_code-08", "text": "설치 로그에 DRV-1188 가 찍혀 있습니다.", "variant": "negative/error_code", "labels": []}
+{"case_id": "ho-neg-ticket_no-01", "text": "SR-2025-00417 요청 건은 언제 처리되나요?", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "ho-neg-ticket_no-02", "text": "INC2024117 요청 건은 언제 처리되나요?", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "ho-neg-ticket_no-03", "text": "REQ-2020-0310 요청 건은 언제 처리되나요?", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "ho-neg-ticket_no-04", "text": "이전에 접수한 SR-20251201-0007 와 동일한 문제입니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "ho-neg-ticket_no-05", "text": "이전에 접수한 CHG-0001123 와 동일한 문제입니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "ho-neg-ticket_no-06", "text": "PRB-2022-019 요청 건은 언제 처리되나요?", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "ho-neg-ticket_no-07", "text": "이전에 접수한 SR-3345120 와 동일한 문제입니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "ho-neg-ticket_no-08", "text": "이전에 접수한 TASK-2023-0451 와 동일한 문제입니다.", "variant": "negative/ticket_no", "labels": []}
+{"case_id": "ho-neg-datetime-01", "text": "2025-12-03 10:05 이후로 접속이 안 됩니다.", "variant": "negative/datetime", "labels": []}
+{"case_id": "ho-neg-datetime-02", "text": "오류는 2025.12.03 쯤 처음 봤어요.", "variant": "negative/datetime", "labels": []}
+{"case_id": "ho-neg-datetime-03", "text": "오류는 12/03 18:30 쯤 처음 봤어요.", "variant": "negative/datetime", "labels": []}
+{"case_id": "ho-neg-datetime-04", "text": "오류는 20251203 쯤 처음 봤어요.", "variant": "negative/datetime", "labels": []}
+{"case_id": "ho-neg-datetime-05", "text": "오류는 2025년 12월 3일 오전 10시 쯤 처음 봤어요.", "variant": "negative/datetime", "labels": []}
+{"case_id": "ho-neg-datetime-06", "text": "09:45:12 이후로 접속이 안 됩니다.", "variant": "negative/datetime", "labels": []}
+{"case_id": "ho-neg-datetime-07", "text": "점검 시간이 2024-07-15T22:40:00 로 공지됐던데 맞나요?", "variant": "negative/datetime", "labels": []}
+{"case_id": "ho-neg-datetime-08", "text": "오류는 2025/12/31 00:00 쯤 처음 봤어요.", "variant": "negative/datetime", "labels": []}
+{"case_id": "ho-neg-version-01", "text": "패치 버전 10.3.1.2 적용 후 재부팅이 반복됩니다.", "variant": "negative/version", "labels": []}
+{"case_id": "ho-neg-version-02", "text": "패치 버전 10.0.22631.2861 적용 후 재부팅이 반복됩니다.", "variant": "negative/version", "labels": []}
+{"case_id": "ho-neg-version-03", "text": "메신저 5.4.3.2 에서 파일 전송이 안 돼요.", "variant": "negative/version", "labels": []}
+{"case_id": "ho-neg-version-04", "text": "패치 버전 2.7.18 적용 후 재부팅이 반복됩니다.", "variant": "negative/version", "labels": []}
+{"case_id": "ho-neg-version-05", "text": "드라이버를 11.2.0.4 로 롤백해 주세요.", "variant": "negative/version", "labels": []}
+{"case_id": "ho-neg-version-06", "text": "패치 버전 10.20.30.1 적용 후 재부팅이 반복됩니다.", "variant": "negative/version", "labels": []}
+{"case_id": "ho-neg-version-07", "text": "드라이버를 8.0.36 로 롤백해 주세요.", "variant": "negative/version", "labels": []}
+{"case_id": "ho-neg-version-08", "text": "메신저 1.10.4.7 에서 파일 전송이 안 돼요.", "variant": "negative/version", "labels": []}
+{"case_id": "ho-neg-public_ip-01", "text": "협력사 게이트웨이 9.9.9.9 연결이 안 됩니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "ho-neg-public_ip-02", "text": "협력사 게이트웨이 208.67.222.222 연결이 안 됩니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "ho-neg-public_ip-03", "text": "외부 DNS 121.134.50.10 로 질의하면 응답이 옵니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "ho-neg-public_ip-04", "text": "협력사 게이트웨이 172.33.1.1 연결이 안 됩니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "ho-neg-public_ip-05", "text": "협력사 게이트웨이 192.167.10.10 연결이 안 됩니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "ho-neg-public_ip-06", "text": "외부 DNS 100.64.0.1 로 질의하면 응답이 옵니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "ho-neg-public_ip-07", "text": "협력사 게이트웨이 11.22.33.44 연결이 안 됩니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "ho-neg-public_ip-08", "text": "공인 IP 164.124.101.2 화이트리스트 등록 요청드립니다.", "variant": "negative/public_ip", "labels": []}
+{"case_id": "ho-neg-amount-01", "text": "프로젝터 수리비 3,300,000원 청구됐습니다.", "variant": "negative/amount", "labels": []}
+{"case_id": "ho-neg-amount-02", "text": "프로젝터 수리비 2019000원 청구됐습니다.", "variant": "negative/amount", "labels": []}
+{"case_id": "ho-neg-amount-03", "text": "소프트웨어 구독료 ₩1,250,000 품의 올렸어요.", "variant": "negative/amount", "labels": []}
+{"case_id": "ho-neg-amount-04", "text": "출장 중 로밍 요금이 2,024,100원 나왔어요.", "variant": "negative/amount", "labels": []}
+{"case_id": "ho-neg-amount-05", "text": "프로젝터 수리비 880,000원 청구됐습니다.", "variant": "negative/amount", "labels": []}
+{"case_id": "ho-neg-amount-06", "text": "소프트웨어 구독료 2,000,500 품의 올렸어요.", "variant": "negative/amount", "labels": []}
+{"case_id": "ho-neg-amount-07", "text": "프로젝터 수리비 1,980,000원 청구됐습니다.", "variant": "negative/amount", "labels": []}
+{"case_id": "ho-neg-amount-08", "text": "출장 중 로밍 요금이 2031500원 나왔어요.", "variant": "negative/amount", "labels": []}
+{"case_id": "ho-neg-serial-01", "text": "재고번호 2020118 품목 입고 확인 부탁드립니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "ho-neg-serial-02", "text": "송장번호 20240612 배송 조회가 안 됩니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "ho-neg-serial-03", "text": "재고번호 1998004 품목 입고 확인 부탁드립니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "ho-neg-serial-04", "text": "재고번호 SN2022087 품목 입고 확인 부탁드립니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "ho-neg-serial-05", "text": "재고번호 0012345 품목 입고 확인 부탁드립니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "ho-neg-serial-06", "text": "송장번호 2011450 배송 조회가 안 됩니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "ho-neg-serial-07", "text": "송장번호 AS-2019077 배송 조회가 안 됩니다.", "variant": "negative/serial", "labels": []}
+{"case_id": "ho-neg-serial-08", "text": "장비 관리번호 2026-0042 라벨이 떨어졌어요.", "variant": "negative/serial", "labels": []}

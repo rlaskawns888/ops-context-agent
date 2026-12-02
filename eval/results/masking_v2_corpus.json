@@ -1,0 +1,113 @@
+{
+  "version": "v2",
+  "dataset": "corpus",
+  "inputs": {
+    "labels": "data/labels/pii.jsonl",
+    "mask_dir": "data/ingest_out/02_mask"
+  },
+  "recall": {
+    "all": {
+      "value": 1.0,
+      "ok": 642,
+      "total": 642
+    },
+    "phone": {
+      "value": 1.0,
+      "ok": 125,
+      "total": 125
+    },
+    "email": {
+      "value": 1.0,
+      "ok": 120,
+      "total": 120
+    },
+    "employee_no": {
+      "value": 1.0,
+      "ok": 129,
+      "total": 129
+    },
+    "internal_ip": {
+      "value": 1.0,
+      "ok": 134,
+      "total": 134
+    },
+    "pc_name": {
+      "value": 1.0,
+      "ok": 134,
+      "total": 134
+    }
+  },
+  "type_agreement": {
+    "all": {
+      "value": 1.0,
+      "ok": 642,
+      "total": 642
+    },
+    "phone": {
+      "value": 1.0,
+      "ok": 125,
+      "total": 125
+    },
+    "email": {
+      "value": 1.0,
+      "ok": 120,
+      "total": 120
+    },
+    "employee_no": {
+      "value": 1.0,
+      "ok": 129,
+      "total": 129
+    },
+    "internal_ip": {
+      "value": 1.0,
+      "ok": 134,
+      "total": 134
+    },
+    "pc_name": {
+      "value": 1.0,
+      "ok": 134,
+      "total": 134
+    }
+  },
+  "precision": {
+    "all": {
+      "value": 1.0,
+      "ok": 642,
+      "total": 642
+    },
+    "phone": {
+      "value": 1.0,
+      "ok": 125,
+      "total": 125
+    },
+    "email": {
+      "value": 1.0,
+      "ok": 120,
+      "total": 120
+    },
+    "employee_no": {
+      "value": 1.0,
+      "ok": 129,
+      "total": 129
+    },
+    "internal_ip": {
+      "value": 1.0,
+      "ok": 134,
+      "total": 134
+    },
+    "pc_name": {
+      "value": 1.0,
+      "ok": 134,
+      "total": 134
+    }
+  },
+  "counts": {
+    "labels": 642,
+    "mask_log": 642,
+    "false_negatives": 0,
+    "false_positives": 0
+  },
+  "fn_samples": {},
+  "fp_samples": {},
+  "type_mismatch_samples": []
+}
