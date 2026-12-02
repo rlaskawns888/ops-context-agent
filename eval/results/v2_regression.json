@@ -1,0 +1,1977 @@
+{
+  "inputs": {
+    "v1": "data/ingest_out/05_extract_v1",
+    "v2": "data/ingest_out/05_extract"
+  },
+  "summary": {
+    "valid_from": {
+      "v1_agree_v2_disagree": 4,
+      "by_category": {
+        "a_v2_null_korean_date_in_text": 3,
+        "b_v2_other_date": 1
+      },
+      "v2_date_is_doc_header_date": 1,
+      "v1_agree_v2_policy_unmatched": 9,
+      "gold_policy_transitions_v1_to_v2": {
+        "agree->agree": 22,
+        "agree->disagree": 4,
+        "agree->unmatched": 9,
+        "disagree->disagree": 7,
+        "disagree->unmatched": 2,
+        "unmatched->agree": 3,
+        "unmatched->disagree": 8,
+        "unmatched->unmatched": 22
+      }
+    },
+    "missing_governs": {
+      "total": 21,
+      "by_cause": {
+        "no_policy_relation_emitted": 20,
+        "governs_dropped_by_validator": 1
+      },
+      "in_supersedes_pair_doc": 14,
+      "supersedes_pred_vs_gold_role": {
+        "same": 12,
+        "pred=new,gold=old": 1,
+        "pred=old,gold=new": 1
+      },
+      "in_v1": {
+        "v1_same_content_only": 8,
+        "v2_only": 8,
+        "v1_same_name": 5
+      },
+      "v1_had_governs": {
+        "True": 9,
+        "None": 8,
+        "False": 4
+      },
+      "supersedes_pred_doc": {
+        "old": 8,
+        "none": 7,
+        "new": 6
+      },
+      "supersedes_gold": {
+        "old": 11,
+        "new": 7,
+        "none": 3
+      },
+      "gold_permission_entity_in_chunk": {
+        "True": 21
+      },
+      "any_permission_entity_in_chunk": {
+        "True": 21
+      }
+    },
+    "solution": {
+      "v1_tp_v2_fn": 5,
+      "by_cause": {
+        "v2_same_solution_other_evidence": 4,
+        "v2_dropped_by_validator": 1
+      }
+    },
+    "evidence_drops": {
+      "total": 18,
+      "solution_related": 2,
+      "by_type": {
+        "entity:System": 3,
+        "policy:policy": 2,
+        "relation:DEPENDS_ON": 2,
+        "entity:Team": 2,
+        "entity:Error": 1,
+        "relation:OCCURS_IN": 1,
+        "relation:GOVERNS": 1,
+        "relation:APPLIES_TO": 1,
+        "relation:RESOLVED_BY": 1,
+        "entity:UserGroup": 1,
+        "entity:Solution": 1,
+        "relation:OWNED_BY": 1,
+        "entity:Policy": 1
+      },
+      "by_subreason": {
+        "speaker_prefix_added": 8,
+        "minor_word_edit": 6,
+        "punct_or_space_diff": 4
+      },
+      "solution_by_subreason": {
+        "minor_word_edit": 1,
+        "speaker_prefix_added": 1
+      }
+    }
+  },
+  "valid_from_regressions": [
+    {
+      "doc_id": "GD-002",
+      "gold_id": "K003",
+      "policy_name": "외주 운영DB 쓰기 금지",
+      "policy_key": [
+        "외주",
+        "운영dbwrite",
+        "DENY"
+      ],
+      "gold_valid_from": null,
+      "gold_evidence": "외주 인력에게는 어떤 경우에도 운영DB 쓰기 권한을 부여하지 않습니다.",
+      "v1_valid_from": null,
+      "v2_valid_from": "2026-11-11",
+      "v2_date_is_doc_header_date": true,
+      "v2_policies": [
+        {
+          "chunk_id": "GD-002#0",
+          "name": "운영DB 쓰기 금지 (2026-11-11)",
+          "valid_from": "2026-11-11",
+          "valid_to": null,
+          "evidence": "외주 인력에게는 어떤 경우에도 운영DB 쓰기 권한을 부여하지 않습니다."
+        }
+      ],
+      "gold_date_sentences": [],
+      "other_date_sentences": [
+        {
+          "chunk_id": "GD-002#0",
+          "sentence": "[guide | 2026-11-11 | 외주 인력 운영DB 쓰기 권한 안내] > 개요 / 적용 기준 / 운영 원칙 / 문의처"
+        }
+      ],
+      "category": "b_v2_other_date"
+    },
+    {
+      "doc_id": "GD-029",
+      "gold_id": "K046",
+      "policy_name": "EDR 예외 사전 승인 필요 (2026-01-01)",
+      "policy_key": [
+        "정규직",
+        "edr예외등록",
+        "REQUIRE_APPROVAL"
+      ],
+      "gold_valid_from": "2026-01-01",
+      "gold_evidence": "2026년 1월 1일부터 정규직이 EDR 예외를 등록하려면 보안팀 사전 승인이 필요합니다.",
+      "v1_valid_from": "2026-01-01",
+      "v2_valid_from": null,
+      "v2_date_is_doc_header_date": false,
+      "v2_policies": [
+        {
+          "chunk_id": "GD-029#1",
+          "name": "EDR 예외 등록 사전 승인 정책",
+          "valid_from": null,
+          "valid_to": null,
+          "evidence": "정규직이 EDR 예외 등록이 필요한 경우, 사전에 보안운영팀 승인을 요청합니다."
+        }
+      ],
+      "gold_date_sentences": [
+        {
+          "chunk_id": "GD-029#0",
+          "forms": [
+            "korean_year_only"
+          ],
+          "sentence": "이 문서는 2026년 개정 이후 기준의 EDR 예외 등록 정책을 안내합니다."
+        },
+        {
+          "chunk_id": "GD-029#0",
+          "forms": [
+            "korean"
+          ],
+          "sentence": "2026년 1월 1일부터 정규직이 EDR 예외를 등록하려면 보안팀 사전 승인이 필요합니다."
+        },
+        {
+          "chunk_id": "GD-029#0",
+          "forms": [
+            "korean_year_only"
+          ],
+          "sentence": "기존 EDR 예외 금지 규정은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다."
+        }
+      ],
+      "other_date_sentences": [
+        {
+          "chunk_id": "GD-029#0",
+          "sentence": "[guide | 2026-07-10 | EDR 예외 등록 사전 승인 정책 안내] > 개요 / 적용 기준"
+        },
+        {
+          "chunk_id": "GD-029#1",
+          "sentence": "[guide | 2026-07-10 | EDR 예외 등록 사전 승인 정책 안내] > 절차 / 문의처 / 참고"
+        }
+      ],
+      "category": "a_v2_null_korean_date_in_text"
+    },
+    {
+      "doc_id": "GD-032",
+      "gold_id": "K049",
+      "policy_name": "형상관리 쓰기 사전 승인 필요 (2026-01-01)",
+      "policy_key": [
+        "시스템관리자",
+        "형상관리write",
+        "REQUIRE_APPROVAL"
+      ],
+      "gold_valid_from": "2026-01-01",
+      "gold_evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다.",
+      "v1_valid_from": "2026-01-01",
+      "v2_valid_from": null,
+      "v2_date_is_doc_header_date": false,
+      "v2_policies": [
+        {
+          "chunk_id": "GD-032#1",
+          "name": "형상관리 쓰기 사전 승인 정책",
+          "valid_from": null,
+          "valid_to": null,
+          "evidence": "형상관리 저장소에 대한 쓰기 작업은 개발플랫폼팀의 승인을 받은 이후에 진행합니다."
+        }
+      ],
+      "gold_date_sentences": [
+        {
+          "chunk_id": "GD-032#0",
+          "forms": [
+            "numeric"
+          ],
+          "sentence": "본 문서는 2026-01-01부터 적용되는 형상관리 쓰기 사전 승인 정책을 안내합니다."
+        },
+        {
+          "chunk_id": "GD-032#0",
+          "forms": [
+            "korean"
+          ],
+          "sentence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다."
+        },
+        {
+          "chunk_id": "GD-032#0",
+          "forms": [
+            "korean_year_only"
+          ],
+          "sentence": "시스템 관리자의 형상관리 쓰기는 2025년에는 허용이었고 2026년부터 사전 승인으로 바뀝니다."
+        }
+      ],
+      "other_date_sentences": [
+        {
+          "chunk_id": "GD-032#0",
+          "sentence": "[guide | 2026-07-14 | 형상관리 쓰기 사전 승인 정책 안내] > 개요"
+        },
+        {
+          "chunk_id": "GD-032#1",
+          "sentence": "[guide | 2026-07-14 | 형상관리 쓰기 사전 승인 정책 안내] > 적용 대상 / 운영 기준 / 문의처"
+        }
+      ],
+      "category": "a_v2_null_korean_date_in_text"
+    },
+    {
+      "doc_id": "MN-006",
+      "gold_id": "K041",
+      "policy_name": "개발DB 읽기 차단 (2025-01-01)",
+      "policy_key": [
+        "외주",
+        "개발dbread",
+        "DENY"
+      ],
+      "gold_valid_from": "2025-01-01",
+      "gold_evidence": "2025년에는 외주 인력의 개발DB 조회가 금지되어 있었습니다.",
+      "v1_valid_from": "2025-01-01",
+      "v2_valid_from": null,
+      "v2_date_is_doc_header_date": false,
+      "v2_policies": [
+        {
+          "chunk_id": "MN-006#0",
+          "name": "외주 인력 개발DB READ 금지",
+          "valid_from": null,
+          "valid_to": null,
+          "evidence": "외주 인력에게는 개발DB READ 조회 권한을 부여하지 않기로 했다."
+        }
+      ],
+      "gold_date_sentences": [
+        {
+          "chunk_id": "MN-006#0",
+          "forms": [
+            "korean_year_only"
+          ],
+          "sentence": "- 2025년 외주 인력 조회 제한 안내"
+        },
+        {
+          "chunk_id": "MN-006#0",
+          "forms": [
+            "korean_year_only"
+          ],
+          "sentence": "이영희는 외주 인력의 조회 가능 여부를 다시 확인했고, 참석자들은 2025년 기준 적용 내용을 기준으로 정리했다."
+        },
+        {
+          "chunk_id": "MN-006#0",
+          "forms": [
+            "korean_year_only"
+          ],
+          "sentence": "2025년에는 외주 인력의 개발DB 조회가 금지되어 있었습니다.라고 공유하며 현행 안내와 혼동하지 않도록 설명했다."
+        },
+        {
+          "chunk_id": "MN-006#0",
+          "forms": [
+            "korean_year_only"
+          ],
+          "sentence": "- 2025년 적용 기준으로 외주 인력의 개발DB 조회 제한 사항을 유지 안내하기로 했다."
+        }
+      ],
+      "other_date_sentences": [
+        {
+          "chunk_id": "MN-006#0",
+          "sentence": "(기한: 2025-05-02)"
+        },
+        {
+          "chunk_id": "MN-006#0",
+          "sentence": "(기한: 2025-05-02)"
+        },
+        {
+          "chunk_id": "MN-006#0",
+          "sentence": "(기한: 2025-05-03)"
+        }
+      ],
+      "category": "a_v2_null_korean_date_in_text"
+    }
+  ],
+  "valid_from_v2_unmatched": [
+    {
+      "doc_id": "GD-003",
+      "gold_id": "K004",
+      "policy_name": "해외 VPN 접속 승인 필요 (2026-01-01)",
+      "policy_key": [
+        "정규직",
+        "vpn해외접속",
+        "REQUIRE_APPROVAL"
+      ],
+      "gold_valid_from": "2026-01-01",
+      "gold_evidence": "2026년 1월 1일부터 해외에서 VPN에 접속하려면 출국 전에 보안 담당자의 승인을 받아야 합니다.",
+      "v1_valid_from": "2026-01-01"
+    },
+    {
+      "doc_id": "GD-017",
+      "gold_id": "K032",
+      "policy_name": "신규 입사자 AD 관리자 금지",
+      "policy_key": [
+        "신규입사자",
+        "ad관리자",
+        "DENY"
+      ],
+      "gold_valid_from": null,
+      "gold_evidence": "신규 입사자에게는 AD 관리자 권한을 부여하지 않습니다.",
+      "v1_valid_from": null
+    },
+    {
+      "doc_id": "GD-020",
+      "gold_id": "K036",
+      "policy_name": "임원 메일 외부발송 사전승인",
+      "policy_key": [
+        "임원",
+        "메일외부발송",
+        "REQUIRE_APPROVAL"
+      ],
+      "gold_valid_from": null,
+      "gold_evidence": "임원의 메일 외부발송은 보안운영팀 승인 후에만 허용합니다.",
+      "v1_valid_from": null
+    },
+    {
+      "doc_id": "GD-023",
+      "gold_id": "K040",
+      "policy_name": "대용량첨부 금지 (2025-07-01)",
+      "policy_key": [
+        "신규입사자",
+        "메일대용량첨부",
+        "DENY"
+      ],
+      "gold_valid_from": "2025-07-01",
+      "gold_evidence": "2025년 7월 1일부터는 신규 입사자의 메일 대용량첨부가 금지됩니다.",
+      "v1_valid_from": "2025-07-01"
+    },
+    {
+      "doc_id": "GD-028",
+      "gold_id": "K045",
+      "policy_name": "운영계 배포 사전 승인 필요 (2026-01-01)",
+      "policy_key": [
+        "임원",
+        "운영계배포",
+        "REQUIRE_APPROVAL"
+      ],
+      "gold_valid_from": "2026-01-01",
+      "gold_evidence": "2026년 1월 1일부터 임원이 운영계 배포를 하려면 배포 전 승인을 받아야 합니다.",
+      "v1_valid_from": "2026-01-01"
+    },
+    {
+      "doc_id": "GD-031",
+      "gold_id": "K048",
+      "policy_name": "외주 DRM 해제 사전 승인 필요 (2026-01-01)",
+      "policy_key": [
+        "외주",
+        "drm해제",
+        "REQUIRE_APPROVAL"
+      ],
+      "gold_valid_from": "2026-01-01",
+      "gold_evidence": "2026년 1월 1일부터 외주가 DRM 해제를 사용하려면 문서 소유부서와 보안운영팀 승인을 모두 받아야 합니다.",
+      "v1_valid_from": "2026-01-01"
+    },
+    {
+      "doc_id": "MN-008",
+      "gold_id": "K043",
+      "policy_name": "외주 개발DB 쓰기 금지 (2025-01-01)",
+      "policy_key": [
+        "외주",
+        "개발dbwrite",
+        "DENY"
+      ],
+      "gold_valid_from": "2025-01-01",
+      "gold_evidence": "2025년 1월 1일부터 외주 인력은 개발DB 쓰기 권한을 가질 수 없습니다.",
+      "v1_valid_from": "2025-01-01"
+    },
+    {
+      "doc_id": "MN-011",
+      "gold_id": "K047",
+      "policy_name": "신규 입사자 EDR 예외 금지 (2025-01-01)",
+      "policy_key": [
+        "신규입사자",
+        "edr예외등록",
+        "DENY"
+      ],
+      "gold_valid_from": "2025-01-01",
+      "gold_evidence": "2025년 1월 1일부터 신규 입사자는 EDR 예외를 신청할 수 없었습니다.",
+      "v1_valid_from": "2025-01-01"
+    },
+    {
+      "doc_id": "SL-0020",
+      "gold_id": "K037",
+      "policy_name": "신규 입사자 형상관리 쓰기 금지",
+      "policy_key": [
+        "신규입사자",
+        "형상관리write",
+        "DENY"
+      ],
+      "gold_valid_from": null,
+      "gold_evidence": "신규 입사자는 형상관리 쓰기 권한을 가질 수 없습니다.",
+      "v1_valid_from": null
+    }
+  ],
+  "missing_governs": [
+    {
+      "doc_id": "GD-003",
+      "chunk_id": "GD-003#0",
+      "policy_name": "해외 VPN 접속 승인 필요 (2026-01-01)",
+      "subject_group": "정규직",
+      "system_name": "VPN",
+      "level": "READ",
+      "effect": "REQUIRE_APPROVAL",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "evidence": "2026년 1월 1일부터 해외에서 VPN에 접속하려면 출국 전에 보안 담당자의 승인을 받아야 합니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": true,
+        "same_content": true,
+        "v1_had_governs": true
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "new"
+        ],
+        "pred_doc": [
+          "new"
+        ],
+        "gold": [
+          "new"
+        ],
+        "gold_valid_to": [
+          null
+        ]
+      },
+      "gold_policies": [
+        "해외 VPN 접속 승인 필요 (2026-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "해외 VPN 접속"
+        ],
+        "gold_permissions": [
+          "vpn해외접속"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-003",
+      "chunk_id": "GD-003#0",
+      "policy_name": "해외 VPN 접속 자유 허용 (이전)",
+      "subject_group": "정규직",
+      "system_name": "VPN",
+      "level": "READ",
+      "effect": "ALLOW",
+      "valid_from": null,
+      "valid_to": "2025-12-31",
+      "evidence": "해외 VPN 접속을 자유롭게 허용하던 기존 규정은 2025년 12월 31일로 폐지되고 사전 승인제로 바뀝니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": true,
+        "v1_had_governs": false
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "old"
+        ],
+        "pred_doc": [
+          "old"
+        ],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "해외 VPN 접속 허용 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "해외 VPN 접속"
+        ],
+        "gold_permissions": [
+          "vpn해외접속"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-020",
+      "chunk_id": "GD-020#0",
+      "policy_name": "임원 메일 외부발송 사전 승인",
+      "subject_group": "임원",
+      "system_name": "메일",
+      "level": "WRITE",
+      "effect": "REQUIRE_APPROVAL",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence": "임원의 메일 외부발송은 보안운영팀 승인 후에만 허용합니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": true,
+        "v1_had_governs": true
+      },
+      "supersedes": {
+        "pred_chunk": [],
+        "pred_doc": [],
+        "gold": [],
+        "gold_valid_to": [
+          null
+        ]
+      },
+      "gold_policies": [
+        "임원 메일 외부발송 사전승인"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "메일 외부발송"
+        ],
+        "gold_permissions": [
+          "메일외부발송"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": true
+      }
+    },
+    {
+      "doc_id": "GD-023",
+      "chunk_id": "GD-023#0",
+      "policy_name": "신규 입사자 메일 대용량첨부 허용 (2025-06-30)",
+      "subject_group": "신규 입사자",
+      "system_name": "메일",
+      "level": "WRITE",
+      "effect": "ALLOW",
+      "valid_from": null,
+      "valid_to": "2025-06-30",
+      "evidence": "신규 입사자의 메일 대용량첨부는 2025년 6월 30일 이후 허용에서 금지로 바뀝니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": false,
+      "dropped_policy_entity": [
+        {
+          "reason": "invalid_period",
+          "detail": "Policy: Value error, valid_from은 valid_to보다 늦을 수 없습니다"
+        }
+      ],
+      "dropped_policy_relations": [
+        {
+          "relation_type": "SUPERSEDES",
+          "reason": "relation_endpoint_missing",
+          "detail": "source (Policy, '신규 입사자 메일 대용량첨부 허용 (2025-06-30)') 가 entities에 없음"
+        }
+      ],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": false,
+        "v1_had_governs": null
+      },
+      "supersedes": {
+        "pred_chunk": [],
+        "pred_doc": [],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-06-30"
+        ]
+      },
+      "gold_policies": [
+        "대용량첨부 허용 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "메일 대용량첨부"
+        ],
+        "gold_permissions": [
+          "메일대용량첨부"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-023",
+      "chunk_id": "GD-023#0",
+      "policy_name": "신규 입사자 메일 대용량첨부 금지 (2025-07-01)",
+      "subject_group": "신규 입사자",
+      "system_name": "메일",
+      "level": "WRITE",
+      "effect": "DENY",
+      "valid_from": "2025-07-01",
+      "valid_to": null,
+      "evidence": "2025년 7월 1일부터는 신규 입사자의 메일 대용량첨부가 금지됩니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": true,
+        "same_content": true,
+        "v1_had_governs": true
+      },
+      "supersedes": {
+        "pred_chunk": [],
+        "pred_doc": [],
+        "gold": [
+          "new"
+        ],
+        "gold_valid_to": [
+          null
+        ]
+      },
+      "gold_policies": [
+        "대용량첨부 금지 (2025-07-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "메일 대용량첨부"
+        ],
+        "gold_permissions": [
+          "메일대용량첨부"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-024",
+      "chunk_id": "GD-024#0",
+      "policy_name": "개발DB 읽기 차단 정책",
+      "subject_group": "외주",
+      "system_name": "개발DB",
+      "level": "READ",
+      "effect": "DENY",
+      "valid_from": null,
+      "valid_to": "2025-12-31",
+      "evidence": "외주의 개발DB 조회 규정은 2025년 말까지 차단이었고 2026년부터 허용으로 바뀝니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [
+        "개발DB 읽기 허용 정책"
+      ],
+      "in_v1": {
+        "same_name": true,
+        "same_content": true,
+        "v1_had_governs": false
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "old"
+        ],
+        "pred_doc": [
+          "old"
+        ],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "개발DB 읽기 차단 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "개발DB READ"
+        ],
+        "gold_permissions": [
+          "개발dbread"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-025",
+      "chunk_id": "GD-025#0",
+      "policy_name": "백신 예외 유지 (2025-01-01)",
+      "subject_group": "임원",
+      "system_name": "백신",
+      "level": "ADMIN",
+      "effect": "ALLOW",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "evidence": "임원의 백신 검사 예외는 2025년 말까지 유지 방식이었고 2026년부터 사전 승인 방식으로 바뀝니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [
+        "백신 예외 사전승인 (2026-01-01)"
+      ],
+      "in_v1": {
+        "same_name": false,
+        "same_content": false,
+        "v1_had_governs": null
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "old"
+        ],
+        "pred_doc": [
+          "old"
+        ],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "백신 예외 유지 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "백신 검사 예외"
+        ],
+        "gold_permissions": [
+          "백신검사예외"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-026",
+      "chunk_id": "GD-026#1",
+      "policy_name": "외주 개발DB 쓰기 사전 승인 필요 (2026-05-28)",
+      "subject_group": "외주",
+      "system_name": "개발DB",
+      "level": "WRITE",
+      "effect": "REQUIRE_APPROVAL",
+      "valid_from": "2026-05-28",
+      "valid_to": null,
+      "evidence": "해당 정책은 개발DB WRITE 권한에 대해 사전 승인을 요구합니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": true,
+        "v1_had_governs": true
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "new"
+        ],
+        "pred_doc": [
+          "new"
+        ],
+        "gold": [
+          "new"
+        ],
+        "gold_valid_to": [
+          null
+        ]
+      },
+      "gold_policies": [
+        "외주 개발DB 쓰기 사전 승인 필요 (2026-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "개발DB WRITE"
+        ],
+        "gold_permissions": [
+          "개발dbwrite"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-026",
+      "chunk_id": "GD-026#1",
+      "policy_name": "외주 개발DB 쓰기 금지 (이전)",
+      "subject_group": "외주",
+      "system_name": "개발DB",
+      "level": "WRITE",
+      "effect": "DENY",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence": "이 문서는 기존 외주 개발DB 쓰기 금지 규정을 대체합니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": false,
+        "v1_had_governs": null
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "old"
+        ],
+        "pred_doc": [
+          "old"
+        ],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "외주 개발DB 쓰기 금지 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "개발DB WRITE"
+        ],
+        "gold_permissions": [
+          "개발dbwrite"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-028",
+      "chunk_id": "GD-028#1",
+      "policy_name": "임원 운영계 배포 사전 승인 정책 (2026-01-01)",
+      "subject_group": "임원",
+      "system_name": "배포시스템",
+      "level": "WRITE",
+      "effect": "REQUIRE_APPROVAL",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "evidence": "2026년 1월 1일부터 임원이 운영계 배포를 하려면 배포 전 승인을 받아야 합니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": true,
+        "v1_had_governs": true
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "new"
+        ],
+        "pred_doc": [
+          "new"
+        ],
+        "gold": [
+          "new"
+        ],
+        "gold_valid_to": [
+          null
+        ]
+      },
+      "gold_policies": [
+        "운영계 배포 사전 승인 필요 (2026-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "운영계 배포"
+        ],
+        "gold_permissions": [
+          "운영계배포"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-028",
+      "chunk_id": "GD-028#1",
+      "policy_name": "임원 운영계 배포 허용 규정 (이전)",
+      "subject_group": "임원",
+      "system_name": "배포시스템",
+      "level": "WRITE",
+      "effect": "ALLOW",
+      "valid_from": null,
+      "valid_to": "2025-12-31",
+      "evidence": "운영계 배포 허용 규정은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": false,
+        "v1_had_governs": null
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "old"
+        ],
+        "pred_doc": [
+          "old"
+        ],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "운영계 배포 허용 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "운영계 배포"
+        ],
+        "gold_permissions": [
+          "운영계배포"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-029",
+      "chunk_id": "GD-029#0",
+      "policy_name": "EDR 예외 사전 승인 정책 (2026-01-01)",
+      "subject_group": "정규직",
+      "system_name": "EDR",
+      "level": "WRITE",
+      "effect": "REQUIRE_APPROVAL",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "evidence": "2026년 1월 1일부터 정규직이 EDR 예외를 등록하려면 보안팀 사전 승인이 필요합니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": true,
+        "v1_had_governs": true
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "new"
+        ],
+        "pred_doc": [
+          "new"
+        ],
+        "gold": [
+          "new"
+        ],
+        "gold_valid_to": [
+          null
+        ]
+      },
+      "gold_policies": [
+        "EDR 예외 사전 승인 필요 (2026-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "EDR 예외 등록"
+        ],
+        "gold_permissions": [
+          "edr예외등록"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-029",
+      "chunk_id": "GD-029#0",
+      "policy_name": "EDR 예외 금지 규정 (2025-12-31)",
+      "subject_group": "정규직",
+      "system_name": "EDR",
+      "level": "WRITE",
+      "effect": "DENY",
+      "valid_from": null,
+      "valid_to": "2025-12-31",
+      "evidence": "기존 EDR 예외 금지 규정은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": false,
+        "v1_had_governs": null
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "old"
+        ],
+        "pred_doc": [
+          "old"
+        ],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "EDR 예외 금지 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "EDR 예외 등록"
+        ],
+        "gold_permissions": [
+          "edr예외등록"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-031",
+      "chunk_id": "GD-031#0",
+      "policy_name": "외주 DRM 해제 금지 (2025)",
+      "subject_group": "외주",
+      "system_name": "DRM",
+      "level": "READ",
+      "effect": "DENY",
+      "valid_from": null,
+      "valid_to": "2025-12-31",
+      "evidence": "외주의 DRM 해제는 2025년에는 금지였고 2026년부터 사전 승인으로 바뀝니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": false,
+        "v1_had_governs": null
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "new"
+        ],
+        "pred_doc": [
+          "new"
+        ],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "외주 DRM 해제 금지 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "DRM 해제"
+        ],
+        "gold_permissions": [
+          "drm해제"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-031",
+      "chunk_id": "GD-031#0",
+      "policy_name": "외주 DRM 해제 사전 승인 (2026-01-01)",
+      "subject_group": "외주",
+      "system_name": "DRM",
+      "level": "READ",
+      "effect": "REQUIRE_APPROVAL",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "evidence": "2026년 1월 1일부터 외주가 DRM 해제를 사용하려면 문서 소유부서와 보안운영팀 승인을 모두 받아야 합니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": false,
+        "v1_had_governs": null
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "old"
+        ],
+        "pred_doc": [
+          "old"
+        ],
+        "gold": [
+          "new"
+        ],
+        "gold_valid_to": [
+          null
+        ]
+      },
+      "gold_policies": [
+        "외주 DRM 해제 사전 승인 필요 (2026-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "DRM 해제"
+        ],
+        "gold_permissions": [
+          "drm해제"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "GD-032",
+      "chunk_id": "GD-032#0",
+      "policy_name": "형상관리 쓰기 사전 승인 (2026-01-01)",
+      "subject_group": "시스템 관리자",
+      "system_name": "형상관리",
+      "level": "WRITE",
+      "effect": "REQUIRE_APPROVAL",
+      "valid_from": "2026-01-01",
+      "valid_to": null,
+      "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": true,
+        "v1_had_governs": true
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "new"
+        ],
+        "pred_doc": [
+          "new"
+        ],
+        "gold": [
+          "new"
+        ],
+        "gold_valid_to": [
+          null
+        ]
+      },
+      "gold_policies": [
+        "형상관리 쓰기 사전 승인 필요 (2026-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "형상관리 WRITE"
+        ],
+        "gold_permissions": [
+          "형상관리write"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": true
+      }
+    },
+    {
+      "doc_id": "GD-032",
+      "chunk_id": "GD-032#0",
+      "policy_name": "형상관리 쓰기 허용 (이전)",
+      "subject_group": "시스템 관리자",
+      "system_name": "형상관리",
+      "level": "WRITE",
+      "effect": "ALLOW",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence": "시스템 관리자의 형상관리 쓰기는 2025년에는 허용이었고 2026년부터 사전 승인으로 바뀝니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": true,
+        "v1_had_governs": false
+      },
+      "supersedes": {
+        "pred_chunk": [
+          "old"
+        ],
+        "pred_doc": [
+          "old"
+        ],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "형상관리 쓰기 허용 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "형상관리 WRITE"
+        ],
+        "gold_permissions": [
+          "형상관리write"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": true
+      }
+    },
+    {
+      "doc_id": "MN-008",
+      "chunk_id": "MN-008#0",
+      "policy_name": "외주 개발DB 쓰기 권한 금지 (2025-01-01)",
+      "subject_group": "외주",
+      "system_name": "개발DB",
+      "level": "WRITE",
+      "effect": "DENY",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "evidence": "2025년 1월 1일부터 외주 인력은 개발DB 쓰기 권한을 가질 수 없습니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": true,
+        "v1_had_governs": true
+      },
+      "supersedes": {
+        "pred_chunk": [],
+        "pred_doc": [],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "외주 개발DB 쓰기 금지 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "개발DB WRITE"
+        ],
+        "gold_permissions": [
+          "개발dbwrite"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": true
+      }
+    },
+    {
+      "doc_id": "MN-011",
+      "chunk_id": "MN-011#0",
+      "policy_name": "신규 입사자 EDR 예외 신청 불가 (2025-01-01)",
+      "subject_group": "신규 입사자",
+      "system_name": "EDR",
+      "level": "WRITE",
+      "effect": "DENY",
+      "valid_from": "2025-01-01",
+      "valid_to": null,
+      "evidence": "2025년 1월 1일부터 신규 입사자는 EDR 예외를 신청할 수 없었습니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": false,
+        "same_content": false,
+        "v1_had_governs": null
+      },
+      "supersedes": {
+        "pred_chunk": [],
+        "pred_doc": [],
+        "gold": [
+          "old"
+        ],
+        "gold_valid_to": [
+          "2025-12-31"
+        ]
+      },
+      "gold_policies": [
+        "신규 입사자 EDR 예외 금지 (2025-01-01)"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "EDR 예외 등록"
+        ],
+        "gold_permissions": [
+          "edr예외등록"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": false
+      }
+    },
+    {
+      "doc_id": "SL-0020",
+      "chunk_id": "SL-0020#0",
+      "policy_name": "신규 입사자 형상관리 WRITE 금지",
+      "subject_group": "신규 입사자",
+      "system_name": "형상관리",
+      "level": "WRITE",
+      "effect": "DENY",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence": "그래서 신규 입사자는 형상관리 쓰기 권한을 가질 수 없습니다.",
+      "cause": "no_policy_relation_emitted",
+      "policy_entity_in_chunk": true,
+      "dropped_policy_entity": [],
+      "dropped_policy_relations": [],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": true,
+        "same_content": true,
+        "v1_had_governs": true
+      },
+      "supersedes": {
+        "pred_chunk": [],
+        "pred_doc": [],
+        "gold": [],
+        "gold_valid_to": [
+          null
+        ]
+      },
+      "gold_policies": [
+        "신규 입사자 형상관리 쓰기 금지"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "형상관리 WRITE"
+        ],
+        "gold_permissions": [
+          "형상관리write"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": true
+      }
+    },
+    {
+      "doc_id": "TK-0023",
+      "chunk_id": "TK-0023#0",
+      "policy_name": "외주의 운영DB 읽기 금지 정책",
+      "subject_group": "외주",
+      "system_name": "운영DB",
+      "level": "READ",
+      "effect": "DENY",
+      "valid_from": null,
+      "valid_to": null,
+      "evidence": "외주의 운영DB 읽기 금지 정책은 운영DB READ 권한을 금지합니다.",
+      "cause": "governs_dropped_by_validator",
+      "policy_entity_in_chunk": false,
+      "dropped_policy_entity": [
+        {
+          "reason": "evidence_not_in_chunk",
+          "detail": "외주의 운영DB 읽기 금지 정책입니다."
+        }
+      ],
+      "dropped_policy_relations": [
+        {
+          "relation_type": "GOVERNS",
+          "reason": "relation_endpoint_missing",
+          "detail": "source (Policy, '외주의 운영DB 읽기 금지 정책') 가 entities에 없음"
+        },
+        {
+          "relation_type": "APPLIES_TO",
+          "reason": "relation_endpoint_missing",
+          "detail": "source (Policy, '외주의 운영DB 읽기 금지 정책') 가 entities에 없음"
+        }
+      ],
+      "chunk_governs_sources": [],
+      "in_v1": {
+        "same_name": true,
+        "same_content": true,
+        "v1_had_governs": false
+      },
+      "supersedes": {
+        "pred_chunk": [],
+        "pred_doc": [],
+        "gold": [],
+        "gold_valid_to": [
+          "2026-11-30"
+        ]
+      },
+      "gold_policies": [
+        "외주의 운영DB 읽기 금지"
+      ],
+      "permission": {
+        "chunk_permission_entities": [
+          "운영DB READ"
+        ],
+        "gold_permissions": [
+          "운영dbread"
+        ],
+        "gold_permission_entity_in_chunk": true,
+        "permission_on_same_system_in_chunk": true
+      }
+    }
+  ],
+  "solution_regressions": [
+    {
+      "doc_id": "GD-010",
+      "gold_ids": [
+        "K023"
+      ],
+      "gold_name": "열람 권한 신청",
+      "gold_evidence": "열람 권한이 없으면 문서 소유 부서에 권한 신청을 해야 합니다.",
+      "v1": {
+        "names": [
+          "문서 열람 권한 신청"
+        ],
+        "evidences": [
+          "문서 소유 부서에 열람 권한 신청을 합니다."
+        ],
+        "steps": [
+          3
+        ]
+      },
+      "v2_candidates": [
+        {
+          "name": "문서 열람 권한 신청",
+          "name_f1": 1.0,
+          "evidences": [
+            "문서에 지정된 열람 권한 그룹에 포함되지 않으면 DRM 문서를 열 수 없습니다.",
+            "문서 열람 권한이 없어 문서를 열 수 없는 경우 E-601 현상으로 확인할 수 있으며, 이 경우에도 동일한 절차로 처리합니다."
+          ],
+          "best": {
+            "f1": 0.3462,
+            "contained": false,
+            "matched": false,
+            "evidence": "문서 열람 권한이 없어 문서를 열 수 없는 경우 E-601 현상으로 확인할 수 있으며, 이 경우에도 동일한 절차로 처리합니다."
+          },
+          "mapped_to": null,
+          "steps": [
+            5
+          ],
+          "chunk_ids": [
+            "GD-010#0"
+          ]
+        }
+      ],
+      "v2_dropped": [],
+      "cause": "v2_same_solution_other_evidence"
+    },
+    {
+      "doc_id": "GD-014",
+      "gold_ids": [
+        "K027"
+      ],
+      "gold_name": "반출 재신청 절차",
+      "gold_evidence": "암호화된 문서는 DRM 해제 후 반출을 다시 신청해야 합니다.",
+      "v1": {
+        "names": [
+          "DRM 해제 후 반출 재신청"
+        ],
+        "evidences": [
+          "암호화된 문서는 DRM 해제 후 반출을 다시 신청해야 합니다."
+        ],
+        "steps": [
+          2
+        ]
+      },
+      "v2_candidates": [
+        {
+          "name": "망연계 DRM 적용 문서 반출 재신청",
+          "name_f1": 0.5714,
+          "evidences": [
+            "## 처리 절차\n1. 전송할 파일의 DRM 적용 여부를 확인합니다.\n2. 필요한 경우 문서 소유자 또는 승인 절차를 통해 DRM 해제를 진행합니다.\n3. 망연계 반출 요청을 다시 제출합니다.\n4. 승인 완료 후 파일 전송을 실행합니다."
+          ],
+          "best": {
+            "f1": 0.3284,
+            "contained": false,
+            "matched": false,
+            "evidence": "## 처리 절차\n1. 전송할 파일의 DRM 적용 여부를 확인합니다.\n2. 필요한 경우 문서 소유자 또는 승인 절차를 통해 DRM 해제를 진행합니다.\n3. 망연계 반출 요청을 다시 제출합니다.\n4. 승인 완료 후 파일 전송을 실행합니다."
+          },
+          "mapped_to": null,
+          "steps": [
+            4
+          ],
+          "chunk_ids": [
+            "GD-014#1"
+          ]
+        }
+      ],
+      "v2_dropped": [],
+      "cause": "v2_same_solution_other_evidence"
+    },
+    {
+      "doc_id": "SL-0004",
+      "gold_ids": [
+        "K006"
+      ],
+      "gold_name": "쿠키 삭제 후 재로그인",
+      "gold_evidence": "E-302가 나면 브라우저 쿠키를 삭제하고 다시 로그인하면 대부분 해결됩니다.",
+      "v1": {
+        "names": [
+          "브라우저 쿠키 삭제 후 다시 로그인"
+        ],
+        "evidences": [
+          "사용자2: 다행이네요 ㅎㅎ E-302가 나면 브라우저 쿠키를 삭제하고 다시 로그인하면 대부분 해결됩니다."
+        ],
+        "steps": [
+          2
+        ]
+      },
+      "v2_candidates": [
+        {
+          "name": "브라우저 쿠키 삭제 후 다시 로그인",
+          "name_f1": 1.0,
+          "evidences": [
+            "브라우저 쿠키를 지운 뒤 다시 로그인하니 SSO 화면이 정상적으로 열렸습니다."
+          ],
+          "best": {
+            "f1": 0.2564,
+            "contained": false,
+            "matched": false,
+            "evidence": "브라우저 쿠키를 지운 뒤 다시 로그인하니 SSO 화면이 정상적으로 열렸습니다."
+          },
+          "mapped_to": null,
+          "steps": [
+            2
+          ],
+          "chunk_ids": [
+            "SL-0004#0"
+          ]
+        }
+      ],
+      "v2_dropped": [],
+      "cause": "v2_same_solution_other_evidence"
+    },
+    {
+      "doc_id": "SL-0008",
+      "gold_ids": [
+        "K010"
+      ],
+      "gold_name": "권한 캐시 삭제",
+      "gold_evidence": "E-961은 포털 권한 캐시를 지운 뒤 다시 로그인하면 대부분 정상으로 돌아옵니다.",
+      "v1": {
+        "names": [
+          "포털 권한 캐시 삭제 후 재로그인"
+        ],
+        "evidences": [
+          "E-961은 포털 권한 캐시를 지운 뒤 다시 로그인하면 대부분 정상으로 돌아옵니다.",
+          "우선 포털에서 로그아웃한 다음 관련 캐시를 지우고 브라우저 다시 열어서 로그인해보시면 됩니다."
+        ],
+        "steps": [
+          3
+        ]
+      },
+      "v2_candidates": [],
+      "v2_dropped": [
+        {
+          "chunk_id": "SL-0008#0",
+          "kind": "entity",
+          "reason": "evidence_not_in_chunk",
+          "name": "로그아웃 후 캐시 삭제 후 재로그인",
+          "evidence": "사용자3: 우선 포털에서 로그아웃한 다음 관련 캐시를 지우고 브라우저 다시 열어서 로그인해보시면 됩니다.",
+          "steps": 3,
+          "f1_to_gold": 0.4255,
+          "matched_gold": false
+        },
+        {
+          "chunk_id": "SL-0008#0",
+          "kind": "relation",
+          "reason": "relation_endpoint_missing",
+          "name": "로그아웃 후 캐시 삭제 후 재로그인",
+          "evidence": "사용자2: E-961은 포털 권한 캐시를 지운 뒤 다시 로그인하면 대부분 정상으로 돌아옵니다.",
+          "steps": null,
+          "f1_to_gold": 0.9524,
+          "matched_gold": true
+        }
+      ],
+      "cause": "v2_dropped_by_validator"
+    },
+    {
+      "doc_id": "SL-0015",
+      "gold_ids": [
+        "K017"
+      ],
+      "gold_name": "배포 승인 절차",
+      "gold_evidence": "운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다.",
+      "v1": {
+        "names": [
+          "운영계 배포 승인"
+        ],
+        "evidences": [
+          "운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다.",
+          "사용자3: 네, 정상입니다. 운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다."
+        ],
+        "steps": [
+          4
+        ]
+      },
+      "v2_candidates": [
+        {
+          "name": "운영계 배포 승인 절차",
+          "name_f1": 0.8889,
+          "evidences": [
+            "배포시스템에서 운영계 배포 요청을 등록해주시고, 변경 내용이랑 영향 범위도 같이 올려주시면 돼요. 운영 배포 승인 절차로 승인권자 승인 받은 뒤에 배포 실행하시면 됩니다 넵."
+          ],
+          "best": {
+            "f1": 0.2899,
+            "contained": false,
+            "matched": false,
+            "evidence": "배포시스템에서 운영계 배포 요청을 등록해주시고, 변경 내용이랑 영향 범위도 같이 올려주시면 돼요. 운영 배포 승인 절차로 승인권자 승인 받은 뒤에 배포 실행하시면 됩니다 넵."
+          },
+          "mapped_to": null,
+          "steps": [
+            3
+          ],
+          "chunk_ids": [
+            "SL-0015#0"
+          ]
+        }
+      ],
+      "v2_dropped": [],
+      "cause": "v2_same_solution_other_evidence"
+    }
+  ],
+  "evidence_drops": [
+    {
+      "doc_id": "GD-006",
+      "chunk_id": "GD-006#0",
+      "kind": "entity",
+      "type": "Error",
+      "solution_related": false,
+      "name": "외부 발송이 차단되었습니다",
+      "evidence": "\"외부 발송이 차단되었습니다\"는 메일에서 발생하는 오류입니다.",
+      "subreason": [
+        "punct_or_space_diff"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 1.0,
+        "sentence": "외부 발송이 차단되었습니다는 메일에서 발생하는 오류입니다."
+      }
+    },
+    {
+      "doc_id": "GD-006",
+      "chunk_id": "GD-006#0",
+      "kind": "relation",
+      "type": "OCCURS_IN",
+      "solution_related": false,
+      "name": "외부 발송이 차단되었습니다 -> 메일",
+      "evidence": "\"외부 발송이 차단되었습니다\"는 메일에서 발생하는 오류입니다.",
+      "subreason": [
+        "punct_or_space_diff"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 1.0,
+        "sentence": "외부 발송이 차단되었습니다는 메일에서 발생하는 오류입니다."
+      }
+    },
+    {
+      "doc_id": "GD-014",
+      "chunk_id": "GD-014#1",
+      "kind": "entity",
+      "type": "System",
+      "solution_related": false,
+      "name": "망연계",
+      "evidence": "## 처리 절차 / 유의 사항 / 문의처\n## 처리 절차\n1. 전송할 파일의 DRM 적용 여부를 확인합니다.\n2. 필요한 경우 문서 소유자 또는 승인 절차를 통해 DRM 해제를 진행합니다.\n3. 망연계 반출 요청을 다시 제출합니다.\n4. 승인 완료 후 파일 전송을 실행합니다.",
+      "subreason": [
+        "punct_or_space_diff"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.4865,
+        "sentence": "필요한 경우 문서 소유자 또는 승인 절차를 통해 DRM 해제를 진행합니다."
+      }
+    },
+    {
+      "doc_id": "GD-017",
+      "chunk_id": "GD-017#0",
+      "kind": "policy",
+      "type": "policy",
+      "solution_related": false,
+      "name": "신규 입사자 AD 관리자 권한 부여 금지",
+      "evidence": "신규 입사자는 AD 관리자 권한을 부여하지 않습니다.",
+      "subreason": [
+        "minor_word_edit"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.96,
+        "sentence": "신규 입사자에게는 AD 관리자 권한을 부여하지 않습니다."
+      }
+    },
+    {
+      "doc_id": "GD-017",
+      "chunk_id": "GD-017#0",
+      "kind": "relation",
+      "type": "GOVERNS",
+      "solution_related": false,
+      "name": "신규 입사자 AD 관리자 권한 부여 금지 -> AD 관리자",
+      "evidence": "신규 입사자는 AD 관리자 권한을 부여하지 않습니다.",
+      "subreason": [
+        "minor_word_edit"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.96,
+        "sentence": "신규 입사자에게는 AD 관리자 권한을 부여하지 않습니다."
+      }
+    },
+    {
+      "doc_id": "GD-017",
+      "chunk_id": "GD-017#0",
+      "kind": "relation",
+      "type": "APPLIES_TO",
+      "solution_related": false,
+      "name": "신규 입사자 AD 관리자 권한 부여 금지 -> 신규 입사자",
+      "evidence": "신규 입사자는 AD 관리자 권한을 부여하지 않습니다.",
+      "subreason": [
+        "minor_word_edit"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.96,
+        "sentence": "신규 입사자에게는 AD 관리자 권한을 부여하지 않습니다."
+      }
+    },
+    {
+      "doc_id": "MN-002",
+      "chunk_id": "MN-002#0",
+      "kind": "relation",
+      "type": "RESOLVED_BY",
+      "solution_related": true,
+      "name": "접속 권한이 없습니다 -> 운영DB 접속 권한 신청 절차",
+      "evidence": "운영DB 접속 권한 신청 시에는 사용 목적과 접속 대상 스키마를 먼저 확인한 뒤, 권한 신청서에 필요한 계정 정보와 사유를 적어 DB운영팀 승인을 받는 흐름으로 안내했다.",
+      "subreason": [
+        "minor_word_edit"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.9783,
+        "sentence": "박예지: 운영DB 접속 신청 시에는 사용 목적과 접속 대상 스키마를 먼저 확인한 뒤, 권한 신청서에 필요한 계정 정보와 사유를 적어 DB운영팀 승인을 받는 흐름으로 안내했다."
+      }
+    },
+    {
+      "doc_id": "MN-007",
+      "chunk_id": "MN-007#0",
+      "kind": "entity",
+      "type": "UserGroup",
+      "solution_related": false,
+      "name": "임원",
+      "evidence": "- 임원 단말 백신 검사 예외 유지 관련 회의",
+      "subreason": [
+        "punct_or_space_diff"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.625,
+        "sentence": "- 임원 단말 백신 검사 예외 적용 범위 확인"
+      }
+    },
+    {
+      "doc_id": "MN-016",
+      "chunk_id": "MN-016#0",
+      "kind": "policy",
+      "type": "policy",
+      "solution_related": false,
+      "name": "정규직 형상관리 읽기 허용 정책",
+      "evidence": "정규직은 형상관리 READ 권한을 부여합니다.",
+      "subreason": [
+        "minor_word_edit"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.8571,
+        "sentence": "정규직에게는 형상관리 READ 권한을 부여합니다."
+      }
+    },
+    {
+      "doc_id": "SL-0008",
+      "chunk_id": "SL-0008#0",
+      "kind": "entity",
+      "type": "Solution",
+      "solution_related": true,
+      "name": "로그아웃 후 캐시 삭제 후 재로그인",
+      "evidence": "사용자3: 우선 포털에서 로그아웃한 다음 관련 캐시를 지우고 브라우저 다시 열어서 로그인해보시면 됩니다.",
+      "subreason": [
+        "speaker_prefix_added"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.9615,
+        "sentence": "우선 포털에서 로그아웃한 다음 관련 캐시를 지우고 브라우저 다시 열어서 로그인해보시면 됩니다."
+      }
+    },
+    {
+      "doc_id": "SL-0022",
+      "chunk_id": "SL-0022#0",
+      "kind": "entity",
+      "type": "System",
+      "solution_related": false,
+      "name": "SSO",
+      "evidence": "사용자2: 포털은 사용자 권한 정보를 조회해 메뉴를 구성합니다. 사내 포털은 SSO를 통해 로그인 정보를 확인합니다.",
+      "subreason": [
+        "speaker_prefix_added"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.6809,
+        "sentence": "포털은 사용자 권한 정보를 조회해 메뉴를 구성합니다."
+      }
+    },
+    {
+      "doc_id": "SL-0022",
+      "chunk_id": "SL-0022#0",
+      "kind": "relation",
+      "type": "DEPENDS_ON",
+      "solution_related": false,
+      "name": "사내 포털 -> SSO",
+      "evidence": "사용자2: 포털은 사용자 권한 정보를 조회해 메뉴를 구성합니다. 사내 포털은 SSO를 통해 로그인 정보를 확인합니다.",
+      "subreason": [
+        "speaker_prefix_added"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.6809,
+        "sentence": "포털은 사용자 권한 정보를 조회해 메뉴를 구성합니다."
+      }
+    },
+    {
+      "doc_id": "SL-0028",
+      "chunk_id": "SL-0028#0",
+      "kind": "entity",
+      "type": "System",
+      "solution_related": false,
+      "name": "AD 계정",
+      "evidence": "사용자2: SSO는 AD 계정 디렉터리에 연결해야 정상 동작합니다.",
+      "subreason": [
+        "speaker_prefix_added"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.9333,
+        "sentence": "SSO는 AD 계정 디렉터리에 연결해야 정상 동작합니다."
+      }
+    },
+    {
+      "doc_id": "SL-0028",
+      "chunk_id": "SL-0028#0",
+      "kind": "relation",
+      "type": "DEPENDS_ON",
+      "solution_related": false,
+      "name": "SSO -> AD 계정",
+      "evidence": "사용자2: SSO는 AD 계정 디렉터리에 연결해야 정상 동작합니다.",
+      "subreason": [
+        "speaker_prefix_added"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.9333,
+        "sentence": "SSO는 AD 계정 디렉터리에 연결해야 정상 동작합니다."
+      }
+    },
+    {
+      "doc_id": "SL-0029",
+      "chunk_id": "SL-0029#0",
+      "kind": "entity",
+      "type": "Team",
+      "solution_related": false,
+      "name": "보안운영팀",
+      "evidence": "사용자2: EDR는 보안운영팀이 운영하는 보안 시스템입니다.",
+      "subreason": [
+        "speaker_prefix_added"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.8966,
+        "sentence": "그리고 EDR는 보안운영팀이 운영하는 보안 시스템입니다."
+      }
+    },
+    {
+      "doc_id": "SL-0029",
+      "chunk_id": "SL-0029#0",
+      "kind": "relation",
+      "type": "OWNED_BY",
+      "solution_related": false,
+      "name": "EDR -> 보안운영팀",
+      "evidence": "사용자2: EDR는 보안운영팀이 운영하는 보안 시스템입니다.",
+      "subreason": [
+        "speaker_prefix_added"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.8966,
+        "sentence": "그리고 EDR는 보안운영팀이 운영하는 보안 시스템입니다."
+      }
+    },
+    {
+      "doc_id": "SL-0030",
+      "chunk_id": "SL-0030#0",
+      "kind": "entity",
+      "type": "Team",
+      "solution_related": false,
+      "name": "보안운영팀",
+      "evidence": "사용자3: DRM은 보안운영팀이 운영합니다.",
+      "subreason": [
+        "speaker_prefix_added"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.9,
+        "sentence": "DRM은 보안운영팀이 운영합니다."
+      }
+    },
+    {
+      "doc_id": "TK-0023",
+      "chunk_id": "TK-0023#0",
+      "kind": "entity",
+      "type": "Policy",
+      "solution_related": false,
+      "name": "외주의 운영DB 읽기 금지 정책",
+      "evidence": "외주의 운영DB 읽기 금지 정책입니다.",
+      "subreason": [
+        "minor_word_edit"
+      ],
+      "closest_chunk_sentence": {
+        "f1": 0.9,
+        "sentence": "외주의 운영DB 읽기 금지 정책이 적용됩니다."
+      }
+    }
+  ]
+}
