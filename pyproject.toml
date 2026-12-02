@@ -16,6 +16,7 @@ dev = [
     "faker>=40.63.0",
     "httpx>=0.28.1",
     "httpx2>=2.16.2",
+    "kiwipiepy>=0.25.1",
     "pytest>=8",
     "ruff>=0.6",
 ]
@@ -39,9 +40,13 @@ known-first-party = [
     "common", "agent_api", "mcp_server", "ops_api", "ingest",
     "generate_gold", "gold_report", "gold_rules", "generate_users",  # scripts/datagen (pytest pythonpath)
     "render_docs", "docs_report", "plan_noise", "render_noise", "inject_pii",
+    "make_pii_stress", "eval_masking", "compare_masking", "make_extract_scope", "eval_extraction", "diagnose_extraction",  # eval/ingest (pytest pythonpath)
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["services", "packages", "scripts"]
-pythonpath = ["scripts/datagen"]  # datagen 스크립트끼리·테스트에서 모듈로 import
+testpaths = ["services", "packages", "scripts", "eval"]
+pythonpath = ["scripts/datagen", "eval/ingest"]  # 스크립트끼리·테스트에서 모듈로 import
 addopts = "-ra --import-mode=importlib"
+markers = [
+    "integration: 실제 Postgres 등 외부 서비스가 필요한 테스트 (연결 불가 시 skip)",
+]
