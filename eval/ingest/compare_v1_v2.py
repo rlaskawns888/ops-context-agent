@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""추출 프롬프트 버전 비교표 (v1·v2·v3, 마크다운 출력). LLM 호출 없음.
+"""추출 프롬프트 버전 비교표 (v1·v2·v3·v3.1, 마크다운 출력). LLM 호출 없음.
 
 eval_extraction의 함수를 그대로 써서 버전마다 같은 지표를 다시 계산하고, 아래를 더 센다.
 - K001·K003 관련 문서 제외 행 (v1 프롬프트 예시 누수 대상)
@@ -28,8 +28,11 @@ from diagnose_v2_regression import CHUNKS, evidence_drops, load_chunk_text
 VERSIONS: dict[str, Path] = {
     "v1": Path("data/ingest_out/05_extract_v1"),
     "v2": Path("data/ingest_out/05_extract_v2"),
-    "v3": Path("data/ingest_out/05_extract"),
+    "v3": Path("data/ingest_out/05_extract_v3"),
+    "v3.1": Path("data/ingest_out/05_extract"),
 }
+"""버전 → 추출 디렉터리 (4열 고정). 05_extract는 현재 버전(v3.1) 산출물이다.
+버전을 올리면 이전 산출물을 05_extract_<버전>으로 옮기고 여기에 새 열을 추가한다."""
 LEAK = {"K001", "K003"}
 DOC_TYPES = {"GD": "guide", "MN": "minutes", "SL": "slack", "TK": "ticket"}
 

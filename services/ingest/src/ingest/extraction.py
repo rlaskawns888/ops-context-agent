@@ -388,6 +388,9 @@ def estimate(
     cost: Callable[[Usage], float | None],
 ) -> dict[str, Any]:
     """LLM 호출 없이 대상 청크 수·입력 토큰·예상 비용을 계산한다 (캐시 적중 청크는 호출 제외)."""
+    # TODO(작업 9 전체 실행 전): 견적이 실제 입력 토큰보다 적다. v3 122청크 기준 견적 541,707 vs
+    #   실제 823,039 (호출당 약 2.3K 부족). 구조화 출력 JSON 스키마 토큰이 빠진 것으로 추정 — 미확인.
+    #   실제 usage와 비교해 보정할 것.
     system_tokens = count_tokens(system_prompt)
     pending = [c for c in chunks if not cache.has(c)]
     per_chunk = [system_tokens + count_tokens(c.text) + _MESSAGE_OVERHEAD_TOKENS for c in pending]

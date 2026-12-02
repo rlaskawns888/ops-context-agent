@@ -223,3 +223,15 @@ def test_render_has_three_version_columns():
     assert "0.000 / n/a (tp0 fp1 fn0)" in md  # 비개정 문서: tp+fn=0이면 재현율 n/a
     assert "| valid_from 일치 | 1/2 (0.500) |" in md
     assert "| speaker_prefix_added | 2 | 2 | 2 |" in md
+
+
+def test_versions_fixed_four_columns():
+    """경로 혼동 방지: 버전 열과 디렉터리 매핑을 고정한다."""
+    from compare_v1_v2 import VERSIONS
+
+    assert {k: v.as_posix() for k, v in VERSIONS.items()} == {
+        "v1": "data/ingest_out/05_extract_v1",
+        "v2": "data/ingest_out/05_extract_v2",
+        "v3": "data/ingest_out/05_extract_v3",
+        "v3.1": "data/ingest_out/05_extract",
+    }

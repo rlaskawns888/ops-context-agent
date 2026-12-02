@@ -13,7 +13,7 @@ from typing import Any
 
 from common.schema.world import World
 
-EXTRACT_PROMPT_VERSION = "v3"
+EXTRACT_PROMPT_VERSION = "v3.1"
 
 _PRINCIPLES = """\
 당신은 사내 IT 운영 문서에서 지식 그래프용 지식을 추출하는 도구다.
@@ -190,7 +190,8 @@ _REVISION_EXAMPLE = f"""\
 [guide | <작성일> | <시스템A> <권한B> 정책 개정 안내] > 개요
 {_EV_OLD} {_EV_NEW} {_EV_SUP}
 
-출력 (정책 관련 항목만. System 엔티티, Permission -ON-> System 등은 생략):
+출력 (이 예시는 정책 관련 출력만 보여 준다. \
+실제 출력에는 System 엔티티와 ON·OCCURS_IN 등 다른 관계도 평소대로 포함한다):
 {_example_json(_REVISION_OUTPUT)}
 """
 

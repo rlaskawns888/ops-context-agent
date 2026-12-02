@@ -1,0 +1,173 @@
+{
+  "note": "gold에 없는 예측(FP)이 실제로는 원문에 맞는 사실일 수 있다. 정밀도는 하한값이다. fp_samples 파일의 샘플을 사람이 확인해 실제 오류 비율을 따로 기록한다.",
+  "seed": 42,
+  "samples": [
+    {
+      "doc_id": "GD-003",
+      "kind": "entities",
+      "type": "Policy",
+      "name": "정규직 VPN 해외접속 허용 (이전)",
+      "evidence": "해외 VPN 접속을 자유롭게 허용하던 기존 규정은 2025년 12월 31일로 폐지되고 사전 승인제로 바뀝니다.",
+      "chunk_ids": [
+        "GD-003#0"
+      ]
+    },
+    {
+      "doc_id": "GD-003",
+      "kind": "policies",
+      "policy": [
+        "정규직",
+        "?GOVERNS없음:정규직vpn해외접속허용(이전)",
+        "ALLOW"
+      ],
+      "valid_from": null,
+      "evidence": "해외 VPN 접속을 자유롭게 허용하던 기존 규정은 2025년 12월 31일로 폐지되고 사전 승인제로 바뀝니다."
+    },
+    {
+      "doc_id": "GD-003",
+      "kind": "relations",
+      "relation": "(Policy)해외vpn접속승인필요(2026-01-01) -SUPERSEDES-> (Policy)?정규직vpn해외접속허용(이전)",
+      "evidence": "해외 VPN 접속을 자유롭게 허용하던 기존 규정은 2025년 12월 31일로 폐지되고 사전 승인제로 바뀝니다."
+    },
+    {
+      "doc_id": "GD-006",
+      "kind": "relations",
+      "relation": "(Error)?외부발송이차단되었습니다 -OCCURS_IN-> (System)메일",
+      "evidence": "외부 발송이 차단되었습니다는 메일에서 발생하는 오류입니다."
+    },
+    {
+      "doc_id": "GD-006",
+      "kind": "relations",
+      "relation": "(Permission)?메일외부발송 -ON-> (System)메일",
+      "evidence": "외부 발송이 차단되면 메일 외부발송 권한을 확인하고 필요 시 신청해야 합니다."
+    },
+    {
+      "doc_id": "GD-007",
+      "kind": "entities",
+      "type": "Team",
+      "name": "IT서비스데스크",
+      "evidence": "절차 확인이 필요한 경우 IT서비스데스크로 문의합니다.",
+      "chunk_ids": [
+        "GD-007#0"
+      ]
+    },
+    {
+      "doc_id": "GD-007",
+      "kind": "relations",
+      "relation": "(Error)?요청서를제출할수없습니다 -RESOLVED_BY-> (Solution)요청서제출절차",
+      "evidence": "요청서를 제출하려면 필수 항목과 승인권자 정보를 모두 채워야 합니다."
+    },
+    {
+      "doc_id": "GD-008",
+      "kind": "relations",
+      "relation": "(Error)?인증서만료 -OCCURS_IN-> (System)vpn",
+      "evidence": "VPN 접속 오류 화면에서 인증서 만료 여부를 확인합니다."
+    },
+    {
+      "doc_id": "GD-012",
+      "kind": "entities",
+      "type": "Team",
+      "name": "보안운영팀",
+      "evidence": "보안운영팀이 점검 및 조치할 때 참고합니다.",
+      "chunk_ids": [
+        "GD-012#1"
+      ]
+    },
+    {
+      "doc_id": "GD-013",
+      "kind": "entities",
+      "type": "Team",
+      "name": "보안운영팀",
+      "evidence": "조치 후에도 동일한 상태가 계속되면 보안운영팀에 문의합니다.",
+      "chunk_ids": [
+        "GD-013#0"
+      ]
+    },
+    {
+      "doc_id": "GD-013",
+      "kind": "relations",
+      "relation": "(System)백신 -OWNED_BY-> (Team)?보안운영팀",
+      "evidence": "조치 후에도 동일한 상태가 계속되면 보안운영팀에 문의합니다."
+    },
+    {
+      "doc_id": "GD-014",
+      "kind": "entities",
+      "type": "System",
+      "name": "DRM",
+      "evidence": "DRM이 적용된 문서를 해제하지 않고 전송하려 하면 망연계 전송이 거부됩니다.",
+      "chunk_ids": [
+        "GD-014#0",
+        "GD-014#1"
+      ]
+    },
+    {
+      "doc_id": "GD-014",
+      "kind": "entities",
+      "type": "Permission",
+      "name": "망연계 반출",
+      "evidence": "망연계 반출 요청을 다시 제출합니다.",
+      "chunk_ids": [
+        "GD-014#1"
+      ]
+    },
+    {
+      "doc_id": "GD-014",
+      "kind": "relations",
+      "relation": "(Permission)?망연계반출 -ON-> (System)망연계",
+      "evidence": "망연계 반출 요청을 다시 제출합니다."
+    },
+    {
+      "doc_id": "GD-021",
+      "kind": "entities",
+      "type": "Team",
+      "name": "인프라운영팀",
+      "evidence": "운영 기준에 대한 문의는 인프라운영팀으로 요청합니다.",
+      "chunk_ids": [
+        "GD-021#0"
+      ]
+    },
+    {
+      "doc_id": "MN-003",
+      "kind": "policies",
+      "policy": [
+        "신규입사자",
+        "?GOVERNS없음:신규입사자전자결재관리자권한승인필요",
+        "REQUIRE_APPROVAL"
+      ],
+      "valid_from": null,
+      "evidence": "신규 입사자는 전자결재 관리자 권한을 받기 전에 인프라운영팀 승인이 필요합니다."
+    },
+    {
+      "doc_id": "MN-004",
+      "kind": "entities",
+      "type": "System",
+      "name": "형상관리",
+      "evidence": "배포시스템은 형상관리의 코드를 빌드해 개발계와 운영계에 배포하는 시스템입니다.",
+      "chunk_ids": [
+        "MN-004#0"
+      ]
+    },
+    {
+      "doc_id": "SL-0017",
+      "kind": "relations",
+      "relation": "(Permission)?형상관리쓰기권한 -ON-> (System)형상관리",
+      "evidence": "사용자1: 지우님 안녕하세요. 아침에 깃에 코드 올리려다가 막혔어요ㅠㅠ 저장소에 코드를 올리려면 형상관리 쓰기 권한이 필요합니다."
+    },
+    {
+      "doc_id": "TK-0004",
+      "kind": "relations",
+      "relation": "(Error)e-503 -RESOLVED_BY-> (Solution)?첨부파일분할전송",
+      "evidence": "첨부 파일을 여러 개로 분할하거나 압축 후 분할하여 전송하면 됩니다."
+    },
+    {
+      "doc_id": "TK-0014",
+      "kind": "entities",
+      "type": "Error",
+      "name": "요청서를 제출할 수 없습니다",
+      "evidence": "요청서를 제출할 수 없습니다는 티켓 시스템에서 발생하는 오류입니다.",
+      "chunk_ids": [
+        "TK-0014#0"
+      ]
+    }
+  ]
+}

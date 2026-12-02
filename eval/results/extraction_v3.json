@@ -1,0 +1,3888 @@
+{
+  "prompt_version": "v3",
+  "model": "gpt-5.4-mini",
+  "note": "gold에 없는 예측(FP)이 실제로는 원문에 맞는 사실일 수 있다. 정밀도는 하한값이다. fp_samples 파일의 샘플을 사람이 확인해 실제 오류 비율을 따로 기록한다.",
+  "match_rules": {
+    "solution_f1_match": 0.6,
+    "solution_f1_borderline": 0.4
+  },
+  "entities": {
+    "overall": {
+      "tp": 371,
+      "fp": 82,
+      "fn": 56,
+      "precision": 0.819,
+      "recall": 0.8689,
+      "f1": 0.8432
+    },
+    "by_type": {
+      "Error": {
+        "tp": 41,
+        "fp": 13,
+        "fn": 15,
+        "precision": 0.7593,
+        "recall": 0.7321,
+        "f1": 0.7455
+      },
+      "Permission": {
+        "tp": 50,
+        "fp": 11,
+        "fn": 2,
+        "precision": 0.8197,
+        "recall": 0.9615,
+        "f1": 0.885
+      },
+      "Policy": {
+        "tp": 56,
+        "fp": 10,
+        "fn": 21,
+        "precision": 0.8485,
+        "recall": 0.7273,
+        "f1": 0.7832
+      },
+      "Solution": {
+        "tp": 33,
+        "fp": 13,
+        "fn": 9,
+        "precision": 0.7174,
+        "recall": 0.7857,
+        "f1": 0.75
+      },
+      "System": {
+        "tp": 111,
+        "fp": 4,
+        "fn": 8,
+        "precision": 0.9652,
+        "recall": 0.9328,
+        "f1": 0.9487
+      },
+      "Team": {
+        "tp": 28,
+        "fp": 31,
+        "fn": 1,
+        "precision": 0.4746,
+        "recall": 0.9655,
+        "f1": 0.6364
+      },
+      "UserGroup": {
+        "tp": 52,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "relations": {
+    "overall": {
+      "tp": 239,
+      "fp": 62,
+      "fn": 125,
+      "precision": 0.794,
+      "recall": 0.6566,
+      "f1": 0.7188
+    },
+    "by_type": {
+      "APPLIES_TO": {
+        "tp": 56,
+        "fp": 7,
+        "fn": 21,
+        "precision": 0.8889,
+        "recall": 0.7273,
+        "f1": 0.8
+      },
+      "DEPENDS_ON": {
+        "tp": 10,
+        "fp": 2,
+        "fn": 4,
+        "precision": 0.8333,
+        "recall": 0.7143,
+        "f1": 0.7692
+      },
+      "GOVERNS": {
+        "tp": 56,
+        "fp": 5,
+        "fn": 21,
+        "precision": 0.918,
+        "recall": 0.7273,
+        "f1": 0.8116
+      },
+      "OCCURS_IN": {
+        "tp": 37,
+        "fp": 9,
+        "fn": 19,
+        "precision": 0.8043,
+        "recall": 0.6607,
+        "f1": 0.7255
+      },
+      "ON": {
+        "tp": 24,
+        "fp": 8,
+        "fn": 28,
+        "precision": 0.75,
+        "recall": 0.4615,
+        "f1": 0.5714
+      },
+      "OWNED_BY": {
+        "tp": 21,
+        "fp": 16,
+        "fn": 1,
+        "precision": 0.5676,
+        "recall": 0.9545,
+        "f1": 0.7119
+      },
+      "RESOLVED_BY": {
+        "tp": 24,
+        "fp": 13,
+        "fn": 18,
+        "precision": 0.6486,
+        "recall": 0.5714,
+        "f1": 0.6076
+      },
+      "SUPERSEDES": {
+        "tp": 11,
+        "fp": 2,
+        "fn": 13,
+        "precision": 0.8462,
+        "recall": 0.4583,
+        "f1": 0.5946
+      }
+    }
+  },
+  "policies": {
+    "tp": 56,
+    "fp": 11,
+    "fn": 21,
+    "precision": 0.8358,
+    "recall": 0.7273,
+    "f1": 0.7778,
+    "valid_from_agreement": {
+      "agree": 33,
+      "total": 56,
+      "rate": 0.5893
+    },
+    "permission_resolution": {
+      "governs": 62,
+      "missing_governs": 6
+    }
+  },
+  "knowledge_type_agreement": {
+    "agree": 27,
+    "total": 33,
+    "rate": 0.8182
+  },
+  "recall_by_scenario": {
+    "multihop": {
+      "all": {
+        "tp": 159,
+        "total": 178,
+        "recall": 0.8933
+      },
+      "entities": {
+        "tp": 91,
+        "total": 96,
+        "recall": 0.9479
+      },
+      "policies": {
+        "tp": 6,
+        "total": 8,
+        "recall": 0.75
+      },
+      "relations": {
+        "tp": 62,
+        "total": 74,
+        "recall": 0.8378
+      }
+    },
+    "official_procedure": {
+      "all": {
+        "tp": 37,
+        "total": 90,
+        "recall": 0.4111
+      },
+      "entities": {
+        "tp": 31,
+        "total": 54,
+        "recall": 0.5741
+      },
+      "policies": {
+        "tp": 0,
+        "total": 0,
+        "recall": 0.0
+      },
+      "relations": {
+        "tp": 6,
+        "total": 36,
+        "recall": 0.1667
+      }
+    },
+    "policy": {
+      "all": {
+        "tp": 147,
+        "total": 169,
+        "recall": 0.8698
+      },
+      "entities": {
+        "tp": 82,
+        "total": 85,
+        "recall": 0.9647
+      },
+      "policies": {
+        "tp": 19,
+        "total": 21,
+        "recall": 0.9048
+      },
+      "relations": {
+        "tp": 46,
+        "total": 63,
+        "recall": 0.7302
+      }
+    },
+    "policy_revision": {
+      "all": {
+        "tp": 218,
+        "total": 318,
+        "recall": 0.6855
+      },
+      "entities": {
+        "tp": 105,
+        "total": 126,
+        "recall": 0.8333
+      },
+      "policies": {
+        "tp": 31,
+        "total": 48,
+        "recall": 0.6458
+      },
+      "relations": {
+        "tp": 82,
+        "total": 144,
+        "recall": 0.5694
+      }
+    },
+    "tacit_fix": {
+      "all": {
+        "tp": 110,
+        "total": 120,
+        "recall": 0.9167
+      },
+      "entities": {
+        "tp": 67,
+        "total": 72,
+        "recall": 0.9306
+      },
+      "policies": {
+        "tp": 0,
+        "total": 0,
+        "recall": 0.0
+      },
+      "relations": {
+        "tp": 43,
+        "total": 48,
+        "recall": 0.8958
+      }
+    }
+  },
+  "error_patterns": {
+    "relation_fn_causes": {
+      "endpoint_entity_missing": 71,
+      "entities_matched_relation_missing": 27,
+      "source_wrong": 23,
+      "target_wrong": 4
+    },
+    "relation_target_wrong_by_type": {
+      "RESOLVED_BY": 4
+    },
+    "knowledge_type_mismatch": {
+      "tacit->official": 3,
+      "official->tacit": 3
+    },
+    "entity_fn_by_type": {
+      "Error": 15,
+      "Permission": 2,
+      "Policy": 21,
+      "Solution": 9,
+      "System": 8,
+      "Team": 1
+    },
+    "policy_missing_governs": 6
+  },
+  "borderline_solutions": {
+    "count": 3,
+    "items": [
+      {
+        "doc_id": "GD-004",
+        "pred_name": "운영계 배포 승인 절차",
+        "gold_name": "배포 승인 절차",
+        "pred_evidence": "3. 승인권자의 승인을 받은 뒤 배포를 실행합니다.",
+        "gold_evidence": "운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다.",
+        "f1": 0.4118
+      },
+      {
+        "doc_id": "TK-0005",
+        "pred_name": "로그아웃 후 재로그인",
+        "gold_name": "재로그인으로 결재선 새로고침",
+        "pred_evidence": "담당자: 김예지입니다. 그룹웨어 결재선 조회 중 E-551이 발생했습니다. 먼저 로그아웃 후 재접속으로 확인 부탁드립니다.",
+        "gold_evidence": "E-551은 로그아웃했다가 다시 로그인하면 결재선이 다시 뜨는 경우가 많습니다.",
+        "f1": 0.4
+      },
+      {
+        "doc_id": "TK-0014",
+        "pred_name": "필수 항목과 승인권자 정보를 모두 입력한 뒤 재등록",
+        "gold_name": "요청서 제출 절차",
+        "pred_evidence": "필수 항목과 승인권자 정보를 모두 입력한 뒤 재등록하도록 안내했으며, 요청서는 정상 제출 가능 상태로 확인되었다.",
+        "gold_evidence": "요청서를 제출하려면 필수 항목과 승인권자 정보를 모두 채워야 합니다.",
+        "f1": 0.52
+      }
+    ]
+  },
+  "docs": {
+    "evaluated": 105,
+    "without_extraction": [],
+    "chunks": 122
+  },
+  "per_doc": [
+    {
+      "doc_id": "GD-001",
+      "gold_ids": [
+        "K002"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "인프라운영팀",
+            "evidence": "절차 진행 중 문제가 있으면 인프라운영팀에 문의합니다.",
+            "chunk_ids": [
+              "GD-001#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(System)ad계정 -OWNED_BY-> (Team)?인프라운영팀",
+            "evidence": "절차 진행 중 문제가 있으면 인프라운영팀에 문의합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-002",
+      "gold_ids": [
+        "K003"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)운영dbwrite -ON-> (System)운영db",
+            "evidence": "운영DB 쓰기 권한이 있으면 서비스 데이터를 직접 수정할 수 있습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "운영DB 권한 관련 문의는 DB운영팀으로 접수합니다.",
+            "chunk_ids": [
+              "GD-002#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-004",
+      "gold_ids": [
+        "K017"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "배포 승인 절차",
+            "evidence": "운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다."
+          },
+          {
+            "type": "Error",
+            "name": "운영 배포 제한",
+            "evidence": "운영계 배포는 승인 없이 실행할 수 없다는 안내가 표시됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)운영배포제한 -OCCURS_IN-> (System)배포시스템",
+            "evidence": "운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Error)운영배포제한 -RESOLVED_BY-> (Solution)배포승인절차",
+            "evidence": "운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Permission",
+            "name": "운영계 배포",
+            "evidence": "배포시스템에서 운영계 배포를 진행할 때에는 사전 승인이 필요합니다.",
+            "chunk_ids": [
+              "GD-004#0",
+              "GD-004#1"
+            ]
+          },
+          {
+            "type": "Error",
+            "name": "운영계 배포 승인이 필요합니다",
+            "evidence": "운영계 배포는 승인 없이 실행할 수 없다는 안내가 표시됩니다.",
+            "chunk_ids": [
+              "GD-004#0"
+            ]
+          },
+          {
+            "type": "Solution",
+            "name": "운영계 배포 승인 절차",
+            "evidence": "3. 승인권자의 승인을 받은 뒤 배포를 실행합니다.",
+            "chunk_ids": [
+              "GD-004#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)?운영계배포승인이필요합니다 -OCCURS_IN-> (System)배포시스템",
+            "evidence": "운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다."
+          },
+          {
+            "relation": "(Permission)?운영계배포 -ON-> (System)배포시스템",
+            "evidence": "배포시스템에서 운영계 배포 요청을 등록합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-005",
+      "gold_ids": [
+        "K018"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "운영DB 접속 신청",
+            "evidence": "운영DB 접속 권한이 없으면 담당 팀에 권한 신청을 먼저 해야 합니다."
+          },
+          {
+            "type": "Error",
+            "name": "운영DB 권한 없음",
+            "evidence": "운영DB 접속 계정에 해당 스키마 권한이 부여되지 않으면 접속이 거부됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)운영db권한없음 -OCCURS_IN-> (System)운영db",
+            "evidence": "접속 권한이 없습니다는 운영DB에서 발생하는 오류입니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Error)운영db권한없음 -RESOLVED_BY-> (Solution)운영db접속신청",
+            "evidence": "운영DB 접속 권한이 없으면 담당 팀에 권한 신청을 먼저 해야 합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Permission",
+            "name": "운영DB READ",
+            "evidence": "운영DB 접속 권한이 필요한 경우 신청 절차와 확인 사항을 안내합니다.",
+            "chunk_ids": [
+              "GD-005#0"
+            ]
+          },
+          {
+            "type": "Error",
+            "name": "접속 권한이 없습니다",
+            "evidence": "접속 권한이 없습니다는 운영DB에서 발생하는 오류입니다.",
+            "chunk_ids": [
+              "GD-005#1"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "3. DB운영팀의 승인과 반영 완료를 기다립니다.",
+            "chunk_ids": [
+              "GD-005#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)?운영dbread -ON-> (System)운영db",
+            "evidence": "운영DB 접속 권한이 필요한 경우 신청 절차와 확인 사항을 안내합니다."
+          },
+          {
+            "relation": "(Error)?접속권한이없습니다 -OCCURS_IN-> (System)운영db",
+            "evidence": "접속 권한이 없습니다는 운영DB에서 발생하는 오류입니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-006",
+      "gold_ids": [
+        "K019"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "외부 메일 발송 차단",
+            "evidence": "외부 발송이 차단되었습니다라는 메시지는 사외 주소 발송이 막혔다는 뜻입니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)외부메일발송차단 -OCCURS_IN-> (System)메일",
+            "evidence": "외부 발송이 차단되었습니다는 메일에서 발생하는 오류입니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Error)외부메일발송차단 -RESOLVED_BY-> (Solution)외부발송해제절차",
+            "evidence": "외부 발송이 차단되면 메일 외부발송 권한을 확인하고 필요 시 신청해야 합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "외부 발송이 차단되었습니다",
+            "evidence": "외부 발송이 차단되었습니다는 메일에서 발생하는 오류입니다.",
+            "chunk_ids": [
+              "GD-006#0"
+            ]
+          },
+          {
+            "type": "Permission",
+            "name": "메일 외부발송",
+            "evidence": "외부 발송이 차단되면 메일 외부발송 권한을 확인하고 필요 시 신청해야 합니다.",
+            "chunk_ids": [
+              "GD-006#1"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "인프라운영팀",
+            "evidence": "처리 과정에서 권한 상태 확인이 어렵거나 신청 절차가 필요하면 인프라운영팀에 문의합니다.",
+            "chunk_ids": [
+              "GD-006#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)?외부발송이차단되었습니다 -OCCURS_IN-> (System)메일",
+            "evidence": "외부 발송이 차단되었습니다는 메일에서 발생하는 오류입니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-007",
+      "gold_ids": [
+        "K020"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "요청서 제출 실패",
+            "evidence": "필수 항목 누락 또는 승인권자 정보가 없어 티켓 제출에 실패합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)요청서제출실패 -OCCURS_IN-> (System)티켓시스템",
+            "evidence": "요청서를 제출할 수 없습니다는 티켓 시스템에서 발생하는 오류입니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Error)요청서제출실패 -RESOLVED_BY-> (Solution)요청서제출절차",
+            "evidence": "요청서를 제출하려면 필수 항목과 승인권자 정보를 모두 채워야 합니다.",
+            "cause": "source_wrong"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "티켓 시스템에서 요청서를 제출할 수 없습니다",
+            "evidence": "요청서를 제출할 수 없습니다는 티켓 시스템에서 발생하는 오류입니다.",
+            "chunk_ids": [
+              "GD-007#0"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "IT서비스데스크",
+            "evidence": "절차 확인이 필요한 경우 IT서비스데스크로 문의합니다.",
+            "chunk_ids": [
+              "GD-007#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)?티켓시스템에서요청서를제출할수없습니다 -OCCURS_IN-> (System)티켓시스템",
+            "evidence": "요청서를 제출할 수 없습니다는 티켓 시스템에서 발생하는 오류입니다."
+          },
+          {
+            "relation": "(Error)?티켓시스템에서요청서를제출할수없습니다 -RESOLVED_BY-> (Solution)요청서제출절차",
+            "evidence": "요청서를 제출하려면 필수 항목과 승인권자 정보를 모두 채워야 합니다."
+          },
+          {
+            "relation": "(System)티켓시스템 -OWNED_BY-> (Team)?it서비스데스크",
+            "evidence": "절차 확인이 필요한 경우 IT서비스데스크로 문의합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-008",
+      "gold_ids": [
+        "K021"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "E-101",
+            "evidence": "클라이언트 인증서가 만료되면 VPN 접속이 거부됩니다."
+          },
+          {
+            "type": "Solution",
+            "name": "인증서 재발급",
+            "evidence": "인증서가 만료되면 새 클라이언트 인증서를 발급받아 다시 설치해야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-101 -OCCURS_IN-> (System)vpn",
+            "evidence": "클라이언트 인증서가 만료되면 VPN 접속이 거부됩니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Error)e-101 -RESOLVED_BY-> (Solution)인증서재발급",
+            "evidence": "인증서가 만료되면 새 클라이언트 인증서를 발급받아 다시 설치해야 합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "클라이언트 인증서 만료 시 재발급",
+            "evidence": "VPN 접속이 안 될 때는 클라이언트 인증서 만료 여부를 먼저 확인하고 재발급 절차를 진행합니다.",
+            "chunk_ids": [
+              "GD-008#0"
+            ]
+          },
+          {
+            "type": "Solution",
+            "name": "인증서 재발급",
+            "evidence": "VPN 클라이언트 인증서 만료로 접속이 되지 않는 경우에는 위 절차에 따라 인증서 재발급을 진행합니다.",
+            "chunk_ids": [
+              "GD-008#1"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-009",
+      "gold_ids": [
+        "K022"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "E-202",
+            "evidence": "계정에 등록된 인증 기기가 없으면 MFA 승인이 진행되지 않습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-202 -OCCURS_IN-> (System)mfa",
+            "evidence": "계정에 등록된 인증 기기가 없으면 MFA 승인이 진행되지 않습니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Error)e-202 -RESOLVED_BY-> (Solution)인증기기재등록",
+            "evidence": "인증 기기가 없을 때는 휴대폰 앱을 다시 등록하는 절차가 필요합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "MFA 기기 미등록",
+            "evidence": "새 휴대폰으로 바꾼 뒤 MFA 기기가 등록되지 않으면 인증이 진행되지 않습니다.",
+            "chunk_ids": [
+              "GD-009#0"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "처리 중 안내 화면이 예상과 다르게 보이거나 등록이 완료되지 않는 경우 보안운영팀에 문의합니다.",
+            "chunk_ids": [
+              "GD-009#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)?mfa기기미등록 -OCCURS_IN-> (System)mfa",
+            "evidence": "새 휴대폰으로 바꾼 뒤 MFA 기기가 등록되지 않으면 인증이 진행되지 않습니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-010",
+      "gold_ids": [
+        "K023"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "열람 권한 신청",
+            "evidence": "열람 권한이 없으면 문서 소유 부서에 권한 신청을 해야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-601 -RESOLVED_BY-> (Solution)열람권한신청",
+            "evidence": "열람 권한이 없으면 문서 소유 부서에 권한 신청을 해야 합니다.",
+            "cause": "target_wrong"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "DRM 열람 권한 신청",
+            "evidence": "문서 열람 권한이 없어 문서를 열 수 없는 경우 E-601 현상으로 확인할 수 있으며, 이 경우에도 동일한 절차로 처리합니다.",
+            "chunk_ids": [
+              "GD-010#0"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "열람 권한 신청 진행 중 확인이 필요한 사항은 보안운영팀에 문의합니다.",
+            "chunk_ids": [
+              "GD-010#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-601 -RESOLVED_BY-> (Solution)?drm열람권한신청",
+            "evidence": "문서 열람 권한이 없어 문서를 열 수 없는 경우 E-601 현상으로 확인할 수 있으며, 이 경우에도 동일한 절차로 처리합니다."
+          },
+          {
+            "relation": "(System)drm -OWNED_BY-> (Team)?보안운영팀",
+            "evidence": "열람 권한 신청 진행 중 확인이 필요한 사항은 보안운영팀에 문의합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-011",
+      "gold_ids": [
+        "K024"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "E-901",
+            "evidence": "형상관리 쓰기 권한이 없는 계정은 저장소에 푸시할 수 없습니다."
+          },
+          {
+            "type": "Solution",
+            "name": "쓰기 권한 신청",
+            "evidence": "푸시가 막히면 저장소 쓰기 권한을 별도로 신청해야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-901 -OCCURS_IN-> (System)형상관리",
+            "evidence": "형상관리 쓰기 권한이 없는 계정은 저장소에 푸시할 수 없습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Error)e-901 -RESOLVED_BY-> (Solution)쓰기권한신청",
+            "evidence": "푸시가 막히면 저장소 쓰기 권한을 별도로 신청해야 합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Permission",
+            "name": "형상관리 WRITE",
+            "evidence": "저장소에 코드를 올리려면 형상관리 쓰기 권한이 필요합니다.",
+            "chunk_ids": [
+              "GD-011#0",
+              "GD-011#1"
+            ]
+          },
+          {
+            "type": "Solution",
+            "name": "형상관리 저장소 푸시 권한 신청",
+            "evidence": "## 절차",
+            "chunk_ids": [
+              "GD-011#1"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "개발플랫폼팀",
+            "evidence": "권한 신청 및 반영 여부 확인이 필요한 경우 개발플랫폼팀에 문의합니다.",
+            "chunk_ids": [
+              "GD-011#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)?형상관리write -ON-> (System)형상관리",
+            "evidence": "저장소에 코드를 올리려면 형상관리 쓰기 권한이 필요합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-012",
+      "gold_ids": [
+        "K025"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "연결 실패",
+            "evidence": "관리 서버와 통신할 수 없으면 EDR 정책 동기화가 중단됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)연결실패 -OCCURS_IN-> (System)edr",
+            "evidence": "관리 서버와 통신할 수 없으면 EDR 정책 동기화가 중단됩니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Error)연결실패 -RESOLVED_BY-> (Solution)정책동기화절차",
+            "evidence": "관리 서버 통신 오류는 에이전트 재연결 후 정책 동기화로 처리합니다.",
+            "cause": "source_wrong"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "관리 서버",
+            "evidence": "이 문서는 EDR에서 관리 서버와의 통신이 원활하지 않아 정책 수신이 지연되거나 중단되는 경우에 대한 기본 안내입니다.",
+            "chunk_ids": [
+              "GD-012#0"
+            ]
+          },
+          {
+            "type": "Error",
+            "name": "정책 수신 지연",
+            "evidence": "이 문서는 EDR에서 관리 서버와의 통신이 원활하지 않아 정책 수신이 지연되거나 중단되는 경우에 대한 기본 안내입니다.",
+            "chunk_ids": [
+              "GD-012#0"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "보안운영팀이 점검 및 조치할 때 참고합니다.",
+            "chunk_ids": [
+              "GD-012#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(System)edr -DEPENDS_ON-> (System)?관리서버",
+            "evidence": "이 문서는 EDR에서 관리 서버와의 통신이 원활하지 않아 정책 수신이 지연되거나 중단되는 경우에 대한 기본 안내입니다."
+          },
+          {
+            "relation": "(Error)?정책수신지연 -RESOLVED_BY-> (Solution)정책동기화절차",
+            "evidence": "관리 서버 통신 오류는 에이전트 재연결 후 정책 동기화로 처리합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-013",
+      "gold_ids": [
+        "K026"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "조치 후에도 동일한 상태가 계속되면 보안운영팀에 문의합니다.",
+            "chunk_ids": [
+              "GD-013#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-014",
+      "gold_ids": [
+        "K027"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "암호화 문서 전송 실패",
+            "evidence": "DRM이 적용된 문서를 해제하지 않고 전송하려 하면 암호화된 문서는 전송할 수 없습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)암호화문서전송실패 -OCCURS_IN-> (System)망연계",
+            "evidence": "DRM이 적용된 문서를 해제하지 않고 전송하려 하면 암호화된 문서는 전송할 수 없습니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Error)암호화문서전송실패 -RESOLVED_BY-> (Solution)반출재신청절차",
+            "evidence": "암호화된 문서는 DRM 해제 후 반출을 다시 신청해야 합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "DRM",
+            "evidence": "DRM이 적용된 문서를 해제하지 않고 전송하려 하면 망연계 전송이 거부됩니다.",
+            "chunk_ids": [
+              "GD-014#0",
+              "GD-014#1"
+            ]
+          },
+          {
+            "type": "Error",
+            "name": "망연계 전송 거부",
+            "evidence": "DRM이 적용된 문서를 해제하지 않고 전송하려 하면 망연계 전송이 거부됩니다.",
+            "chunk_ids": [
+              "GD-014#0"
+            ]
+          },
+          {
+            "type": "Error",
+            "name": "암호화된 문서는 전송할 수 없습니다",
+            "evidence": "DRM이 적용된 문서를 해제하지 않고 전송하려 하면 암호화된 문서는 전송할 수 없습니다.",
+            "chunk_ids": [
+              "GD-014#0"
+            ]
+          },
+          {
+            "type": "Permission",
+            "name": "망연계 반출",
+            "evidence": "망연계 반출 요청을 다시 제출합니다.",
+            "chunk_ids": [
+              "GD-014#1"
+            ]
+          },
+          {
+            "type": "Permission",
+            "name": "DRM 해제",
+            "evidence": "필요한 경우 문서 소유자 또는 승인 절차를 통해 DRM 해제를 진행합니다.",
+            "chunk_ids": [
+              "GD-014#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)?망연계전송거부 -OCCURS_IN-> (System)망연계",
+            "evidence": "DRM이 적용된 문서를 해제하지 않고 전송하려 하면 망연계 전송이 거부됩니다."
+          },
+          {
+            "relation": "(Error)?암호화된문서는전송할수없습니다 -OCCURS_IN-> (System)망연계",
+            "evidence": "DRM이 적용된 문서를 해제하지 않고 전송하려 하면 암호화된 문서는 전송할 수 없습니다."
+          },
+          {
+            "relation": "(Permission)?망연계반출 -ON-> (System)망연계",
+            "evidence": "망연계 반출 요청을 다시 제출합니다."
+          },
+          {
+            "relation": "(Permission)?drm해제 -ON-> (System)?drm",
+            "evidence": "필요한 경우 문서 소유자 또는 승인 절차를 통해 DRM 해제를 진행합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-015",
+      "gold_ids": [
+        "K028"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "인프라운영팀",
+            "evidence": "권한 부여가 필요하거나 적용 범위를 확인해야 하는 경우 인프라운영팀으로 문의하시기 바랍니다.",
+            "chunk_ids": [
+              "GD-015#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-017",
+      "gold_ids": [
+        "K032"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "인프라운영팀",
+            "evidence": "권한 검토 및 예외 확인이 필요한 경우 인프라운영팀에 문의합니다.",
+            "chunk_ids": [
+              "GD-017#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-018",
+      "gold_ids": [
+        "K033"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "형상관리",
+            "evidence": "배포시스템은 형상관리의 코드를 빌드해 개발계와 운영계에 배포하는 시스템입니다.",
+            "chunk_ids": [
+              "GD-018#0"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "개발플랫폼팀",
+            "evidence": "운영계 배포 승인 절차에 대한 문의는 개발플랫폼팀으로 요청합니다.",
+            "chunk_ids": [
+              "GD-018#1"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-019",
+      "gold_ids": [
+        "K035"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)티켓시스템관리자 -ON-> (System)티켓시스템",
+            "evidence": "티켓 시스템 관리자는 요청 유형과 처리 흐름을 변경할 수 있는 관리자 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-020",
+      "gold_ids": [
+        "K036"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "임원의 메일 외부발송은 보안운영팀 승인 후에만 허용합니다.",
+            "chunk_ids": [
+              "GD-020#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-021",
+      "gold_ids": [
+        "K038"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)메일대용량첨부 -ON-> (System)메일",
+            "evidence": "메일 대용량첨부 권한이 있으면 큰 파일을 메일로 첨부할 수 있습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "인프라운영팀",
+            "evidence": "운영 기준에 대한 문의는 인프라운영팀으로 요청합니다.",
+            "chunk_ids": [
+              "GD-021#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-022",
+      "gold_ids": [
+        "K039"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)운영dbread -ON-> (System)운영db",
+            "evidence": "운영DB READ는 운영DB의 데이터를 조회할 수 있는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "정책 해석이 필요한 경우 DB운영팀에 문의합니다.",
+            "chunk_ids": [
+              "GD-022#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-023",
+      "gold_ids": [
+        "K040"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)메일대용량첨부 -ON-> (System)메일",
+            "evidence": "메일 대용량첨부는 큰 파일을 일반 첨부 한도보다 넉넉하게 보낼 수 있는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "인프라운영팀",
+            "evidence": "정책 해석이나 적용 범위에 대한 문의는 인프라운영팀으로 연락하시기 바랍니다.",
+            "chunk_ids": [
+              "GD-023#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-024",
+      "gold_ids": [
+        "K041"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)개발dbread -ON-> (System)개발db",
+            "evidence": "개발DB READ는 개발DB를 조회할 수 있는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "정책 해석이 필요한 경우 DB운영팀으로 문의합니다.",
+            "chunk_ids": [
+              "GD-024#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-025",
+      "gold_ids": [
+        "K042"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다.",
+            "chunk_ids": [
+              "GD-025#0"
+            ]
+          },
+          {
+            "type": "Solution",
+            "name": "백신 검사 예외 유지",
+            "evidence": "임원의 백신 검사 예외는 2025년 말까지 유지 방식이었고 2026년부터 사전 승인 방식으로 바뀝니다.",
+            "chunk_ids": [
+              "GD-025#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-026",
+      "gold_ids": [
+        "K043"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "정책 적용과 관련한 문의는 DB운영팀으로 접수해 주시기 바랍니다.",
+            "chunk_ids": [
+              "GD-026#1"
+            ]
+          },
+          {
+            "type": "Policy",
+            "name": "외주 개발DB 쓰기 사전 승인 필요 (2026-05-28)",
+            "evidence": "해당 정책은 개발DB WRITE 권한에 대해 사전 승인을 요구합니다.",
+            "chunk_ids": [
+              "GD-026#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Policy)?외주개발db쓰기사전승인필요(2026-05-28) -GOVERNS-> (Permission)개발dbwrite",
+            "evidence": "해당 정책은 개발DB WRITE 권한에 대해 사전 승인을 요구합니다."
+          },
+          {
+            "relation": "(Policy)?외주개발db쓰기사전승인필요(2026-05-28) -APPLIES_TO-> (UserGroup)외주",
+            "evidence": "외주 인력의 개발DB 쓰기 권한 요청 시에는 이 기준을 따릅니다."
+          },
+          {
+            "relation": "(Policy)?외주개발db쓰기사전승인필요(2026-05-28) -SUPERSEDES-> (Policy)외주개발db쓰기금지(2025-01-01)",
+            "evidence": "이 문서는 기존 외주 개발DB 쓰기 금지 규정을 대체합니다."
+          },
+          {
+            "relation": "(System)개발db -OWNED_BY-> (Team)?db운영팀",
+            "evidence": "정책 적용과 관련한 문의는 DB운영팀으로 접수해 주시기 바랍니다."
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "외주",
+              "개발dbwrite",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-05-28",
+            "evidence": "해당 정책은 개발DB WRITE 권한에 대해 사전 승인을 요구합니다."
+          },
+          {
+            "policy": [
+              "외주",
+              "?GOVERNS없음:외주개발db쓰기금지(이전)",
+              "DENY"
+            ],
+            "valid_from": null,
+            "evidence": "이 문서는 기존 외주 개발DB 쓰기 금지 규정을 대체합니다."
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "GD-027",
+      "gold_ids": [
+        "K044"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "문의가 필요한 경우 DB운영팀으로 연락하시기 바랍니다.",
+            "chunk_ids": [
+              "GD-027#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(System)운영db -OWNED_BY-> (Team)?db운영팀",
+            "evidence": "문의가 필요한 경우 DB운영팀으로 연락하시기 바랍니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-028",
+      "gold_ids": [
+        "K045"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "임원 운영계 배포 사전 승인 정책",
+            "evidence": "이 문서는 2026년 1월 1일 이후 적용되는 운영계 배포 관련 정책을 안내합니다.",
+            "chunk_ids": [
+              "GD-028#0"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "개발플랫폼팀",
+            "evidence": "문의가 필요한 경우 개발플랫폼팀을 통해 확인합니다.",
+            "chunk_ids": [
+              "GD-028#1"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": [
+          {
+            "policy": [
+              "임원",
+              "?GOVERNS없음:임원운영계배포사전승인정책",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "이 문서는 2026년 1월 1일 이후 적용되는 운영계 배포 관련 정책을 안내합니다."
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "GD-029",
+      "gold_ids": [
+        "K046"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "2026년 1월 1일부터 정규직이 EDR 예외를 등록하려면 보안팀 사전 승인이 필요합니다.",
+            "chunk_ids": [
+              "GD-029#0",
+              "GD-029#1"
+            ]
+          },
+          {
+            "type": "Policy",
+            "name": "정규직 EDR 예외 등록 사전 승인",
+            "evidence": "정규직이 EDR 예외 등록이 필요한 경우, 사전에 보안운영팀 승인을 요청합니다.",
+            "chunk_ids": [
+              "GD-029#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Policy)?정규직edr예외등록사전승인 -GOVERNS-> (Permission)edr예외등록",
+            "evidence": "정규직이 EDR 예외 등록이 필요한 경우, 사전에 보안운영팀 승인을 요청합니다."
+          },
+          {
+            "relation": "(Policy)?정규직edr예외등록사전승인 -APPLIES_TO-> (UserGroup)정규직",
+            "evidence": "정규직이 EDR 예외 등록이 필요한 경우, 사전에 보안운영팀 승인을 요청합니다."
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "정규직",
+              "edr예외등록",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": null,
+            "evidence": "정규직이 EDR 예외 등록이 필요한 경우, 사전에 보안운영팀 승인을 요청합니다."
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "GD-030",
+      "gold_ids": [
+        "K047"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)edr예외등록 -ON-> (System)edr",
+            "evidence": "EDR 예외 등록 권한은 EDR 차단 정책의 예외를 등록하는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "GD-032",
+      "gold_ids": [
+        "K049"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "형상관리 쓰기 허용 (2025-01-01)",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)형상관리write -ON-> (System)형상관리",
+            "evidence": "형상관리 쓰기 권한은 저장소에 변경 내용을 푸시하는 권한입니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Policy)형상관리쓰기허용(2025-01-01) -GOVERNS-> (Permission)형상관리write",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)형상관리쓰기허용(2025-01-01) -APPLIES_TO-> (UserGroup)시스템관리자",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Policy)형상관리쓰기사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)형상관리쓰기허용(2025-01-01)",
+            "evidence": "시스템 관리자의 형상관리 쓰기는 2025년에는 허용이었고 2026년부터 사전 승인으로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "시스템관리자",
+              "형상관리write",
+              "ALLOW"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Permission",
+            "name": "형상관리 쓰기",
+            "evidence": "형상관리 쓰기 권한은 저장소에 변경 내용을 푸시하는 권한입니다.",
+            "chunk_ids": [
+              "GD-032#0"
+            ]
+          },
+          {
+            "type": "Policy",
+            "name": "시스템 관리자 형상관리 쓰기 허용 (2025-01-01)",
+            "evidence": "시스템 관리자의 형상관리 쓰기는 2025년에는 허용이었고 2026년부터 사전 승인으로 바뀝니다.",
+            "chunk_ids": [
+              "GD-032#0"
+            ]
+          },
+          {
+            "type": "Policy",
+            "name": "시스템 관리자 형상관리 쓰기 사전 승인 (2026-01-01)",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다.",
+            "chunk_ids": [
+              "GD-032#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)?형상관리쓰기 -ON-> (System)형상관리",
+            "evidence": "형상관리 쓰기 권한은 저장소에 변경 내용을 푸시하는 권한입니다."
+          },
+          {
+            "relation": "(Policy)?시스템관리자형상관리쓰기허용(2025-01-01) -GOVERNS-> (Permission)?형상관리쓰기",
+            "evidence": "시스템 관리자의 형상관리 쓰기는 2025년에는 허용이었고 2026년부터 사전 승인으로 바뀝니다."
+          },
+          {
+            "relation": "(Policy)?시스템관리자형상관리쓰기허용(2025-01-01) -APPLIES_TO-> (UserGroup)시스템관리자",
+            "evidence": "시스템 관리자의 형상관리 쓰기는 2025년에는 허용이었고 2026년부터 사전 승인으로 바뀝니다."
+          },
+          {
+            "relation": "(Policy)?시스템관리자형상관리쓰기사전승인(2026-01-01) -GOVERNS-> (Permission)?형상관리쓰기",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다."
+          },
+          {
+            "relation": "(Policy)?시스템관리자형상관리쓰기사전승인(2026-01-01) -APPLIES_TO-> (UserGroup)시스템관리자",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다."
+          },
+          {
+            "relation": "(Policy)?시스템관리자형상관리쓰기사전승인(2026-01-01) -SUPERSEDES-> (Policy)?시스템관리자형상관리쓰기허용(2025-01-01)",
+            "evidence": "이 정책은 기존의 형상관리 쓰기 허용 정책을 대체합니다."
+          },
+          {
+            "relation": "(System)형상관리 -OWNED_BY-> (Team)개발플랫폼팀",
+            "evidence": "형상관리 쓰기 승인 정책은 개발플랫폼팀이 운영합니다."
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "시스템관리자",
+              "?형상관리쓰기",
+              "ALLOW"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "시스템 관리자의 형상관리 쓰기는 2025년에는 허용이었고 2026년부터 사전 승인으로 바뀝니다."
+          },
+          {
+            "policy": [
+              "시스템관리자",
+              "?형상관리쓰기",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다."
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "MN-001",
+      "gold_ids": [
+        "K004",
+        "K005"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "해외 VPN 접속 허용 (2025-01-01)",
+            "evidence": "2025년 1월 1일부터 정규직 직원은 별도 신청 없이 해외에서 VPN에 접속할 수 있습니다."
+          },
+          {
+            "type": "Policy",
+            "name": "해외 VPN 접속 승인 필요 (2026-01-01)",
+            "evidence": "2026년 1월 1일부터 해외에서 VPN에 접속하려면 출국 전에 보안 담당자의 승인을 받아야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)vpn해외접속 -ON-> (System)vpn",
+            "evidence": "해외 VPN 접속 권한은 해외에서 사내 VPN으로 내부 시스템을 조회할 수 있는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          },
+          {
+            "relation": "(Policy)해외vpn접속허용(2025-01-01) -GOVERNS-> (Permission)vpn해외접속",
+            "evidence": "2025년 1월 1일부터 정규직 직원은 별도 신청 없이 해외에서 VPN에 접속할 수 있습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)해외vpn접속허용(2025-01-01) -APPLIES_TO-> (UserGroup)정규직",
+            "evidence": "2025년 1월 1일부터 정규직 직원은 별도 신청 없이 해외에서 VPN에 접속할 수 있습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)해외vpn접속승인필요(2026-01-01) -GOVERNS-> (Permission)vpn해외접속",
+            "evidence": "2026년 1월 1일부터 해외에서 VPN에 접속하려면 출국 전에 보안 담당자의 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)해외vpn접속승인필요(2026-01-01) -APPLIES_TO-> (UserGroup)정규직",
+            "evidence": "2026년 1월 1일부터 해외에서 VPN에 접속하려면 출국 전에 보안 담당자의 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)해외vpn접속승인필요(2026-01-01) -SUPERSEDES-> (Policy)해외vpn접속허용(2025-01-01)",
+            "evidence": "해외 VPN 접속을 자유롭게 허용하던 기존 규정은 2025년 12월 31일로 폐지되고 사전 승인제로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "정규직",
+              "vpn해외접속",
+              "ALLOW"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 정규직 직원은 별도 신청 없이 해외에서 VPN에 접속할 수 있습니다."
+          },
+          {
+            "policy": [
+              "정규직",
+              "vpn해외접속",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 해외에서 VPN에 접속하려면 출국 전에 보안 담당자의 승인을 받아야 합니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "MFA 인증 장애",
+            "evidence": "MFA 인증 실패 메시지 재현 및 운영 현황 확인",
+            "chunk_ids": [
+              "MN-001#1"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-002",
+      "gold_ids": [
+        "K018",
+        "K039"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "운영DB 권한 없음",
+            "evidence": "운영DB 접속 계정에 해당 스키마 권한이 부여되지 않으면 접속이 거부됩니다."
+          },
+          {
+            "type": "Policy",
+            "name": "운영DB 읽기 허용 (2026-01-01)",
+            "evidence": "2026년부터 시스템 관리자는 운영DB 조회를 별도 승인 없이 할 수 있습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)운영db권한없음 -OCCURS_IN-> (System)운영db",
+            "evidence": "접속 권한이 없습니다는 운영DB에서 발생하는 오류입니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Error)운영db권한없음 -RESOLVED_BY-> (Solution)운영db접속신청",
+            "evidence": "운영DB 접속 권한이 없으면 담당 팀에 권한 신청을 먼저 해야 합니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Permission)운영dbread -ON-> (System)운영db",
+            "evidence": "운영DB READ는 운영DB의 데이터를 조회할 수 있는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          },
+          {
+            "relation": "(Policy)운영db읽기허용(2026-01-01) -GOVERNS-> (Permission)운영dbread",
+            "evidence": "2026년부터 시스템 관리자는 운영DB 조회를 별도 승인 없이 할 수 있습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)운영db읽기허용(2026-01-01) -APPLIES_TO-> (UserGroup)시스템관리자",
+            "evidence": "2026년부터 시스템 관리자는 운영DB 조회를 별도 승인 없이 할 수 있습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)운영db읽기허용(2026-01-01) -SUPERSEDES-> (Policy)운영db읽기사전승인(2025-01-01)",
+            "evidence": "운영DB 읽기 사전승인 규정은 2025년 말로 종료되고 2026년부터는 허용으로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "시스템관리자",
+              "운영dbread",
+              "ALLOW"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년부터 시스템 관리자는 운영DB 조회를 별도 승인 없이 할 수 있습니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "접속 권한이 없습니다",
+            "evidence": "접속 권한이 없습니다는 운영DB에서 발생하는 오류입니다.",
+            "chunk_ids": [
+              "MN-002#0"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "운영DB 접속 신청 시에는 사용 목적과 접속 대상 스키마를 먼저 확인한 뒤, 권한 신청서에 필요한 계정 정보와 사유를 적어 DB운영팀 승인을 받는 흐름으로 안내했다.",
+            "chunk_ids": [
+              "MN-002#0",
+              "MN-002#1"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)?접속권한이없습니다 -OCCURS_IN-> (System)운영db",
+            "evidence": "접속 권한이 없습니다는 운영DB에서 발생하는 오류입니다."
+          },
+          {
+            "relation": "(Error)?접속권한이없습니다 -RESOLVED_BY-> (Solution)운영db접속신청",
+            "evidence": "운영DB 접속 권한이 없으면 담당 팀에 권한 신청을 먼저 해야 합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-003",
+      "gold_ids": [
+        "K029",
+        "K058"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)전자결재관리자 -ON-> (System)그룹웨어",
+            "evidence": "전자결재 관리자 권한이 있으면 결재 설정과 양식 관리를 할 수 있습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(System)그룹웨어 -OWNED_BY-> (Team)인프라운영팀",
+            "evidence": "AD 계정과 SSO는 인프라운영팀이 운영합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-004",
+      "gold_ids": [
+        "K033",
+        "K045"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Permission",
+            "name": "운영계 배포",
+            "evidence": "운영계 배포는 운영 환경에 변경을 반영하는 고위험 권한입니다."
+          },
+          {
+            "type": "Policy",
+            "name": "임원 운영계 배포 승인",
+            "evidence": "임원의 운영계 배포는 배포 승인권자의 사전 승인이 있어야 가능합니다."
+          },
+          {
+            "type": "Policy",
+            "name": "운영계 배포 허용 (2025-01-01)",
+            "evidence": "2025년 1월 1일부터 임원은 운영계 배포를 할 수 있습니다."
+          },
+          {
+            "type": "Policy",
+            "name": "운영계 배포 사전 승인 필요 (2026-01-01)",
+            "evidence": "2026년 1월 1일부터 임원이 운영계 배포를 하려면 배포 전 승인을 받아야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)운영계배포 -ON-> (System)배포시스템",
+            "evidence": "운영계 배포는 운영 환경에 변경을 반영하는 고위험 권한입니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)임원운영계배포승인 -GOVERNS-> (Permission)운영계배포",
+            "evidence": "임원의 운영계 배포는 배포 승인권자의 사전 승인이 있어야 가능합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)임원운영계배포승인 -APPLIES_TO-> (UserGroup)임원",
+            "evidence": "임원의 운영계 배포는 배포 승인권자의 사전 승인이 있어야 가능합니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Policy)운영계배포허용(2025-01-01) -GOVERNS-> (Permission)운영계배포",
+            "evidence": "2025년 1월 1일부터 임원은 운영계 배포를 할 수 있습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)운영계배포허용(2025-01-01) -APPLIES_TO-> (UserGroup)임원",
+            "evidence": "2025년 1월 1일부터 임원은 운영계 배포를 할 수 있습니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Policy)운영계배포사전승인필요(2026-01-01) -GOVERNS-> (Permission)운영계배포",
+            "evidence": "2026년 1월 1일부터 임원이 운영계 배포를 하려면 배포 전 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)운영계배포사전승인필요(2026-01-01) -APPLIES_TO-> (UserGroup)임원",
+            "evidence": "2026년 1월 1일부터 임원이 운영계 배포를 하려면 배포 전 승인을 받아야 합니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Policy)운영계배포사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)운영계배포허용(2025-01-01)",
+            "evidence": "운영계 배포 허용 규정은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "임원",
+              "운영계배포",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": null,
+            "evidence": "임원의 운영계 배포는 배포 승인권자의 사전 승인이 있어야 가능합니다."
+          },
+          {
+            "policy": [
+              "임원",
+              "운영계배포",
+              "ALLOW"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 임원은 운영계 배포를 할 수 있습니다."
+          },
+          {
+            "policy": [
+              "임원",
+              "운영계배포",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 임원이 운영계 배포를 하려면 배포 전 승인을 받아야 합니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "형상관리",
+            "evidence": "배포시스템은 형상관리의 코드를 빌드해 개발계와 운영계에 배포하는 시스템입니다.",
+            "chunk_ids": [
+              "MN-004#0"
+            ]
+          },
+          {
+            "type": "Policy",
+            "name": "임원 운영계 배포 승인 필요 (2025-01-01)",
+            "evidence": "2025년 1월 1일부터 임원은 운영계 배포를 할 수 있습니다.",
+            "chunk_ids": [
+              "MN-004#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(System)배포시스템 -DEPENDS_ON-> (System)?형상관리",
+            "evidence": "배포시스템은 형상관리의 코드를 빌드해 개발계와 운영계에 배포하는 시스템입니다."
+          },
+          {
+            "relation": "(Policy)?임원운영계배포승인필요(2025-01-01) -APPLIES_TO-> (UserGroup)임원",
+            "evidence": "2025년 1월 1일부터 임원은 운영계 배포를 할 수 있습니다."
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "임원",
+              "?GOVERNS없음:임원운영계배포승인필요(2025-01-01)",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 임원은 운영계 배포를 할 수 있습니다."
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "MN-005",
+      "gold_ids": [
+        "K040"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "대용량첨부 금지 (2025-07-01)",
+            "evidence": "2025년 7월 1일부터는 신규 입사자의 메일 대용량첨부가 금지됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)메일대용량첨부 -ON-> (System)메일",
+            "evidence": "메일 대용량첨부는 큰 파일을 일반 첨부 한도보다 넉넉하게 보낼 수 있는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          },
+          {
+            "relation": "(Policy)대용량첨부금지(2025-07-01) -GOVERNS-> (Permission)메일대용량첨부",
+            "evidence": "2025년 7월 1일부터는 신규 입사자의 메일 대용량첨부가 금지됩니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)대용량첨부금지(2025-07-01) -APPLIES_TO-> (UserGroup)신규입사자",
+            "evidence": "2025년 7월 1일부터는 신규 입사자의 메일 대용량첨부가 금지됩니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)대용량첨부금지(2025-07-01) -SUPERSEDES-> (Policy)대용량첨부허용(2025-01-01)",
+            "evidence": "신규 입사자의 메일 대용량첨부는 2025년 6월 30일 이후 허용에서 금지로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "신규입사자",
+              "메일대용량첨부",
+              "DENY"
+            ],
+            "valid_from": "2025-07-01",
+            "evidence": "2025년 7월 1일부터는 신규 입사자의 메일 대용량첨부가 금지됩니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-006",
+      "gold_ids": [
+        "K041"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "개발DB 읽기 허용 (2026-01-01)",
+            "evidence": "2026년부터 외주 인력은 개발DB를 조회할 수 있습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)개발dbread -ON-> (System)개발db",
+            "evidence": "개발DB READ는 개발DB를 조회할 수 있는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          },
+          {
+            "relation": "(Policy)개발db읽기허용(2026-01-01) -GOVERNS-> (Permission)개발dbread",
+            "evidence": "2026년부터 외주 인력은 개발DB를 조회할 수 있습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)개발db읽기허용(2026-01-01) -APPLIES_TO-> (UserGroup)외주",
+            "evidence": "2026년부터 외주 인력은 개발DB를 조회할 수 있습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)개발db읽기허용(2026-01-01) -SUPERSEDES-> (Policy)개발db읽기차단(2025-01-01)",
+            "evidence": "외주의 개발DB 조회 규정은 2025년 말까지 차단이었고 2026년부터 허용으로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "외주",
+              "개발dbread",
+              "ALLOW"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년부터 외주 인력은 개발DB를 조회할 수 있습니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-007",
+      "gold_ids": [
+        "K042"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "백신 예외 사전승인 (2026-01-01)",
+            "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)백신검사예외 -ON-> (System)백신",
+            "evidence": "백신 검사 예외는 백신 검사를 잠시 제외하는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          },
+          {
+            "relation": "(Policy)백신예외사전승인(2026-01-01) -GOVERNS-> (Permission)백신검사예외",
+            "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)백신예외사전승인(2026-01-01) -APPLIES_TO-> (UserGroup)임원",
+            "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)백신예외사전승인(2026-01-01) -SUPERSEDES-> (Policy)백신예외유지(2025-01-01)",
+            "evidence": "임원의 백신 검사 예외는 2025년 말까지 유지 방식이었고 2026년부터 사전 승인 방식으로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "임원",
+              "백신검사예외",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "보안운영팀이 예외 적용 현황을 점검한다.",
+            "chunk_ids": [
+              "MN-007#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-008",
+      "gold_ids": [
+        "K043"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "외주 개발DB 쓰기 사전 승인 필요 (2026-01-01)",
+            "evidence": "2026년 1월 1일부터 외주 인력이 개발DB에 쓰기 권한을 받으려면 사전 승인을 받아야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Policy)외주개발db쓰기사전승인필요(2026-01-01) -GOVERNS-> (Permission)개발dbwrite",
+            "evidence": "2026년 1월 1일부터 외주 인력이 개발DB에 쓰기 권한을 받으려면 사전 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)외주개발db쓰기사전승인필요(2026-01-01) -APPLIES_TO-> (UserGroup)외주",
+            "evidence": "2026년 1월 1일부터 외주 인력이 개발DB에 쓰기 권한을 받으려면 사전 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)외주개발db쓰기사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)외주개발db쓰기금지(2025-01-01)",
+            "evidence": "기존 외주 개발DB 쓰기 금지 규정은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "외주",
+              "개발dbwrite",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 외주 인력이 개발DB에 쓰기 권한을 받으려면 사전 승인을 받아야 합니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "관련 문의는 DB운영팀이 계속 응대한다.",
+            "chunk_ids": [
+              "MN-008#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-009",
+      "gold_ids": [
+        "K044"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "운영DB 관리자 사전 승인 필요 (2026-01-01)",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 운영DB 관리자 권한을 받으려면 사전 승인을 받아야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)운영dbadmin -ON-> (System)운영db",
+            "evidence": "운영DB ADMIN 권한은 운영DB의 계정·권한·백업을 관리할 수 있는 관리자 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          },
+          {
+            "relation": "(Policy)운영db관리자사전승인필요(2026-01-01) -GOVERNS-> (Permission)운영dbadmin",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 운영DB 관리자 권한을 받으려면 사전 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)운영db관리자사전승인필요(2026-01-01) -APPLIES_TO-> (UserGroup)시스템관리자",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 운영DB 관리자 권한을 받으려면 사전 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)운영db관리자사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)운영db관리자허용(2025-01-01)",
+            "evidence": "기존 운영DB 관리자 허용 정책은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "시스템관리자",
+              "운영dbadmin",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 운영DB 관리자 권한을 받으려면 사전 승인을 받아야 합니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-010",
+      "gold_ids": [
+        "K046"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "EDR",
+            "evidence": "EDR은 PC의 의심 행위를 탐지·차단하는 단말 보안 에이전트입니다."
+          },
+          {
+            "type": "Policy",
+            "name": "EDR 예외 사전 승인 필요 (2026-01-01)",
+            "evidence": "2026년 1월 1일부터 정규직이 EDR 예외를 등록하려면 보안팀 사전 승인이 필요합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)edr예외등록 -ON-> (System)edr",
+            "evidence": "EDR 예외 등록 권한은 허용 목록에 예외를 추가해 차단 정책에서 제외할 수 있는 권한입니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)edr예외사전승인필요(2026-01-01) -GOVERNS-> (Permission)edr예외등록",
+            "evidence": "2026년 1월 1일부터 정규직이 EDR 예외를 등록하려면 보안팀 사전 승인이 필요합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)edr예외사전승인필요(2026-01-01) -APPLIES_TO-> (UserGroup)정규직",
+            "evidence": "2026년 1월 1일부터 정규직이 EDR 예외를 등록하려면 보안팀 사전 승인이 필요합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)edr예외사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)edr예외금지(2025-01-01)",
+            "evidence": "기존 EDR 예외 금지 규정은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "정규직",
+              "edr예외등록",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 정규직이 EDR 예외를 등록하려면 보안팀 사전 승인이 필요합니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "EDR 예외 등록 관련 문의는 보안운영팀이 검토 후 안내한다.",
+            "chunk_ids": [
+              "MN-010#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-011",
+      "gold_ids": [
+        "K047"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "신규 입사자 EDR 예외 금지 (2025-01-01)",
+            "evidence": "2025년 1월 1일부터 신규 입사자는 EDR 예외를 신청할 수 없었습니다."
+          },
+          {
+            "type": "Policy",
+            "name": "신규 입사자 EDR 예외 사전 승인 필요 (2026-01-01)",
+            "evidence": "2026년 1월 1일부터 신규 입사자가 EDR 예외를 등록하려면 보안운영팀 사전 승인을 받아야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)edr예외등록 -ON-> (System)edr",
+            "evidence": "EDR 예외 등록 권한은 EDR 차단 정책의 예외를 등록하는 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          },
+          {
+            "relation": "(Policy)신규입사자edr예외금지(2025-01-01) -GOVERNS-> (Permission)edr예외등록",
+            "evidence": "2025년 1월 1일부터 신규 입사자는 EDR 예외를 신청할 수 없었습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)신규입사자edr예외금지(2025-01-01) -APPLIES_TO-> (UserGroup)신규입사자",
+            "evidence": "2025년 1월 1일부터 신규 입사자는 EDR 예외를 신청할 수 없었습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)신규입사자edr예외사전승인필요(2026-01-01) -GOVERNS-> (Permission)edr예외등록",
+            "evidence": "2026년 1월 1일부터 신규 입사자가 EDR 예외를 등록하려면 보안운영팀 사전 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)신규입사자edr예외사전승인필요(2026-01-01) -APPLIES_TO-> (UserGroup)신규입사자",
+            "evidence": "2026년 1월 1일부터 신규 입사자가 EDR 예외를 등록하려면 보안운영팀 사전 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)신규입사자edr예외사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)신규입사자edr예외금지(2025-01-01)",
+            "evidence": "신규 입사자의 EDR 예외는 2025년에는 금지였고 2026년부터 사전 승인으로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "신규입사자",
+              "edr예외등록",
+              "DENY"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 신규 입사자는 EDR 예외를 신청할 수 없었습니다."
+          },
+          {
+            "policy": [
+              "신규입사자",
+              "edr예외등록",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 신규 입사자가 EDR 예외를 등록하려면 보안운영팀 사전 승인을 받아야 합니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "신규 입사자 EDR 예외 신청 불가 (2025-01-01)",
+            "evidence": "2025년 1월 1일부터 신규 입사자는 EDR 예외를 신청할 수 없었습니다.",
+            "chunk_ids": [
+              "MN-011#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": [
+          {
+            "policy": [
+              "신규입사자",
+              "?GOVERNS없음:신규입사자edr예외신청불가(2025-01-01)",
+              "DENY"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 신규 입사자는 EDR 예외를 신청할 수 없었습니다."
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "MN-012",
+      "gold_ids": [
+        "K048"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "외주 DRM 해제 사전 승인 필요 (2026-01-01)",
+            "evidence": "2026년 1월 1일부터 외주가 DRM 해제를 사용하려면 문서 소유부서와 보안운영팀 승인을 모두 받아야 합니다."
+          },
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "DRM 해제 정책은 보안운영팀이 심사합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Policy)외주drm해제사전승인필요(2026-01-01) -GOVERNS-> (Permission)drm해제",
+            "evidence": "2026년 1월 1일부터 외주가 DRM 해제를 사용하려면 문서 소유부서와 보안운영팀 승인을 모두 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)외주drm해제사전승인필요(2026-01-01) -APPLIES_TO-> (UserGroup)외주",
+            "evidence": "2026년 1월 1일부터 외주가 DRM 해제를 사용하려면 문서 소유부서와 보안운영팀 승인을 모두 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)외주drm해제사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)외주drm해제금지(2025-01-01)",
+            "evidence": "외주의 DRM 해제는 2025년에는 금지였고 2026년부터 사전 승인으로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "외주",
+              "drm해제",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 외주가 DRM 해제를 사용하려면 문서 소유부서와 보안운영팀 승인을 모두 받아야 합니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-013",
+      "gold_ids": [
+        "K049"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Permission",
+            "name": "형상관리 WRITE",
+            "evidence": "형상관리 쓰기 권한은 저장소에 변경 내용을 푸시하는 권한입니다."
+          },
+          {
+            "type": "Policy",
+            "name": "형상관리 쓰기 허용 (2025-01-01)",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다."
+          },
+          {
+            "type": "Policy",
+            "name": "형상관리 쓰기 사전 승인 필요 (2026-01-01)",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)형상관리write -ON-> (System)형상관리",
+            "evidence": "형상관리 쓰기 권한은 저장소에 변경 내용을 푸시하는 권한입니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Policy)형상관리쓰기허용(2025-01-01) -GOVERNS-> (Permission)형상관리write",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)형상관리쓰기허용(2025-01-01) -APPLIES_TO-> (UserGroup)시스템관리자",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Policy)형상관리쓰기사전승인필요(2026-01-01) -GOVERNS-> (Permission)형상관리write",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)형상관리쓰기사전승인필요(2026-01-01) -APPLIES_TO-> (UserGroup)시스템관리자",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Policy)형상관리쓰기사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)형상관리쓰기허용(2025-01-01)",
+            "evidence": "시스템 관리자의 형상관리 쓰기는 2025년에는 허용이었고 2026년부터 사전 승인으로 바뀝니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "시스템관리자",
+              "형상관리write",
+              "ALLOW"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다."
+          },
+          {
+            "policy": [
+              "시스템관리자",
+              "형상관리write",
+              "REQUIRE_APPROVAL"
+            ],
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Permission",
+            "name": "형상관리 쓰기",
+            "evidence": "형상관리 쓰기 권한은 Git 저장소에 코드를 반영하는 권한입니다.",
+            "chunk_ids": [
+              "MN-013#0"
+            ]
+          },
+          {
+            "type": "Policy",
+            "name": "시스템 관리자 형상관리 쓰기 승인 (2025-01-01)",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다.",
+            "chunk_ids": [
+              "MN-013#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)?형상관리쓰기 -ON-> (System)형상관리",
+            "evidence": "형상관리 쓰기 권한은 Git 저장소에 코드를 반영하는 권한입니다."
+          },
+          {
+            "relation": "(Policy)?시스템관리자형상관리쓰기승인(2025-01-01) -GOVERNS-> (Permission)?형상관리쓰기",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다."
+          },
+          {
+            "relation": "(Policy)?시스템관리자형상관리쓰기승인(2025-01-01) -APPLIES_TO-> (UserGroup)시스템관리자",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다."
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "시스템관리자",
+              "?형상관리쓰기",
+              "ALLOW"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다."
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "MN-014",
+      "gold_ids": [
+        "K050"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(System)sso -OWNED_BY-> (Team)인프라운영팀",
+            "evidence": "AD 계정과 SSO는 인프라운영팀이 운영합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-015",
+      "gold_ids": [
+        "K052"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "배포시스템 빌드 실패 E-932 발생 시점과 재현 여부를 정리한다",
+            "evidence": "- 배포시스템 빌드 실패 E-932 발생 시점과 재현 여부를 정리한다. (기한: 2025-03-10)",
+            "chunk_ids": [
+              "MN-015#0"
+            ]
+          },
+          {
+            "type": "Solution",
+            "name": "형상관리 저장소 연동 및 배포시스템 빌드 흐름을 점검하고 결과를 공유한다",
+            "evidence": "- 형상관리 저장소 연동 및 배포시스템 빌드 흐름을 점검하고 결과를 공유한다. (기한: 2025-03-10)",
+            "chunk_ids": [
+              "MN-015#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-932 -RESOLVED_BY-> (Solution)?배포시스템빌드실패e-932발생시점과재현여부를정리한다",
+            "evidence": "- 배포시스템 빌드 실패 E-932 발생 시점과 재현 여부를 정리한다. (기한: 2025-03-10)"
+          },
+          {
+            "relation": "(Error)e-932 -RESOLVED_BY-> (Solution)?형상관리저장소연동및배포시스템빌드흐름을점검하고결과를공유한다",
+            "evidence": "- 형상관리 저장소 연동 및 배포시스템 빌드 흐름을 점검하고 결과를 공유한다. (기한: 2025-03-10)"
+          },
+          {
+            "relation": "(System)배포시스템 -OWNED_BY-> (Team)개발플랫폼팀",
+            "evidence": "배포시스템과 형상관리는 개발플랫폼팀이 운영합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-019",
+      "gold_ids": [
+        "K059"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Error)e-631 -OCCURS_IN-> (System)edr",
+            "evidence": "관리 서버와 통신할 수 없습니다는 E-631 오류입니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "MN-020",
+      "gold_ids": [
+        "K060"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(System)망연계 -DEPENDS_ON-> (System)drm",
+            "evidence": "망연계는 DRM이 적용된 문서를 그대로 전송하지 못하게 막습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0002",
+      "gold_ids": [
+        "K002"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "계정 잠금",
+            "evidence": "비밀번호를 5회 연속 틀리면 AD 계정이 자동으로 잠깁니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)계정잠금 -OCCURS_IN-> (System)ad계정",
+            "evidence": "비밀번호를 5회 연속 틀리면 AD 계정이 자동으로 잠깁니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Error)계정잠금 -RESOLVED_BY-> (Solution)잠금해제절차",
+            "evidence": "계정이 잠기면 셀프서비스 포털에서 본인 인증 후 잠금 해제를 신청하면 됩니다.",
+            "cause": "source_wrong"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "계정 잠김",
+            "evidence": "비밀번호를 5회 연속 틀리면 AD 계정이 자동으로 잠깁니다.",
+            "chunk_ids": [
+              "SL-0002#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)?계정잠김 -OCCURS_IN-> (System)ad계정",
+            "evidence": "비밀번호를 5회 연속 틀리면 AD 계정이 자동으로 잠깁니다."
+          },
+          {
+            "relation": "(Error)?계정잠김 -RESOLVED_BY-> (Solution)잠금해제절차",
+            "evidence": "계정이 잠기면 셀프서비스 포털에서 본인 인증 후 잠금 해제를 신청하면 됩니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0004",
+      "gold_ids": [
+        "K006"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "쿠키 삭제 후 재로그인",
+            "evidence": "E-302가 나면 브라우저 쿠키를 삭제하고 다시 로그인하면 대부분 해결됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-302 -RESOLVED_BY-> (Solution)쿠키삭제후재로그인",
+            "evidence": "E-302가 나면 브라우저 쿠키를 삭제하고 다시 로그인하면 대부분 해결됩니다.",
+            "cause": "target_wrong"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "브라우저 쿠키 삭제 후 다시 로그인",
+            "evidence": "브라우저 쿠키를 지운 뒤 다시 로그인하니 SSO 화면이 정상적으로 열렸습니다.",
+            "chunk_ids": [
+              "SL-0004#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-302 -RESOLVED_BY-> (Solution)?브라우저쿠키삭제후다시로그인",
+            "evidence": "브라우저 쿠키를 지운 뒤 다시 로그인하니 SSO 화면이 정상적으로 열렸습니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0005",
+      "gold_ids": [
+        "K007"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "메일",
+            "evidence": "메일로 큰 파일을 보내려다 E-503이 떠서 첨부가 막혔습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-503 -OCCURS_IN-> (System)메일",
+            "evidence": "메일에 파일을 첨부하자 E-503이 발생해 전송이 되지 않았습니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0007",
+      "gold_ids": [
+        "K009"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "망연계",
+            "evidence": "망연계로 파일을 보내려는데 E-703 때문에 전송이 거부되었습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-703 -OCCURS_IN-> (System)망연계",
+            "evidence": "망연계에서 E-703이 떠서 암호화된 문서를 보낼 수 없었습니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0012",
+      "gold_ids": [
+        "K014"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "백신",
+            "evidence": "백신 엔진 업데이트가 계속 실패하면 캐시를 정리한 뒤 다시 시도해 보라는 안내를 받았습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-661 -OCCURS_IN-> (System)백신",
+            "evidence": "백신에서 엔진 업데이트에 실패했다는 E-661 오류가 반복해서 발생했습니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0013",
+      "gold_ids": [
+        "K015"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "DB운영팀에서 발급 도와드릴게요.",
+            "chunk_ids": [
+              "SL-0013#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(System)개발db -OWNED_BY-> (Team)?db운영팀",
+            "evidence": "DB운영팀에서 발급 도와드릴게요."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0015",
+      "gold_ids": [
+        "K017"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "배포 승인 절차",
+            "evidence": "운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다."
+          },
+          {
+            "type": "Error",
+            "name": "운영 배포 제한",
+            "evidence": "운영계 배포는 승인 없이 실행할 수 없다는 안내가 표시됩니다."
+          },
+          {
+            "type": "System",
+            "name": "배포시스템",
+            "evidence": "운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)운영배포제한 -OCCURS_IN-> (System)배포시스템",
+            "evidence": "운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Error)운영배포제한 -RESOLVED_BY-> (Solution)배포승인절차",
+            "evidence": "운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "운영계 배포 승인이 필요합니다",
+            "evidence": "운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다.",
+            "chunk_ids": [
+              "SL-0015#0"
+            ]
+          },
+          {
+            "type": "Solution",
+            "name": "운영계 배포 요청 등록 후 승인받기",
+            "evidence": "배포시스템에서 운영계 배포 요청을 등록해주시고, 변경 내용이랑 영향 범위도 같이 올려주시면 돼요.",
+            "chunk_ids": [
+              "SL-0015#0"
+            ]
+          },
+          {
+            "type": "Permission",
+            "name": "운영계 배포",
+            "evidence": "운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다.",
+            "chunk_ids": [
+              "SL-0015#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)?운영계배포승인이필요합니다 -RESOLVED_BY-> (Solution)?운영계배포요청등록후승인받기",
+            "evidence": "배포시스템에서 운영계 배포 요청을 등록해주시고, 변경 내용이랑 영향 범위도 같이 올려주시면 돼요."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0016",
+      "gold_ids": [
+        "K021"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "VPN",
+            "evidence": "VPN 접속이 안 될 때는 클라이언트 인증서 만료 여부를 먼저 확인하고 재발급 절차를 진행합니다."
+          },
+          {
+            "type": "Error",
+            "name": "E-101",
+            "evidence": "클라이언트 인증서가 만료되면 VPN 접속이 거부됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-101 -OCCURS_IN-> (System)vpn",
+            "evidence": "클라이언트 인증서가 만료되면 VPN 접속이 거부됩니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Error)e-101 -RESOLVED_BY-> (Solution)인증서재발급",
+            "evidence": "인증서가 만료되면 새 클라이언트 인증서를 발급받아 다시 설치해야 합니다.",
+            "cause": "source_wrong"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "VPN 접속 오류",
+            "evidence": "아침부터 사내 VPN 접속이 갑자기 안 돼서요 ㅠㅠ 로그인은 되는데 바로 튕기네요.",
+            "chunk_ids": [
+              "SL-0016#0"
+            ]
+          },
+          {
+            "type": "Permission",
+            "name": "VPN 접속",
+            "evidence": "아침부터 사내 VPN 접속이 갑자기 안 돼서요 ㅠㅠ 로그인은 되는데 바로 튕기네요.",
+            "chunk_ids": [
+              "SL-0016#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)?vpn접속오류 -RESOLVED_BY-> (Solution)인증서재발급",
+            "evidence": "맞습니다. 인증서가 만료되면 새 클라이언트 인증서를 발급받아 다시 설치해야 합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0017",
+      "gold_ids": [
+        "K024"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Error",
+            "name": "E-901",
+            "evidence": "형상관리 쓰기 권한이 없는 계정은 저장소에 푸시할 수 없습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-901 -OCCURS_IN-> (System)형상관리",
+            "evidence": "형상관리 쓰기 권한이 없는 계정은 저장소에 푸시할 수 없습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Error)e-901 -RESOLVED_BY-> (Solution)쓰기권한신청",
+            "evidence": "푸시가 막히면 저장소 쓰기 권한을 별도로 신청해야 합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Permission",
+            "name": "형상관리 쓰기 권한",
+            "evidence": "사용자1: 지우님 안녕하세요. 아침에 깃에 코드 올리려다가 막혔어요ㅠㅠ 저장소에 코드를 올리려면 형상관리 쓰기 권한이 필요합니다.",
+            "chunk_ids": [
+              "SL-0017#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Permission)?형상관리쓰기권한 -ON-> (System)형상관리",
+            "evidence": "사용자1: 지우님 안녕하세요. 아침에 깃에 코드 올리려다가 막혔어요ㅠㅠ 저장소에 코드를 올리려면 형상관리 쓰기 권한이 필요합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0019",
+      "gold_ids": [
+        "K034"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "외주 티켓 관리자 금지",
+            "evidence": "외주 인력에게는 티켓 시스템 관리자 권한을 부여하지 않습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Policy)외주티켓관리자금지 -GOVERNS-> (Permission)티켓시스템관리자",
+            "evidence": "외주 인력에게는 티켓 시스템 관리자 권한을 부여하지 않습니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)외주티켓관리자금지 -APPLIES_TO-> (UserGroup)외주",
+            "evidence": "외주 인력에게는 티켓 시스템 관리자 권한을 부여하지 않습니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "외주",
+              "티켓시스템관리자",
+              "DENY"
+            ],
+            "valid_from": null,
+            "evidence": "외주 인력에게는 티켓 시스템 관리자 권한을 부여하지 않습니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "외주 티켓 시스템 관리자 금지",
+            "evidence": "외주 인력에게는 티켓 시스템 관리자 권한을 부여하지 않습니다.",
+            "chunk_ids": [
+              "SL-0019#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": [
+          {
+            "policy": [
+              "외주",
+              "?GOVERNS없음:외주티켓시스템관리자금지",
+              "DENY"
+            ],
+            "valid_from": null,
+            "evidence": "외주 인력에게는 티켓 시스템 관리자 권한을 부여하지 않습니다."
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "SL-0020",
+      "gold_ids": [
+        "K037"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)형상관리write -ON-> (System)형상관리",
+            "evidence": "형상관리 WRITE 권한이 있으면 저장소에 코드를 푸시할 수 있습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0021",
+      "gold_ids": [
+        "K050"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(System)sso -OWNED_BY-> (Team)인프라운영팀",
+            "evidence": "AD 계정과 SSO는 인프라운영팀이 운영합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0022",
+      "gold_ids": [
+        "K051"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(System)사내포털 -OWNED_BY-> (Team)인프라운영팀",
+            "evidence": "사내 포털과 SSO는 인프라운영팀이 운영합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0023",
+      "gold_ids": [
+        "K052"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(System)배포시스템 -OWNED_BY-> (Team)개발플랫폼팀",
+            "evidence": "배포시스템과 형상관리는 개발플랫폼팀이 운영합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0024",
+      "gold_ids": [
+        "K053"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "DRM 해제 후 전송",
+            "evidence": "망연계는 DRM이 적용된 문서를 먼저 해제해야 전송할 수 있습니다.",
+            "chunk_ids": [
+              "SL-0024#0"
+            ]
+          },
+          {
+            "type": "Team",
+            "name": "네트워크팀",
+            "evidence": "망연계와 DRM은 보안운영팀이 아니라 각각 네트워크팀과 보안운영팀이 운영하지만, DRM은 보안운영팀이 담당합니다.",
+            "chunk_ids": [
+              "SL-0024#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-701 -RESOLVED_BY-> (Solution)?drm해제후전송",
+            "evidence": "망연계는 DRM이 적용된 문서를 먼저 해제해야 전송할 수 있습니다."
+          },
+          {
+            "relation": "(System)망연계 -OWNED_BY-> (Team)?네트워크팀",
+            "evidence": "망연계와 DRM은 보안운영팀이 아니라 각각 네트워크팀과 보안운영팀이 운영하지만, DRM은 보안운영팀이 담당합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0025",
+      "gold_ids": [
+        "K054"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)형상관리read -ON-> (System)형상관리",
+            "evidence": "형상관리 READ 권한은 형상관리 시스템에 대한 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0028",
+      "gold_ids": [
+        "K058"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "System",
+            "name": "그룹웨어",
+            "evidence": "결재선 조회 오류 E-551은 그룹웨어에서 발생합니다."
+          },
+          {
+            "type": "System",
+            "name": "AD 계정",
+            "evidence": "SSO는 AD 계정 디렉터리에 연결해야 정상 동작합니다."
+          },
+          {
+            "type": "Error",
+            "name": "E-551",
+            "evidence": "결재선을 불러올 수 없습니다는 E-551 오류로 표시됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-551 -OCCURS_IN-> (System)그룹웨어",
+            "evidence": "결재선을 불러올 수 없습니다는 E-551 오류로 표시됩니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(System)그룹웨어 -DEPENDS_ON-> (System)sso",
+            "evidence": "그룹웨어는 SSO에 의존해 로그인 정보를 받아옵니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(System)sso -DEPENDS_ON-> (System)ad계정",
+            "evidence": "SSO는 AD 계정 디렉터리에 연결해야 정상 동작합니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(System)ad계정 -OWNED_BY-> (Team)인프라운영팀",
+            "evidence": "AD 계정과 SSO는 인프라운영팀이 운영합니다.",
+            "cause": "source_wrong"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(System)sso -OWNED_BY-> (Team)인프라운영팀",
+            "evidence": "사용자2: AD 계정과 SSO는 인프라운영팀이 운영합니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "SL-0030",
+      "gold_ids": [
+        "K060"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(System)망연계 -DEPENDS_ON-> (System)drm",
+            "evidence": "망연계는 DRM이 적용된 문서를 그대로 전송하지 못하게 막습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0002",
+      "gold_ids": [
+        "K003"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)운영dbwrite -ON-> (System)운영db",
+            "evidence": "운영DB 쓰기 권한이 있으면 서비스 데이터를 직접 수정할 수 있습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0005",
+      "gold_ids": [
+        "K008"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "재로그인으로 결재선 새로고침",
+            "evidence": "E-551은 로그아웃했다가 다시 로그인하면 결재선이 다시 뜨는 경우가 많습니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-551 -RESOLVED_BY-> (Solution)재로그인으로결재선새로고침",
+            "evidence": "E-551은 로그아웃했다가 다시 로그인하면 결재선이 다시 뜨는 경우가 많습니다.",
+            "cause": "target_wrong"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "로그아웃 후 재로그인",
+            "evidence": "담당자: 김예지입니다. 그룹웨어 결재선 조회 중 E-551이 발생했습니다. 먼저 로그아웃 후 재접속으로 확인 부탁드립니다.",
+            "chunk_ids": [
+              "TK-0005#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)e-551 -RESOLVED_BY-> (Solution)?로그아웃후재로그인",
+            "evidence": "담당자: 김예지입니다. 그룹웨어 결재선 조회 중 E-551이 발생했습니다. 먼저 로그아웃 후 재접속으로 확인 부탁드립니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0012",
+      "gold_ids": [
+        "K015"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "DB운영팀",
+            "evidence": "만료된 개발DB 계정은 중단하고 DB운영팀을 통해 새 임시 계정을 발급받아 다시 접속하시면 됩니다.",
+            "chunk_ids": [
+              "TK-0012#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(System)개발db -OWNED_BY-> (Team)?db운영팀",
+            "evidence": "만료된 개발DB 계정은 중단하고 DB운영팀을 통해 새 임시 계정을 발급받아 다시 접속하시면 됩니다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0014",
+      "gold_ids": [
+        "K020"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "요청서 제출 절차",
+            "evidence": "요청서를 제출하려면 필수 항목과 승인권자 정보를 모두 채워야 합니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)요청서제출실패 -RESOLVED_BY-> (Solution)요청서제출절차",
+            "evidence": "요청서를 제출하려면 필수 항목과 승인권자 정보를 모두 채워야 합니다.",
+            "cause": "target_wrong"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Solution",
+            "name": "필수 항목과 승인권자 정보를 모두 입력한 뒤 재등록",
+            "evidence": "필수 항목과 승인권자 정보를 모두 입력한 뒤 재등록하도록 안내했으며, 요청서는 정상 제출 가능 상태로 확인되었다.",
+            "chunk_ids": [
+              "TK-0014#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Error)요청서제출실패 -RESOLVED_BY-> (Solution)?필수항목과승인권자정보를모두입력한뒤재등록",
+            "evidence": "필수 항목과 승인권자 정보를 모두 입력한 뒤 재등록하도록 안내했으며, 요청서는 정상 제출 가능 상태로 확인되었다."
+          }
+        ],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0015",
+      "gold_ids": [
+        "K028"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)메일외부발송 -ON-> (System)메일",
+            "evidence": "메일 외부발송 권한이 있으면 사외 주소로 메일을 보낼 수 있습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0016",
+      "gold_ids": [
+        "K030"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)형상관리write -ON-> (System)형상관리",
+            "evidence": "형상관리 WRITE 권한이 있으면 저장소에 코드를 푸시할 수 있습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0017",
+      "gold_ids": [
+        "K032"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)ad관리자 -ON-> (System)ad계정",
+            "evidence": "AD 관리자는 계정과 그룹을 수정할 수 있는 고위험 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0018",
+      "gold_ids": [
+        "K034"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)티켓시스템관리자 -ON-> (System)티켓시스템",
+            "evidence": "티켓 시스템 관리자는 요청 유형과 처리 흐름을 변경할 수 있는 관리자 권한입니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0019",
+      "gold_ids": [
+        "K036"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Team",
+            "name": "보안운영팀",
+            "evidence": "임원의 메일 외부발송은 보안운영팀 승인 후에만 허용합니다.",
+            "chunk_ids": [
+              "TK-0019#0"
+            ]
+          }
+        ],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0020",
+      "gold_ids": [
+        "K037"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)형상관리write -ON-> (System)형상관리",
+            "evidence": "형상관리 WRITE 권한이 있으면 저장소에 코드를 푸시할 수 있습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0021",
+      "gold_ids": [
+        "K038"
+      ],
+      "fn": {
+        "entities": [],
+        "relations": [
+          {
+            "relation": "(Permission)메일대용량첨부 -ON-> (System)메일",
+            "evidence": "메일 대용량첨부 권한이 있으면 큰 파일을 메일로 첨부할 수 있습니다.",
+            "cause": "entities_matched_relation_missing"
+          }
+        ],
+        "policies": []
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0022",
+      "gold_ids": [
+        "K055"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "신규 입사자의 메일 외부발송 금지",
+            "evidence": "신규 입사자의 메일 외부발송 금지 정책이 적용됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Policy)신규입사자의메일외부발송금지 -APPLIES_TO-> (UserGroup)신규입사자",
+            "evidence": "신규 입사자의 메일 외부발송 금지 정책은 신규 입사자에게 적용됩니다.",
+            "cause": "endpoint_entity_missing"
+          },
+          {
+            "relation": "(Policy)신규입사자의메일외부발송금지 -GOVERNS-> (Permission)메일외부발송",
+            "evidence": "신규 입사자의 메일 외부발송 금지 정책은 메일 외부발송 권한을 금지합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "신규입사자",
+              "메일외부발송",
+              "DENY"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "신규 입사자는 메일 외부발송 권한이 없어 사외 발송이 막힙니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [],
+        "relations": [],
+        "policies": []
+      }
+    },
+    {
+      "doc_id": "TK-0023",
+      "gold_ids": [
+        "K057"
+      ],
+      "fn": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "외주의 운영DB 읽기 금지",
+            "evidence": "외주의 운영DB 읽기 금지 정책이 적용됩니다."
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Policy)외주의운영db읽기금지 -APPLIES_TO-> (UserGroup)외주",
+            "evidence": "외주의 운영DB 읽기 금지 정책은 외주에게 적용됩니다.",
+            "cause": "source_wrong"
+          },
+          {
+            "relation": "(Policy)외주의운영db읽기금지 -GOVERNS-> (Permission)운영dbread",
+            "evidence": "외주의 운영DB 읽기 금지 정책은 운영DB READ 권한을 금지합니다.",
+            "cause": "endpoint_entity_missing"
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "외주",
+              "운영dbread",
+              "DENY"
+            ],
+            "valid_from": "2025-01-01",
+            "evidence": "외주는 운영DB 읽기 권한이 없어 운영 데이터 조회가 막힙니다."
+          }
+        ]
+      },
+      "fp": {
+        "entities": [
+          {
+            "type": "Policy",
+            "name": "외주의 운영DB 읽기 금지 정책",
+            "evidence": "외주는 운영DB 읽기 금지 정책의 대상입니다.",
+            "chunk_ids": [
+              "TK-0023#0"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "relation": "(Policy)?외주의운영db읽기금지정책 -APPLIES_TO-> (UserGroup)외주",
+            "evidence": "외주의 운영DB 읽기 금지 정책은 외주에게 적용됩니다."
+          }
+        ],
+        "policies": [
+          {
+            "policy": [
+              "외주",
+              "?GOVERNS없음:외주의운영db읽기금지정책",
+              "DENY"
+            ],
+            "valid_from": null,
+            "evidence": "외주는 운영DB 읽기 금지 정책의 대상입니다."
+          }
+        ]
+      }
+    }
+  ]
+}

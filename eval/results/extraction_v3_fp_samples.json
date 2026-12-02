@@ -1,0 +1,179 @@
+{
+  "note": "gold에 없는 예측(FP)이 실제로는 원문에 맞는 사실일 수 있다. 정밀도는 하한값이다. fp_samples 파일의 샘플을 사람이 확인해 실제 오류 비율을 따로 기록한다.",
+  "seed": 42,
+  "samples": [
+    {
+      "doc_id": "GD-004",
+      "kind": "relations",
+      "relation": "(Error)?운영계배포승인이필요합니다 -OCCURS_IN-> (System)배포시스템",
+      "evidence": "운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다."
+    },
+    {
+      "doc_id": "GD-004",
+      "kind": "relations",
+      "relation": "(Permission)?운영계배포 -ON-> (System)배포시스템",
+      "evidence": "배포시스템에서 운영계 배포 요청을 등록합니다."
+    },
+    {
+      "doc_id": "GD-005",
+      "kind": "entities",
+      "type": "Permission",
+      "name": "운영DB READ",
+      "evidence": "운영DB 접속 권한이 필요한 경우 신청 절차와 확인 사항을 안내합니다.",
+      "chunk_ids": [
+        "GD-005#0"
+      ]
+    },
+    {
+      "doc_id": "GD-008",
+      "kind": "entities",
+      "type": "Solution",
+      "name": "클라이언트 인증서 만료 시 재발급",
+      "evidence": "VPN 접속이 안 될 때는 클라이언트 인증서 만료 여부를 먼저 확인하고 재발급 절차를 진행합니다.",
+      "chunk_ids": [
+        "GD-008#0"
+      ]
+    },
+    {
+      "doc_id": "GD-008",
+      "kind": "entities",
+      "type": "Solution",
+      "name": "인증서 재발급",
+      "evidence": "VPN 클라이언트 인증서 만료로 접속이 되지 않는 경우에는 위 절차에 따라 인증서 재발급을 진행합니다.",
+      "chunk_ids": [
+        "GD-008#1"
+      ]
+    },
+    {
+      "doc_id": "GD-009",
+      "kind": "relations",
+      "relation": "(Error)?mfa기기미등록 -OCCURS_IN-> (System)mfa",
+      "evidence": "새 휴대폰으로 바꾼 뒤 MFA 기기가 등록되지 않으면 인증이 진행되지 않습니다."
+    },
+    {
+      "doc_id": "GD-010",
+      "kind": "entities",
+      "type": "Team",
+      "name": "보안운영팀",
+      "evidence": "열람 권한 신청 진행 중 확인이 필요한 사항은 보안운영팀에 문의합니다.",
+      "chunk_ids": [
+        "GD-010#0"
+      ]
+    },
+    {
+      "doc_id": "GD-012",
+      "kind": "entities",
+      "type": "System",
+      "name": "관리 서버",
+      "evidence": "이 문서는 EDR에서 관리 서버와의 통신이 원활하지 않아 정책 수신이 지연되거나 중단되는 경우에 대한 기본 안내입니다.",
+      "chunk_ids": [
+        "GD-012#0"
+      ]
+    },
+    {
+      "doc_id": "GD-015",
+      "kind": "entities",
+      "type": "Team",
+      "name": "인프라운영팀",
+      "evidence": "권한 부여가 필요하거나 적용 범위를 확인해야 하는 경우 인프라운영팀으로 문의하시기 바랍니다.",
+      "chunk_ids": [
+        "GD-015#0"
+      ]
+    },
+    {
+      "doc_id": "GD-021",
+      "kind": "entities",
+      "type": "Team",
+      "name": "인프라운영팀",
+      "evidence": "운영 기준에 대한 문의는 인프라운영팀으로 요청합니다.",
+      "chunk_ids": [
+        "GD-021#0"
+      ]
+    },
+    {
+      "doc_id": "GD-023",
+      "kind": "entities",
+      "type": "Team",
+      "name": "인프라운영팀",
+      "evidence": "정책 해석이나 적용 범위에 대한 문의는 인프라운영팀으로 연락하시기 바랍니다.",
+      "chunk_ids": [
+        "GD-023#0"
+      ]
+    },
+    {
+      "doc_id": "GD-025",
+      "kind": "entities",
+      "type": "Team",
+      "name": "보안운영팀",
+      "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다.",
+      "chunk_ids": [
+        "GD-025#0"
+      ]
+    },
+    {
+      "doc_id": "GD-026",
+      "kind": "entities",
+      "type": "Policy",
+      "name": "외주 개발DB 쓰기 사전 승인 필요 (2026-05-28)",
+      "evidence": "해당 정책은 개발DB WRITE 권한에 대해 사전 승인을 요구합니다.",
+      "chunk_ids": [
+        "GD-026#1"
+      ]
+    },
+    {
+      "doc_id": "GD-027",
+      "kind": "relations",
+      "relation": "(System)운영db -OWNED_BY-> (Team)?db운영팀",
+      "evidence": "문의가 필요한 경우 DB운영팀으로 연락하시기 바랍니다."
+    },
+    {
+      "doc_id": "MN-013",
+      "kind": "entities",
+      "type": "Policy",
+      "name": "시스템 관리자 형상관리 쓰기 승인 (2025-01-01)",
+      "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다.",
+      "chunk_ids": [
+        "MN-013#0"
+      ]
+    },
+    {
+      "doc_id": "SL-0015",
+      "kind": "relations",
+      "relation": "(Error)?운영계배포승인이필요합니다 -RESOLVED_BY-> (Solution)?운영계배포요청등록후승인받기",
+      "evidence": "배포시스템에서 운영계 배포 요청을 등록해주시고, 변경 내용이랑 영향 범위도 같이 올려주시면 돼요."
+    },
+    {
+      "doc_id": "SL-0023",
+      "kind": "relations",
+      "relation": "(System)배포시스템 -OWNED_BY-> (Team)개발플랫폼팀",
+      "evidence": "배포시스템과 형상관리는 개발플랫폼팀이 운영합니다."
+    },
+    {
+      "doc_id": "SL-0024",
+      "kind": "relations",
+      "relation": "(System)망연계 -OWNED_BY-> (Team)?네트워크팀",
+      "evidence": "망연계와 DRM은 보안운영팀이 아니라 각각 네트워크팀과 보안운영팀이 운영하지만, DRM은 보안운영팀이 담당합니다."
+    },
+    {
+      "doc_id": "TK-0019",
+      "kind": "entities",
+      "type": "Team",
+      "name": "보안운영팀",
+      "evidence": "임원의 메일 외부발송은 보안운영팀 승인 후에만 허용합니다.",
+      "chunk_ids": [
+        "TK-0019#0"
+      ]
+    },
+    {
+      "doc_id": "TK-0023",
+      "kind": "policies",
+      "policy": [
+        "외주",
+        "?GOVERNS없음:외주의운영db읽기금지정책",
+        "DENY"
+      ],
+      "valid_from": null,
+      "evidence": "외주는 운영DB 읽기 금지 정책의 대상입니다."
+    }
+  ]
+}
