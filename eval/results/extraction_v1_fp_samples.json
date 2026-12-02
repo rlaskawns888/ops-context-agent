@@ -1,0 +1,172 @@
+{
+  "note": "gold에 없는 예측(FP)이 실제로는 원문에 맞는 사실일 수 있다. 정밀도는 하한값이다. fp_samples 파일의 샘플을 사람이 확인해 실제 오류 비율을 따로 기록한다.",
+  "seed": 42,
+  "samples": [
+    {
+      "doc_id": "GD-004",
+      "kind": "entities",
+      "type": "Permission",
+      "name": "운영계 배포",
+      "evidence": "배포시스템에서 운영계 배포를 진행할 때에는 사전 승인이 필요합니다.",
+      "chunk_ids": [
+        "GD-004#0",
+        "GD-004#1"
+      ]
+    },
+    {
+      "doc_id": "GD-004",
+      "kind": "relations",
+      "relation": "(Permission)?운영계배포 -ON-> (System)배포시스템",
+      "evidence": "1. 배포시스템에서 운영계 배포 요청을 등록합니다."
+    },
+    {
+      "doc_id": "GD-004",
+      "kind": "relations",
+      "relation": "(Error)?운영계배포승인이필요합니다 -OCCURS_IN-> (System)배포시스템",
+      "evidence": "운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다."
+    },
+    {
+      "doc_id": "GD-006",
+      "kind": "entities",
+      "type": "Team",
+      "name": "인프라운영팀",
+      "evidence": "처리 과정에서 권한 상태 확인이 어렵거나 신청 절차가 필요하면 인프라운영팀에 문의합니다.",
+      "chunk_ids": [
+        "GD-006#1"
+      ]
+    },
+    {
+      "doc_id": "GD-006",
+      "kind": "relations",
+      "relation": "(Permission)?메일외부발송 -ON-> (System)메일",
+      "evidence": "외부 발송이 차단되면 메일 외부발송 권한을 확인하고 필요 시 신청해야 합니다."
+    },
+    {
+      "doc_id": "GD-007",
+      "kind": "entities",
+      "type": "Team",
+      "name": "IT서비스데스크",
+      "evidence": "절차 확인이 필요한 경우 IT서비스데스크로 문의합니다.",
+      "chunk_ids": [
+        "GD-007#0"
+      ]
+    },
+    {
+      "doc_id": "GD-007",
+      "kind": "entities",
+      "type": "Error",
+      "name": "요청서를 제출할 수 없습니다",
+      "evidence": "요청서를 제출할 수 없습니다는 티켓 시스템에서 발생하는 오류입니다.",
+      "chunk_ids": [
+        "GD-007#0"
+      ]
+    },
+    {
+      "doc_id": "GD-008",
+      "kind": "relations",
+      "relation": "(Error)?인증서만료 -OCCURS_IN-> (System)vpn",
+      "evidence": "VPN 클라이언트 인증서 만료로 접속이 되지 않는 경우에는 위 절차에 따라 인증서 재발급을 진행합니다."
+    },
+    {
+      "doc_id": "GD-012",
+      "kind": "entities",
+      "type": "Solution",
+      "name": "EDR 에이전트 재시작",
+      "evidence": "3. 에이전트를 재시작해 관리 서버에 다시 연결합니다.",
+      "chunk_ids": [
+        "GD-012#1"
+      ]
+    },
+    {
+      "doc_id": "GD-012",
+      "kind": "relations",
+      "relation": "(Error)?통신오류 -OCCURS_IN-> (System)edr",
+      "evidence": "EDR 에이전트가 관리 서버에 정책을 받아오지 못하면 통신 오류가 발생할 수 있습니다."
+    },
+    {
+      "doc_id": "GD-012",
+      "kind": "relations",
+      "relation": "(Error)?정책수신및통신오류 -OCCURS_IN-> (System)edr",
+      "evidence": "본 가이드는 EDR 에이전트를 사용하는 단말에서 정책 수신이 되지 않거나 관리 서버 연결이 불안정한 경우에 적용합니다."
+    },
+    {
+      "doc_id": "GD-013",
+      "kind": "entities",
+      "type": "Team",
+      "name": "보안운영팀",
+      "evidence": "조치 후에도 동일한 상태가 계속되면 보안운영팀에 문의합니다.",
+      "chunk_ids": [
+        "GD-013#0"
+      ]
+    },
+    {
+      "doc_id": "GD-017",
+      "kind": "entities",
+      "type": "Team",
+      "name": "인프라운영팀",
+      "evidence": "권한 검토 및 예외 확인이 필요한 경우 인프라운영팀에 문의합니다.",
+      "chunk_ids": [
+        "GD-017#0"
+      ]
+    },
+    {
+      "doc_id": "GD-028",
+      "kind": "entities",
+      "type": "System",
+      "name": "형상관리",
+      "evidence": "배포시스템은 형상관리의 코드를 빌드해 개발계·운영계에 배포하는 시스템입니다.",
+      "chunk_ids": [
+        "GD-028#0"
+      ]
+    },
+    {
+      "doc_id": "MN-002",
+      "kind": "relations",
+      "relation": "(System)운영db -OWNED_BY-> (Team)?db운영팀",
+      "evidence": "운영DB 접속 신청 시에는 사용 목적과 접속 대상 스키마를 먼저 확인한 뒤, 권한 신청서에 필요한 계정 정보와 사유를 적어 DB운영팀 승인을 받는 흐름으로 안내했다."
+    },
+    {
+      "doc_id": "MN-007",
+      "kind": "entities",
+      "type": "Team",
+      "name": "보안운영팀",
+      "evidence": "보안운영팀이 예외 적용 현황을 점검한다.",
+      "chunk_ids": [
+        "MN-007#0"
+      ]
+    },
+    {
+      "doc_id": "MN-018",
+      "kind": "policies",
+      "policy": [
+        "외주",
+        "?GOVERNS없음:운영db읽기금지정책",
+        "DENY"
+      ],
+      "valid_from": null,
+      "evidence": "이영희: 외주에는 운영DB READ 권한을 부여하지 않습니다."
+    },
+    {
+      "doc_id": "SL-0016",
+      "kind": "relations",
+      "relation": "(Error)?vpn접속오류 -OCCURS_IN-> (System)vpn",
+      "evidence": "사용자1: 안녕하세요, 권지연입니다. 아침부터 사내 VPN 접속이 갑자기 안 돼서요 ㅠㅠ 로그인은 되는데 바로 튕기네요."
+    },
+    {
+      "doc_id": "SL-0026",
+      "kind": "entities",
+      "type": "Policy",
+      "name": "신규 입사자의 메일 외부발송 금지 정책",
+      "evidence": "신규 입사자의 메일 외부발송 금지 정책이 적용됩니다.",
+      "chunk_ids": [
+        "SL-0026#0"
+      ]
+    },
+    {
+      "doc_id": "SL-0026",
+      "kind": "relations",
+      "relation": "(Policy)?신규입사자의메일외부발송금지정책 -GOVERNS-> (Permission)메일외부발송",
+      "evidence": "신규 입사자의 메일 외부발송 금지 정책은 메일 외부발송 권한을 금지합니다."
+    }
+  ]
+}

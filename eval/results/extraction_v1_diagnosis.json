@@ -1,0 +1,708 @@
+{
+  "prompt_version": "v1",
+  "seed": 42,
+  "relation_fn_by_split": {
+    "total": 164,
+    "split_docs": {
+      "fn": 42,
+      "docs": 16,
+      "by_cause": {
+        "endpoint_entity_missing": 20,
+        "source_wrong": 14,
+        "entities_matched_relation_missing": 4,
+        "target_wrong": 4
+      },
+      "by_relation_type": {
+        "OCCURS_IN": 9,
+        "RESOLVED_BY": 9,
+        "GOVERNS": 7,
+        "APPLIES_TO": 7,
+        "SUPERSEDES": 6,
+        "ON": 3,
+        "DEPENDS_ON": 1
+      },
+      "endpoint_location": {
+        "both_extracted_shared_chunk": 4,
+        "both_extracted_different_chunks_only": 0,
+        "endpoint_not_extracted": 38
+      },
+      "different_chunks_by_cause": {},
+      "different_chunks_items": []
+    },
+    "unsplit_docs": {
+      "fn": 122,
+      "docs": 46,
+      "by_cause": {
+        "endpoint_entity_missing": 67,
+        "entities_matched_relation_missing": 22,
+        "source_wrong": 18,
+        "target_wrong": 15
+      },
+      "by_relation_type": {
+        "GOVERNS": 26,
+        "APPLIES_TO": 26,
+        "ON": 25,
+        "SUPERSEDES": 18,
+        "RESOLVED_BY": 12,
+        "OCCURS_IN": 7,
+        "DEPENDS_ON": 5,
+        "OWNED_BY": 3
+      }
+    }
+  },
+  "split_ratio_by_scenario": {
+    "multihop": {
+      "docs": 22,
+      "split_docs": 3,
+      "ratio": 0.1364,
+      "chunk_count_hist": {
+        "1": 19,
+        "2": 3
+      }
+    },
+    "official_procedure": {
+      "docs": 18,
+      "split_docs": 9,
+      "ratio": 0.5,
+      "chunk_count_hist": {
+        "1": 9,
+        "2": 9
+      }
+    },
+    "policy": {
+      "docs": 21,
+      "split_docs": 2,
+      "ratio": 0.0952,
+      "chunk_count_hist": {
+        "1": 19,
+        "2": 2
+      }
+    },
+    "policy_revision": {
+      "docs": 24,
+      "split_docs": 6,
+      "ratio": 0.25,
+      "chunk_count_hist": {
+        "1": 18,
+        "2": 6
+      }
+    },
+    "tacit_fix": {
+      "docs": 24,
+      "split_docs": 0,
+      "ratio": 0.0,
+      "chunk_count_hist": {
+        "1": 24
+      }
+    }
+  },
+  "supersedes": {
+    "fp_total": 12,
+    "fn_total": 24,
+    "fp_pred_endpoint_status": {
+      "source_policy": {
+        "policy_with_governs": 12
+      },
+      "target_policy": {
+        "policy_without_governs": 6,
+        "not_extracted_as_policy": 6
+      }
+    },
+    "fn_with_pred_supersedes_in_doc": 11,
+    "fn_pred_endpoint_status": {
+      "source_policy": {
+        "policy_with_governs": 12
+      },
+      "target_policy": {
+        "policy_without_governs": 6,
+        "not_extracted_as_policy": 6
+      }
+    },
+    "fp_samples": [
+      {
+        "doc_id": "GD-022",
+        "resolved": "(Policy)운영db읽기허용(2026-01-01) -SUPERSEDES-> (Policy)?운영db읽기사전승인규정",
+        "pred": {
+          "chunk_id": "GD-022#0",
+          "relation": "운영DB 읽기 허용 정책 -SUPERSEDES-> 운영DB 읽기 사전승인 규정",
+          "evidence": "운영DB 읽기 허용 정책은 시스템 관리자에게 운영DB READ를 허용하며, 이전의 승인 방식은 이 정책으로 대체됩니다.",
+          "source_policy": [
+            {
+              "chunk_id": "GD-022#0",
+              "name": "운영DB 읽기 허용 정책",
+              "subject_group": "시스템 관리자",
+              "permission": [
+                "운영DB READ"
+              ],
+              "effect": "ALLOW",
+              "valid_from": "2026-01-01",
+              "evidence": "2026년부터 시스템 관리자는 운영DB 조회를 별도 승인 없이 할 수 있습니다."
+            }
+          ],
+          "target_policy": [
+            {
+              "chunk_id": "GD-022#0",
+              "name": "운영DB 읽기 사전승인 규정",
+              "subject_group": "시스템 관리자",
+              "permission": null,
+              "effect": "REQUIRE_APPROVAL",
+              "valid_from": null,
+              "evidence": "운영DB 읽기 사전승인 규정은 2025년 말로 종료되고 2026년부터는 허용으로 바뀝니다."
+            }
+          ]
+        },
+        "gold_in_doc": [
+          {
+            "relation": "(Policy)운영db읽기허용(2026-01-01) -SUPERSEDES-> (Policy)운영db읽기사전승인(2025-01-01)",
+            "evidence": "운영DB 읽기 사전승인 규정은 2025년 말로 종료되고 2026년부터는 허용으로 바뀝니다.",
+            "source_policy": {
+              "gold_id": "K039",
+              "name": "운영DB 읽기 허용 (2026-01-01)",
+              "subject_group": "시스템 관리자",
+              "permission": [
+                "운영DB READ"
+              ],
+              "effect": "ALLOW",
+              "valid_from": "2026-01-01",
+              "evidence": "2026년부터 시스템 관리자는 운영DB 조회를 별도 승인 없이 할 수 있습니다."
+            },
+            "target_policy": {
+              "gold_id": "K039",
+              "name": "운영DB 읽기 사전승인 (2025-01-01)",
+              "subject_group": "시스템 관리자",
+              "permission": [
+                "운영DB READ"
+              ],
+              "effect": "REQUIRE_APPROVAL",
+              "valid_from": "2025-01-01",
+              "evidence": "2025년에는 시스템 관리자가 운영DB를 조회하려면 DBA팀 승인을 먼저 받아야 합니다."
+            }
+          }
+        ]
+      },
+      {
+        "doc_id": "GD-023",
+        "resolved": "(Policy)대용량첨부금지(2025-07-01) -SUPERSEDES-> (Policy)?기존허용정책",
+        "pred": {
+          "chunk_id": "GD-023#0",
+          "relation": "신규 입사자 메일 대용량첨부 금지 (2025-07-01) -SUPERSEDES-> 기존 허용 정책",
+          "evidence": "본 정책은 기존 허용 정책을 대체합니다.",
+          "source_policy": [
+            {
+              "chunk_id": "GD-023#0",
+              "name": "신규 입사자 메일 대용량첨부 금지 (2025-07-01)",
+              "subject_group": "신규 입사자",
+              "permission": [
+                "메일 대용량첨부"
+              ],
+              "effect": "DENY",
+              "valid_from": "2025-07-01",
+              "evidence": "2025년 7월 1일부터는 신규 입사자의 메일 대용량첨부가 금지됩니다."
+            }
+          ],
+          "target_policy": []
+        },
+        "gold_in_doc": [
+          {
+            "relation": "(Policy)대용량첨부금지(2025-07-01) -SUPERSEDES-> (Policy)대용량첨부허용(2025-01-01)",
+            "evidence": "신규 입사자의 메일 대용량첨부는 2025년 6월 30일 이후 허용에서 금지로 바뀝니다.",
+            "source_policy": {
+              "gold_id": "K040",
+              "name": "대용량첨부 금지 (2025-07-01)",
+              "subject_group": "신규 입사자",
+              "permission": [
+                "메일 대용량첨부"
+              ],
+              "effect": "DENY",
+              "valid_from": "2025-07-01",
+              "evidence": "2025년 7월 1일부터는 신규 입사자의 메일 대용량첨부가 금지됩니다."
+            },
+            "target_policy": {
+              "gold_id": "K040",
+              "name": "대용량첨부 허용 (2025-01-01)",
+              "subject_group": "신규 입사자",
+              "permission": [
+                "메일 대용량첨부"
+              ],
+              "effect": "ALLOW",
+              "valid_from": "2025-01-01",
+              "evidence": "2025년 상반기에는 신규 입사자가 메일 대용량첨부를 사용할 수 있었습니다."
+            }
+          }
+        ]
+      },
+      {
+        "doc_id": "GD-025",
+        "resolved": "(Policy)백신예외사전승인(2026-01-01) -SUPERSEDES-> (Policy)?백신예외유지(2025-01-01)",
+        "pred": {
+          "chunk_id": "GD-025#0",
+          "relation": "백신 예외 사전승인 (2026-01-01) -SUPERSEDES-> 백신 예외 유지 (2025-01-01)",
+          "evidence": "백신 예외 사전승인 (2026-01-01) 정책은 이전의 백신 예외 유지 (2025-01-01) 정책을 대체합니다.",
+          "source_policy": [
+            {
+              "chunk_id": "GD-025#0",
+              "name": "백신 예외 사전승인 (2026-01-01)",
+              "subject_group": "임원",
+              "permission": [
+                "백신 검사 예외"
+              ],
+              "effect": "REQUIRE_APPROVAL",
+              "valid_from": "2026-01-01",
+              "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다."
+            }
+          ],
+          "target_policy": []
+        },
+        "gold_in_doc": [
+          {
+            "relation": "(Policy)백신예외사전승인(2026-01-01) -SUPERSEDES-> (Policy)백신예외유지(2025-01-01)",
+            "evidence": "임원의 백신 검사 예외는 2025년 말까지 유지 방식이었고 2026년부터 사전 승인 방식으로 바뀝니다.",
+            "source_policy": {
+              "gold_id": "K042",
+              "name": "백신 예외 사전승인 (2026-01-01)",
+              "subject_group": "임원",
+              "permission": [
+                "백신 검사 예외"
+              ],
+              "effect": "REQUIRE_APPROVAL",
+              "valid_from": "2026-01-01",
+              "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다."
+            },
+            "target_policy": {
+              "gold_id": "K042",
+              "name": "백신 예외 유지 (2025-01-01)",
+              "subject_group": "임원",
+              "permission": [
+                "백신 검사 예외"
+              ],
+              "effect": "ALLOW",
+              "valid_from": "2025-01-01",
+              "evidence": "2025년에는 임원 단말에 대해 백신 검사 예외를 계속 유지할 수 있었습니다."
+            }
+          }
+        ]
+      },
+      {
+        "doc_id": "GD-026",
+        "resolved": "(Policy)외주개발db쓰기사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)?외주개발db쓰기금지규정(2025-12-31)",
+        "pred": {
+          "chunk_id": "GD-026#0",
+          "relation": "외주 개발DB 쓰기 사전 승인 필요 (2026-01-01) -SUPERSEDES-> 외주 개발DB 쓰기 금지 규정 (2025-12-31)",
+          "evidence": "기존 외주 개발DB 쓰기 금지 규정은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다.",
+          "source_policy": [
+            {
+              "chunk_id": "GD-026#0",
+              "name": "외주 개발DB 쓰기 사전 승인 필요 (2026-01-01)",
+              "subject_group": "외주",
+              "permission": [
+                "개발DB WRITE"
+              ],
+              "effect": "REQUIRE_APPROVAL",
+              "valid_from": "2026-01-01",
+              "evidence": "2026년 1월 1일부터 외주 인력이 개발DB에 쓰기 권한을 받으려면 사전 승인을 받아야 합니다."
+            }
+          ],
+          "target_policy": []
+        },
+        "gold_in_doc": [
+          {
+            "relation": "(Policy)외주개발db쓰기사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)외주개발db쓰기금지(2025-01-01)",
+            "evidence": "기존 외주 개발DB 쓰기 금지 규정은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다.",
+            "source_policy": {
+              "gold_id": "K043",
+              "name": "외주 개발DB 쓰기 사전 승인 필요 (2026-01-01)",
+              "subject_group": "외주",
+              "permission": [
+                "개발DB WRITE"
+              ],
+              "effect": "REQUIRE_APPROVAL",
+              "valid_from": "2026-01-01",
+              "evidence": "2026년 1월 1일부터 외주 인력이 개발DB에 쓰기 권한을 받으려면 사전 승인을 받아야 합니다."
+            },
+            "target_policy": {
+              "gold_id": "K043",
+              "name": "외주 개발DB 쓰기 금지 (2025-01-01)",
+              "subject_group": "외주",
+              "permission": [
+                "개발DB WRITE"
+              ],
+              "effect": "DENY",
+              "valid_from": "2025-01-01",
+              "evidence": "2025년 1월 1일부터 외주 인력은 개발DB 쓰기 권한을 가질 수 없습니다."
+            }
+          }
+        ]
+      },
+      {
+        "doc_id": "GD-031",
+        "resolved": "(Policy)외주drm해제사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)?외주drm해제금지",
+        "pred": {
+          "chunk_id": "GD-031#0",
+          "relation": "외주 DRM 해제 사전 승인 -SUPERSEDES-> 외주 DRM 해제 금지",
+          "evidence": "외주의 DRM 해제는 2025년에는 금지였고 2026년부터 사전 승인으로 바뀝니다.",
+          "source_policy": [
+            {
+              "chunk_id": "GD-031#0",
+              "name": "외주 DRM 해제 사전 승인",
+              "subject_group": "외주",
+              "permission": [
+                "DRM 해제"
+              ],
+              "effect": "REQUIRE_APPROVAL",
+              "valid_from": "2026-01-01",
+              "evidence": "2026년 1월 1일부터 외주가 DRM 해제를 사용하려면 문서 소유부서와 보안운영팀 승인을 모두 받아야 합니다."
+            }
+          ],
+          "target_policy": []
+        },
+        "gold_in_doc": [
+          {
+            "relation": "(Policy)외주drm해제사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)외주drm해제금지(2025-01-01)",
+            "evidence": "외주의 DRM 해제는 2025년에는 금지였고 2026년부터 사전 승인으로 바뀝니다.",
+            "source_policy": {
+              "gold_id": "K048",
+              "name": "외주 DRM 해제 사전 승인 필요 (2026-01-01)",
+              "subject_group": "외주",
+              "permission": [
+                "DRM 해제"
+              ],
+              "effect": "REQUIRE_APPROVAL",
+              "valid_from": "2026-01-01",
+              "evidence": "2026년 1월 1일부터 외주가 DRM 해제를 사용하려면 문서 소유부서와 보안운영팀 승인을 모두 받아야 합니다."
+            },
+            "target_policy": {
+              "gold_id": "K048",
+              "name": "외주 DRM 해제 금지 (2025-01-01)",
+              "subject_group": "외주",
+              "permission": [
+                "DRM 해제"
+              ],
+              "effect": "DENY",
+              "valid_from": "2025-01-01",
+              "evidence": "2025년 1월 1일부터 외주는 DRM 해제 권한을 받을 수 없었습니다."
+            }
+          }
+        ]
+      }
+    ],
+    "fn_samples": [
+      {
+        "doc_id": "GD-024",
+        "gold": {
+          "relation": "(Policy)개발db읽기허용(2026-01-01) -SUPERSEDES-> (Policy)개발db읽기차단(2025-01-01)",
+          "evidence": "외주의 개발DB 조회 규정은 2025년 말까지 차단이었고 2026년부터 허용으로 바뀝니다.",
+          "source_policy": {
+            "gold_id": "K041",
+            "name": "개발DB 읽기 허용 (2026-01-01)",
+            "subject_group": "외주",
+            "permission": [
+              "개발DB READ"
+            ],
+            "effect": "ALLOW",
+            "valid_from": "2026-01-01",
+            "evidence": "2026년부터 외주 인력은 개발DB를 조회할 수 있습니다."
+          },
+          "target_policy": {
+            "gold_id": "K041",
+            "name": "개발DB 읽기 차단 (2025-01-01)",
+            "subject_group": "외주",
+            "permission": [
+              "개발DB READ"
+            ],
+            "effect": "DENY",
+            "valid_from": "2025-01-01",
+            "evidence": "2025년에는 외주 인력의 개발DB 조회가 금지되어 있었습니다."
+          }
+        },
+        "pred_in_doc": [
+          {
+            "chunk_id": "GD-024#0",
+            "relation": "개발DB 읽기 허용 정책 안내 -SUPERSEDES-> 개발DB 읽기 차단 정책",
+            "evidence": "이전의 개발DB 읽기 차단 정책을 대체하는 내용입니다.",
+            "source_policy": [
+              {
+                "chunk_id": "GD-024#0",
+                "name": "개발DB 읽기 허용 정책 안내",
+                "subject_group": "외주",
+                "permission": [
+                  "개발DB READ"
+                ],
+                "effect": "ALLOW",
+                "valid_from": "2026-01-01",
+                "evidence": "2026년부터 외주 인력은 개발DB를 조회할 수 있습니다."
+              }
+            ],
+            "target_policy": [
+              {
+                "chunk_id": "GD-024#0",
+                "name": "개발DB 읽기 차단 정책",
+                "subject_group": "외주",
+                "permission": null,
+                "effect": "DENY",
+                "valid_from": null,
+                "evidence": "외주의 개발DB 조회 규정은 2025년 말까지 차단이었고 2026년부터 허용으로 바뀝니다."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "doc_id": "GD-025",
+        "gold": {
+          "relation": "(Policy)백신예외사전승인(2026-01-01) -SUPERSEDES-> (Policy)백신예외유지(2025-01-01)",
+          "evidence": "임원의 백신 검사 예외는 2025년 말까지 유지 방식이었고 2026년부터 사전 승인 방식으로 바뀝니다.",
+          "source_policy": {
+            "gold_id": "K042",
+            "name": "백신 예외 사전승인 (2026-01-01)",
+            "subject_group": "임원",
+            "permission": [
+              "백신 검사 예외"
+            ],
+            "effect": "REQUIRE_APPROVAL",
+            "valid_from": "2026-01-01",
+            "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다."
+          },
+          "target_policy": {
+            "gold_id": "K042",
+            "name": "백신 예외 유지 (2025-01-01)",
+            "subject_group": "임원",
+            "permission": [
+              "백신 검사 예외"
+            ],
+            "effect": "ALLOW",
+            "valid_from": "2025-01-01",
+            "evidence": "2025년에는 임원 단말에 대해 백신 검사 예외를 계속 유지할 수 있었습니다."
+          }
+        },
+        "pred_in_doc": [
+          {
+            "chunk_id": "GD-025#0",
+            "relation": "백신 예외 사전승인 (2026-01-01) -SUPERSEDES-> 백신 예외 유지 (2025-01-01)",
+            "evidence": "백신 예외 사전승인 (2026-01-01) 정책은 이전의 백신 예외 유지 (2025-01-01) 정책을 대체합니다.",
+            "source_policy": [
+              {
+                "chunk_id": "GD-025#0",
+                "name": "백신 예외 사전승인 (2026-01-01)",
+                "subject_group": "임원",
+                "permission": [
+                  "백신 검사 예외"
+                ],
+                "effect": "REQUIRE_APPROVAL",
+                "valid_from": "2026-01-01",
+                "evidence": "2026년부터 임원의 백신 검사 예외는 보안운영팀 사전 승인이 있어야만 적용됩니다."
+              }
+            ],
+            "target_policy": []
+          }
+        ]
+      },
+      {
+        "doc_id": "GD-028",
+        "gold": {
+          "relation": "(Policy)운영계배포사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)운영계배포허용(2025-01-01)",
+          "evidence": "운영계 배포 허용 규정은 2025년 12월 31일로 종료되고 2026년부터 사전 승인제로 바뀝니다.",
+          "source_policy": {
+            "gold_id": "K045",
+            "name": "운영계 배포 사전 승인 필요 (2026-01-01)",
+            "subject_group": "임원",
+            "permission": [
+              "운영계 배포"
+            ],
+            "effect": "REQUIRE_APPROVAL",
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 임원이 운영계 배포를 하려면 배포 전 승인을 받아야 합니다."
+          },
+          "target_policy": {
+            "gold_id": "K045",
+            "name": "운영계 배포 허용 (2025-01-01)",
+            "subject_group": "임원",
+            "permission": [
+              "운영계 배포"
+            ],
+            "effect": "ALLOW",
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 임원은 운영계 배포를 할 수 있습니다."
+          }
+        },
+        "pred_in_doc": [
+          {
+            "chunk_id": "GD-028#1",
+            "relation": "임원 대상 운영계 배포 사전 승인 정책 -SUPERSEDES-> 운영계 배포 허용 규정",
+            "evidence": "기존 운영계 배포 허용 규정은 본 정책으로 대체됩니다.",
+            "source_policy": [
+              {
+                "chunk_id": "GD-028#0",
+                "name": "임원 대상 운영계 배포 사전 승인 정책",
+                "subject_group": "임원",
+                "permission": [
+                  "운영계 배포"
+                ],
+                "effect": "REQUIRE_APPROVAL",
+                "valid_from": "2026-01-01",
+                "evidence": "이 문서는 2026년 1월 1일 이후 적용되는 운영계 배포 관련 정책을 안내합니다."
+              },
+              {
+                "chunk_id": "GD-028#1",
+                "name": "임원 대상 운영계 배포 사전 승인 정책",
+                "subject_group": "임원",
+                "permission": [
+                  "운영계 배포"
+                ],
+                "effect": "REQUIRE_APPROVAL",
+                "valid_from": "2026-01-01",
+                "evidence": "2026년 1월 1일부터 임원이 운영계 배포를 하려면 배포 전 승인을 받아야 합니다."
+              }
+            ],
+            "target_policy": []
+          }
+        ]
+      },
+      {
+        "doc_id": "MN-011",
+        "gold": {
+          "relation": "(Policy)신규입사자edr예외사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)신규입사자edr예외금지(2025-01-01)",
+          "evidence": "신규 입사자의 EDR 예외는 2025년에는 금지였고 2026년부터 사전 승인으로 바뀝니다.",
+          "source_policy": {
+            "gold_id": "K047",
+            "name": "신규 입사자 EDR 예외 사전 승인 필요 (2026-01-01)",
+            "subject_group": "신규 입사자",
+            "permission": [
+              "EDR 예외 등록"
+            ],
+            "effect": "REQUIRE_APPROVAL",
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 신규 입사자가 EDR 예외를 등록하려면 보안운영팀 사전 승인을 받아야 합니다."
+          },
+          "target_policy": {
+            "gold_id": "K047",
+            "name": "신규 입사자 EDR 예외 금지 (2025-01-01)",
+            "subject_group": "신규 입사자",
+            "permission": [
+              "EDR 예외 등록"
+            ],
+            "effect": "DENY",
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 신규 입사자는 EDR 예외를 신청할 수 없었습니다."
+          }
+        },
+        "pred_in_doc": []
+      },
+      {
+        "doc_id": "MN-013",
+        "gold": {
+          "relation": "(Policy)형상관리쓰기사전승인필요(2026-01-01) -SUPERSEDES-> (Policy)형상관리쓰기허용(2025-01-01)",
+          "evidence": "시스템 관리자의 형상관리 쓰기는 2025년에는 허용이었고 2026년부터 사전 승인으로 바뀝니다.",
+          "source_policy": {
+            "gold_id": "K049",
+            "name": "형상관리 쓰기 사전 승인 필요 (2026-01-01)",
+            "subject_group": "시스템 관리자",
+            "permission": [
+              "형상관리 WRITE"
+            ],
+            "effect": "REQUIRE_APPROVAL",
+            "valid_from": "2026-01-01",
+            "evidence": "2026년 1월 1일부터 시스템 관리자가 형상관리 저장소에 푸시하려면 개발플랫폼팀 승인을 받아야 합니다."
+          },
+          "target_policy": {
+            "gold_id": "K049",
+            "name": "형상관리 쓰기 허용 (2025-01-01)",
+            "subject_group": "시스템 관리자",
+            "permission": [
+              "형상관리 WRITE"
+            ],
+            "effect": "ALLOW",
+            "valid_from": "2025-01-01",
+            "evidence": "2025년 1월 1일부터 시스템 관리자는 형상관리 저장소에 직접 푸시할 수 있었습니다."
+          }
+        },
+        "pred_in_doc": []
+      }
+    ]
+  },
+  "official_procedure_entity_fn": {
+    "fn_total": 23,
+    "by_type": {
+      "Error": 14,
+      "Solution": 9
+    },
+    "evidence_found": {
+      "exact": 23
+    },
+    "samples": [
+      {
+        "doc_id": "GD-004",
+        "n_chunks": 2,
+        "gold_ids": [
+          "K017"
+        ],
+        "type": "Solution",
+        "name": "배포 승인 절차",
+        "evidence": "운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다.",
+        "chunk_id": "GD-004#0",
+        "evidence_found": "exact",
+        "snippet": "[guide | 2025-04-28 | 운영계 배포 승인 절차 안내] > 개요 / 적용 대상\n## 개요\n배포시스템에서 운영계 배포를 진행할 때에는 사전 승인이 필요합니다. 운영계 배포는 승인 없이 실행할 수 없으므로 먼저 승인 절차를 거쳐야 합니다.\n\n운영계 배포 승인이 필요합니다는 배포시스템에서 발생하는 오류입니다.\n\n## 적용 대상\n본 가이드는 배포시스템을 이용해 운영계로 배포를 수행하는 모든 요청에 적용합니다.\n\n운영계 배포는 승인 없이 실행할 수 없다는 안내가 표시됩니다.",
+        "unmatched_same_type_preds_in_chunk": []
+      },
+      {
+        "doc_id": "GD-005",
+        "n_chunks": 2,
+        "gold_ids": [
+          "K018"
+        ],
+        "type": "Error",
+        "name": "운영DB 권한 없음",
+        "evidence": "운영DB 접속 계정에 해당 스키마 권한이 부여되지 않으면 접속이 거부됩니다.",
+        "chunk_id": "GD-005#0",
+        "evidence_found": "exact",
+        "snippet": "승인 절차가 필요합니다.\n\n운영DB 접속 권한이 없으면 담당 팀에 권한 신청을 먼저 해야 합니다.\n\n## 적용 대상\n운영DB의 특정 스키마에 접속해야 하는 업무 담당자에게 적용합니다. 권한 신청 시에는 운영DB 사용 목적과 접속 대상 스키마를 먼저 확인해야 합니다.\n\n운영DB 접속 계정에 해당 스키마 권한이 부여되지 않으면 접속이 거부됩니다.",
+        "unmatched_same_type_preds_in_chunk": []
+      },
+      {
+        "doc_id": "GD-008",
+        "n_chunks": 2,
+        "gold_ids": [
+          "K021"
+        ],
+        "type": "Solution",
+        "name": "인증서 재발급",
+        "evidence": "인증서가 만료되면 새 클라이언트 인증서를 발급받아 다시 설치해야 합니다.",
+        "chunk_id": "GD-008#0",
+        "evidence_found": "exact",
+        "snippet": " 원격접속 시스템입니다. VPN 접속이 안 될 때는 클라이언트 인증서 만료 여부를 먼저 확인하고 재발급 절차를 진행합니다. 클라이언트 인증서가 만료되면 VPN 접속이 거부됩니다.\n\n## 적용 대상\n이 문서는 VPN을 이용해 사내망에 접속하는 사용자를 대상으로 합니다. 인증서가 만료되면 새 클라이언트 인증서를 발급받아 다시 설치해야 합니다.",
+        "unmatched_same_type_preds_in_chunk": [
+          "클라이언트 인증서 재발급"
+        ]
+      },
+      {
+        "doc_id": "GD-008",
+        "n_chunks": 2,
+        "gold_ids": [
+          "K021"
+        ],
+        "type": "Error",
+        "name": "E-101",
+        "evidence": "클라이언트 인증서가 만료되면 VPN 접속이 거부됩니다.",
+        "chunk_id": "GD-008#0",
+        "evidence_found": "exact",
+        "snippet": "2026-04-02 | VPN 클라이언트 인증서 만료 시 재발급 안내] > 개요 / 적용 대상\n## 개요\nVPN은 외부에서 사내망에 접속하기 위한 원격접속 시스템입니다. VPN 접속이 안 될 때는 클라이언트 인증서 만료 여부를 먼저 확인하고 재발급 절차를 진행합니다. 클라이언트 인증서가 만료되면 VPN 접속이 거부됩니다.\n\n## 적용 대상\n이 문서는 VPN을 이용해 사내망에 접속하는 사용자를 대상으로 합니다. 인증서가 만료되면 새 클라이언트 인증서를 발급받아 다시 설치해야 합니다.",
+        "unmatched_same_type_preds_in_chunk": []
+      },
+      {
+        "doc_id": "SL-0017",
+        "n_chunks": 1,
+        "gold_ids": [
+          "K024"
+        ],
+        "type": "Solution",
+        "name": "쓰기 권한 신청",
+        "evidence": "푸시가 막히면 저장소 쓰기 권한을 별도로 신청해야 합니다.",
+        "chunk_id": "SL-0017#0",
+        "evidence_found": "exact",
+        "snippet": ". 아침에 깃에 코드 올리려다가 막혔어요ㅠㅠ 저장소에 코드를 올리려면 형상관리 쓰기 권한이 필요합니다.\n사용자1: 형상관리 쓰기 권한이 없는 계정은 저장소에 푸시할 수 없습니다. 혹시 제가 따로 신청해야 할까요?\n사용자2: 네 미경님, 권한 없으면 푸시가 안 됩니다. 푸시가 막히면 저장소 쓰기 권한을 별도로 신청해야 합니다.\n사용자2: 우선 푸시 실패 메시지에서 권한 부족 여부 확인해주시고, 저장소 이름이랑 본인 계정 한번만 다시 봐주세요.\n사용자2: 확인되면 형상관리 쓰기 권한 신청서 제출하시면 돼요. 부여되면 다시 푸시해보시면 됩니다.\n사용자1: 넵 감사합니다! 바로 신청해볼게요 ㅎㅎ",
+        "unmatched_same_type_preds_in_chunk": [
+          "형상관리 쓰기 권한 신청"
+        ]
+      }
+    ]
+  }
+}
