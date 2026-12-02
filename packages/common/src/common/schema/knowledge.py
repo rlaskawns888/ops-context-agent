@@ -286,6 +286,11 @@ class _StrictJsonSchema(GenerateJsonSchema):
         return json_schema
 
 
+def strict_json_schema(model: type[BaseModel]) -> dict[str, Any]:
+    """모델의 JSON 스키마를 구조화 출력(strict) 호환 키워드로 생성한다."""
+    return model.model_json_schema(schema_generator=_StrictJsonSchema)
+
+
 def extraction_json_schema() -> dict[str, Any]:
     """ExtractionResult의 JSON 스키마 (Azure OpenAI 구조화 출력용)."""
-    return ExtractionResult.model_json_schema(schema_generator=_StrictJsonSchema)
+    return strict_json_schema(ExtractionResult)

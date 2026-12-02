@@ -15,6 +15,7 @@ dist/
 
 # Data
 data/generated/
+data/ingest_out/
 
 # 로컬 CA 인증서 (환경별로 다름, 커밋 금지)
 certs/

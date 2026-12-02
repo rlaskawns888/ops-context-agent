@@ -5,6 +5,8 @@ requires-python = "==3.12.*"
 dependencies = [
     "common",
     "fastapi>=0.165.0",
+    "psycopg[binary]>=3.3.9",
+    "tiktoken>=0.14.0",
     "uvicorn[standard]>=0.54.0",
 ]
 

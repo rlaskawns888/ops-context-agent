@@ -1,0 +1,337 @@
+"""적재 파이프라인 CLI.
+
+    uv run python -m ingest.run --step load
+    uv run python -m ingest.run --step mask
+    uv run python -m ingest.run --step chunk
+    uv run python -m ingest.run --step embed   # knowledge 테이블 필요: scripts/pg_init_knowledge.py
+    uv run python -m ingest.run --step extract [--doc-ids-file PATH] [--dry-run] [--limit N]
+    uv run python -m ingest.run --step all
+
+단계는 `@step(name, out_subdir)`으로 등록한다. 등록 순서가 `all`의 실행 순서다.
+--doc-ids-file·--dry-run·--limit은 extract 단계 전용 옵션이다.
+(이후 graph 추가 예정)
+"""
+
+import argparse
+import json
+import logging
+import statistics
+import time
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+from common.db import PostgresConnectionError
+from ingest.chunking import chunk_document, dedup, render
+from ingest.config import IngestSettings, get_ingest_settings
+from ingest.loader import load_raw
+from ingest.masking import PII_TYPES, mask_document
+from ingest.models import SOURCE_TYPES, Chunk, Document
+
+log = logging.getLogger("ingest")
+
+
+@dataclass(frozen=True)
+class RunOptions:
+    """CLI 옵션 (현재 extract 단계만 사용)."""
+
+    doc_ids_file: Path | None = None
+    dry_run: bool = False
+    limit: int | None = None
+
+
+StepFn = Callable[[IngestSettings, Path, RunOptions], dict[str, Any]]
+
+
+@dataclass(frozen=True)
+class Step:
+    name: str
+    out_subdir: str
+    fn: StepFn  # (settings, out_dir, options) -> 요약
+
+
+STEPS: dict[str, Step] = {}
+
+
+def step(name: str, out_subdir: str):
+    def register(fn: StepFn):
+        if name in STEPS or name == "all":
+            raise ValueError(f"step 이름 중복/예약어: {name}")
+        STEPS[name] = Step(name, out_subdir, fn)
+        return fn
+
+    return register
+
+
+def write_jsonl(path: Path, rows: Iterable[dict[str, Any] | str]) -> int:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    n = 0
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        for row in rows:
+            f.write(row if isinstance(row, str) else json.dumps(row, ensure_ascii=False))
+            f.write("\n")
+            n += 1
+    return n
+
+
+@step("load", "01_load")
+def run_load(settings: IngestSettings, out_dir: Path, _opts: RunOptions) -> dict[str, Any]:
+    result = load_raw(settings.raw_dir)
+    write_jsonl(out_dir / "documents.jsonl", (d.model_dump_json() for d in result.documents))
+    write_jsonl(out_dir / "_rejected.jsonl", (r.to_dict() for r in result.rejected))
+    for r in result.rejected:
+        log.warning("rejected %s line %d (%s): %s", r.source_type, r.line_no, r.doc_id, r.reason)
+    return {
+        "by_source": result.counts_by_source(),
+        "total": len(result.documents),
+        "rejected": len(result.rejected),
+    }
+
+
+@step("mask", "02_mask")
+def run_mask(settings: IngestSettings, out_dir: Path, _opts: RunOptions) -> dict[str, Any]:
+    key = settings.require_pii_hash_key()  # 키가 없으면 산출물을 쓰기 전에 중단
+    src = settings.out_dir / STEPS["load"].out_subdir / "documents.jsonl"
+    if not src.is_file():
+        raise FileNotFoundError(f"load 산출물 없음: {src} (먼저 --step load 실행)")
+    masked_docs: list[str] = []
+    log_rows: list[dict[str, Any]] = []
+    masked_doc_ids: set[str] = set()
+    with src.open(encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            masked, hits = mask_document(Document.model_validate_json(line), key)
+            masked_docs.append(masked.model_dump_json())
+            log_rows += [h.to_dict() for h in hits]
+            if hits:
+                masked_doc_ids.add(masked.doc_id)
+    write_jsonl(out_dir / "documents.jsonl", masked_docs)
+    write_jsonl(out_dir / "mask_log.jsonl", log_rows)
+    by_type = {t: sum(1 for r in log_rows if r["pii_type"] == t) for t in PII_TYPES}
+    return {
+        "documents": len(masked_docs),
+        "masked_documents": len(masked_doc_ids),
+        "masked_total": len(log_rows),
+        "by_type": by_type,
+    }
+
+
+def _percentile(values: list[int], q: float) -> int:
+    xs = sorted(values)
+    return xs[min(len(xs) - 1, round(q * (len(xs) - 1)))]
+
+
+def _read_documents(path: Path) -> list[Document]:
+    with path.open(encoding="utf-8") as f:
+        return [Document.model_validate_json(line) for line in f if line.strip()]
+
+
+@step("chunk", "03_chunk")
+def run_chunk(settings: IngestSettings, out_dir: Path, _opts: RunOptions) -> dict[str, Any]:
+    src = settings.out_dir / STEPS["mask"].out_subdir / "documents.jsonl"
+    if not src.is_file():
+        raise FileNotFoundError(f"mask 산출물 없음: {src} (먼저 --step mask 실행)")
+    docs = _read_documents(src)
+    kept, removed = dedup(render(d) for d in docs)
+    chunks = []
+    split_docs = 0
+    for r in kept:
+        doc_chunks = chunk_document(r)
+        if len(doc_chunks) > len(r.sections):  # 800토큰 초과로 섹션이 나뉜 문서
+            split_docs += 1
+        chunks += doc_chunks
+    write_jsonl(out_dir / "chunks.jsonl", (c.model_dump_json() for c in chunks))
+    write_jsonl(out_dir / "dedup.jsonl", removed)
+    tokens = [c.token_count for c in chunks]
+    return {
+        "input_documents": len(docs),
+        "dedup_removed": len(removed),
+        "chunks_by_source": {t: sum(1 for c in chunks if c.source_type == t) for t in SOURCE_TYPES},
+        "chunks_total": len(chunks),
+        "split_documents": split_docs,
+        "chunk_tokens": {
+            "min": min(tokens, default=0),
+            "median": statistics.median(tokens) if tokens else 0,
+            "p95": _percentile(tokens, 0.95) if tokens else 0,
+            "max": max(tokens, default=0),
+        },
+    }
+
+
+def _read_chunks(path: Path) -> list[Chunk]:
+    with path.open(encoding="utf-8") as f:
+        return [Chunk.model_validate_json(line) for line in f if line.strip()]
+
+
+@step("embed", "04_embed")
+def run_embed(settings: IngestSettings, out_dir: Path, _opts: RunOptions) -> dict[str, Any]:
+    """chunks 테이블 동기화 + 변경된 청크만 임베딩 (knowledge 스키마)."""
+    from langfuse import get_client
+
+    from common.db import connect_postgres
+    from common.llm import LLMClient
+    from common.settings import get_settings
+    from ingest.embedding import TE3L, PgKnowledgeStore, sync_and_embed
+
+    src = settings.out_dir / STEPS["chunk"].out_subdir / "chunks.jsonl"
+    if not src.is_file():
+        raise FileNotFoundError(f"chunk 산출물 없음: {src} (먼저 --step chunk 실행)")
+    chunks = _read_chunks(src)
+
+    common = get_settings()
+    conn = connect_postgres(common)  # 실패 시 PostgresConnectionError → main에서 종료
+    client = LLMClient(common)
+
+    def embed(texts):
+        result = client.embed(texts, name="ingest.embed")
+        return result.vectors, result.usage
+
+    try:
+        with conn:
+            summary = sync_and_embed(
+                chunks,
+                PgKnowledgeStore(conn, TE3L),
+                embed,
+                dimensions=TE3L.dimensions,
+                batch_size=common.llm_embed_batch_size,
+                price_usd_per_1m=common.embed_price_usd_per_1m,
+                log=log.info,
+            )
+    finally:
+        get_client().flush()  # 짧게 끝나는 CLI라 Langfuse 트레이스를 명시적으로 전송
+    summary = {"model": TE3L.key, "table": f"knowledge.{TE3L.table}", **summary}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return summary
+
+
+def _read_doc_ids(path: Path) -> set[str]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+
+
+def select_chunks(chunks: list[Chunk], opts: RunOptions) -> list[Chunk]:
+    if opts.doc_ids_file is not None:
+        doc_ids = _read_doc_ids(opts.doc_ids_file)
+        chunks = [c for c in chunks if c.doc_id in doc_ids]
+    if opts.limit is not None:
+        chunks = chunks[: opts.limit]
+    return chunks
+
+
+@step("extract", "05_extract")
+def run_extract(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> dict[str, Any]:
+    """청크별 LLM 지식 추출 + 항목 단위 검증 + 캐시. --dry-run은 견적만 낸다."""
+    from common.schema.world import load_world
+    from common.settings import get_settings
+    from ingest.extract_prompt import EXTRACT_PROMPT_VERSION, build_system_prompt
+    from ingest.extraction import (
+        ExtractCache,
+        count_tokens_o200k,
+        estimate,
+        extract_chunks,
+        summarize,
+    )
+
+    src = settings.out_dir / STEPS["chunk"].out_subdir / "chunks.jsonl"
+    if not src.is_file():
+        raise FileNotFoundError(f"chunk 산출물 없음: {src} (먼저 --step chunk 실행)")
+    chunks = select_chunks(_read_chunks(src), opts)
+
+    common = get_settings()
+    model = common.azure_openai_chat_deployment
+    if not model:
+        raise ValueError("AZURE_OPENAI_CHAT_DEPLOYMENT가 설정되지 않았습니다 (.env에 추가)")
+    system_prompt = build_system_prompt(load_world(settings.world_path))
+    cache = ExtractCache(out_dir / "cache", EXTRACT_PROMPT_VERSION, model)
+    scope = {
+        "prompt_version": EXTRACT_PROMPT_VERSION,
+        "model": model,
+        "doc_ids_file": opts.doc_ids_file.as_posix() if opts.doc_ids_file else None,
+        "limit": opts.limit,
+    }
+
+    def cost(usage):
+        return usage.cost_usd(common)
+
+    if opts.dry_run:
+        return {
+            "dry_run": True,
+            **scope,
+            **estimate(chunks, system_prompt, cache, count_tokens_o200k, cost),
+        }
+
+    from langfuse import get_client
+
+    from common.llm import LLMClient
+    from ingest.extract_prompt import build_messages
+    from ingest.extraction import LLMExtraction
+
+    client = LLMClient(common)
+    tags = ["ingest.extract", f"extract_prompt:{EXTRACT_PROMPT_VERSION}"]
+
+    def call(chunk: Chunk):
+        result = client.chat(
+            build_messages(system_prompt, chunk.text),
+            LLMExtraction,
+            name="ingest.extract",
+            reasoning_effort="low",
+            tags=tags,
+            metadata={"chunk_id": chunk.chunk_id, "prompt_version": EXTRACT_PROMPT_VERSION},
+        )
+        return result.parsed, result.usage
+
+    try:
+        outcomes = extract_chunks(
+            chunks, call, cache, concurrency=settings.extract_concurrency, log=log.info
+        )
+    finally:
+        get_client().flush()  # 짧게 끝나는 CLI라 Langfuse 트레이스를 명시적으로 전송
+    write_jsonl(out_dir / "extractions.jsonl", (o.to_row() for o in outcomes if o.ok))
+    write_jsonl(out_dir / "_rejected.jsonl", (o.to_rejected() for o in outcomes if not o.ok))
+    summary = {**scope, **summarize(outcomes, cost)}
+    (out_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return summary
+
+
+def run_step(name: str, settings: IngestSettings, opts: RunOptions | None = None) -> dict[str, Any]:
+    s = STEPS[name]
+    out_dir = settings.out_dir / s.out_subdir
+    started = time.perf_counter()
+    summary = s.fn(settings, out_dir, opts or RunOptions())
+    summary["elapsed_seconds"] = round(time.perf_counter() - started, 3)
+    log.info("[%s] %s -> %s", name, json.dumps(summary, ensure_ascii=False), out_dir.as_posix())
+    return summary
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="ingest.run", description="지식 적재 파이프라인")
+    parser.add_argument("--step", required=True, choices=[*STEPS, "all"])
+    parser.add_argument("--doc-ids-file", type=Path, help="extract: 대상 doc_id 목록 (줄당 1개)")
+    parser.add_argument("--dry-run", action="store_true", help="extract: LLM 호출 없이 견적만")
+    parser.add_argument("--limit", type=int, help="extract: 앞에서 N개 청크만")
+    args = parser.parse_args(argv)
+    opts = RunOptions(doc_ids_file=args.doc_ids_file, dry_run=args.dry_run, limit=args.limit)
+    if opts != RunOptions() and args.step != "extract":
+        parser.error("--doc-ids-file, --dry-run, --limit은 --step extract에서만 쓸 수 있습니다")
+    if opts.limit is not None and opts.limit < 1:
+        parser.error("--limit은 1 이상이어야 합니다")
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    settings = get_ingest_settings()
+    names = list(STEPS) if args.step == "all" else [args.step]
+    try:
+        for name in names:
+            run_step(name, settings, opts)
+    except PostgresConnectionError as exc:
+        raise SystemExit(str(exc)) from exc  # 트레이스백 없이 메시지만 출력, exit 1
+
+
+if __name__ == "__main__":
+    main()
