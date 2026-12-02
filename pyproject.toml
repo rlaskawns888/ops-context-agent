@@ -41,7 +41,7 @@ known-first-party = [
     "generate_gold", "gold_report", "gold_rules", "generate_users",  # scripts/datagen (pytest pythonpath)
     "render_docs", "docs_report", "plan_noise", "render_noise", "inject_pii",
     "make_pii_stress", "eval_masking", "compare_masking", "make_extract_scope", "eval_extraction", "diagnose_extraction",
-    "export_fp_review", "summarize_fp_review", "diagnose_v2_regression",  # eval/ingest (pytest pythonpath)
+    "export_fp_review", "summarize_fp_review", "diagnose_v2_regression", "compare_v1_v2",  # eval/ingest (pytest pythonpath)
 ]
 
 [tool.pytest.ini_options]
