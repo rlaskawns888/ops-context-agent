@@ -374,11 +374,13 @@ def test_extract_saves_results_and_summary(env):
     summary = run_step("extract", settings)
 
     assert _llm_calls() == 2
-    call = FakeLLMClient.instances[0].calls[0]
+    # extract_concurrency=2라 호출 순서는 비결정적 — 순서 무관하게 검사
+    calls = [c for inst in FakeLLMClient.instances for c in inst.calls]
+    assert {c["messages"][1]["content"] for c in calls} == {TEXT, TEXT + " 끝"}
+    call = next(c for c in calls if c["messages"][1]["content"] == TEXT)
     assert call["name"] == "ingest.extract"
     assert call["reasoning_effort"] == "low"
     assert f"extract_prompt:{EXTRACT_PROMPT_VERSION}" in call["tags"]
-    assert call["messages"][1]["content"] == TEXT
 
     rows = [json.loads(x) for x in (out_dir / "extractions.jsonl").read_text("utf-8").splitlines()]
     assert [r["chunk_id"] for r in rows] == ["SL-0001#0", "SL-0002#0"]
