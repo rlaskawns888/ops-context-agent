@@ -5,10 +5,11 @@
     uv run python -m ingest.run --step chunk
     uv run python -m ingest.run --step embed   # knowledge 테이블 필요: scripts/pg_init_knowledge.py
     uv run python -m ingest.run --step extract [--doc-ids-file PATH] [--dry-run] [--limit N]
+    uv run python -m ingest.run --step normalize [--doc-ids-file PATH]
     uv run python -m ingest.run --step all
 
 단계는 `@step(name, out_subdir)`으로 등록한다. 등록 순서가 `all`의 실행 순서다.
---doc-ids-file·--dry-run·--limit은 extract 단계 전용 옵션이다.
+--doc-ids-file은 extract·normalize, --dry-run·--limit은 extract 전용 옵션이다.
 (이후 graph 추가 예정)
 """
 
@@ -34,7 +35,7 @@ log = logging.getLogger("ingest")
 
 @dataclass(frozen=True)
 class RunOptions:
-    """CLI 옵션 (현재 extract 단계만 사용)."""
+    """CLI 옵션 (extract·normalize 단계에서 사용)."""
 
     doc_ids_file: Path | None = None
     dry_run: bool = False
@@ -300,6 +301,48 @@ def run_extract(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> di
     return summary
 
 
+def _read_jsonl(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+@step("normalize", "06_normalize")
+def run_normalize(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> dict[str, Any]:
+    """추출 결과의 이름을 world canonical로 치환하고 청크 간 같은 엔티티를 묶는다."""
+    from common.schema.world import load_world
+    from ingest.normalize import normalize
+
+    src_dir = settings.out_dir / STEPS["extract"].out_subdir
+    src = src_dir / "extractions.jsonl"
+    if not src.is_file():
+        raise FileNotFoundError(f"extract 산출물 없음: {src} (먼저 --step extract 실행)")
+    rows = _read_jsonl(src)
+    rejected_path = src_dir / "_rejected.jsonl"
+    rejected = _read_jsonl(rejected_path) if rejected_path.is_file() else []
+    scope: dict[str, Any] = {"doc_ids_file": None}
+    if opts.doc_ids_file is not None:
+        doc_ids = _read_doc_ids(opts.doc_ids_file)
+        rows = [r for r in rows if r["doc_id"] in doc_ids]
+        rejected = [r for r in rejected if r["doc_id"] in doc_ids]
+        found = {r["doc_id"] for r in rows} | {r["doc_id"] for r in rejected}
+        scope = {
+            "doc_ids_file": opts.doc_ids_file.as_posix(),
+            "scope_doc_ids": len(doc_ids),
+            "doc_ids_without_extraction": sorted(doc_ids - found),
+        }
+
+    result = normalize(rows, load_world(settings.world_path))
+    write_jsonl(out_dir / "entities.jsonl", result.entities)
+    write_jsonl(out_dir / "relations.jsonl", result.relations)
+    write_jsonl(out_dir / "policy_relations.jsonl", result.policy_relations)
+    write_jsonl(out_dir / "policies.jsonl", result.policies)
+    report = {**scope, "rejected_chunks": len(rejected), **result.report}
+    (out_dir / "report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    return report
+
+
 def run_step(name: str, settings: IngestSettings, opts: RunOptions | None = None) -> dict[str, Any]:
     s = STEPS[name]
     out_dir = settings.out_dir / s.out_subdir
@@ -313,13 +356,17 @@ def run_step(name: str, settings: IngestSettings, opts: RunOptions | None = None
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ingest.run", description="지식 적재 파이프라인")
     parser.add_argument("--step", required=True, choices=[*STEPS, "all"])
-    parser.add_argument("--doc-ids-file", type=Path, help="extract: 대상 doc_id 목록 (줄당 1개)")
+    parser.add_argument(
+        "--doc-ids-file", type=Path, help="extract·normalize: 대상 doc_id 목록 (줄당 1개)"
+    )
     parser.add_argument("--dry-run", action="store_true", help="extract: LLM 호출 없이 견적만")
     parser.add_argument("--limit", type=int, help="extract: 앞에서 N개 청크만")
     args = parser.parse_args(argv)
     opts = RunOptions(doc_ids_file=args.doc_ids_file, dry_run=args.dry_run, limit=args.limit)
-    if opts != RunOptions() and args.step != "extract":
-        parser.error("--doc-ids-file, --dry-run, --limit은 --step extract에서만 쓸 수 있습니다")
+    if (opts.dry_run or opts.limit is not None) and args.step != "extract":
+        parser.error("--dry-run, --limit은 --step extract에서만 쓸 수 있습니다")
+    if opts.doc_ids_file is not None and args.step not in ("extract", "normalize"):
+        parser.error("--doc-ids-file은 --step extract·normalize에서만 쓸 수 있습니다")
     if opts.limit is not None and opts.limit < 1:
         parser.error("--limit은 1 이상이어야 합니다")
 
