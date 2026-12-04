@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = "==3.12.*"
 dependencies = [
     "langfuse>=5.2.0",
+    "neo4j>=6.4.1",
     "openai>=3.57.0",
     "psycopg[binary]>=3.3.9",
     "pydantic>=2.14.4",

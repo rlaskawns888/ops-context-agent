@@ -6,11 +6,12 @@
     uv run python -m ingest.run --step embed   # knowledge 테이블 필요: scripts/pg_init_knowledge.py
     uv run python -m ingest.run --step extract [--doc-ids-file PATH] [--dry-run] [--limit N]
     uv run python -m ingest.run --step normalize [--doc-ids-file PATH]
+    uv run python -m ingest.run --step graph_world   # Neo4j 제약 필요: scripts/neo4j_init.py
     uv run python -m ingest.run --step all
 
 단계는 `@step(name, out_subdir)`으로 등록한다. 등록 순서가 `all`의 실행 순서다.
 --doc-ids-file은 extract·normalize, --dry-run·--limit은 extract 전용 옵션이다.
-(이후 graph 추가 예정)
+(이후 추출 결과 graph 적재 추가 예정)
 """
 
 import argparse
@@ -24,8 +25,10 @@ from pathlib import Path
 from typing import Any
 
 from common.db import PostgresConnectionError
+from common.graphdb import Neo4jConnectionError
 from ingest.chunking import chunk_document, dedup, render
 from ingest.config import IngestSettings, get_ingest_settings
+from ingest.graph_world import GraphSetupError
 from ingest.loader import load_raw
 from ingest.masking import PII_TYPES, mask_document
 from ingest.models import SOURCE_TYPES, Chunk, Document
@@ -355,6 +358,44 @@ def run_normalize(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> 
     return report
 
 
+@step("graph_world", "07_graph_world")
+def run_graph_world(settings: IngestSettings, out_dir: Path, _opts: RunOptions) -> dict[str, Any]:
+    """world.yaml 마스터(System·Team·UserGroup·Permission)와 관계를 Neo4j에 MERGE (8-3)."""
+    from common.graphdb import connect_neo4j
+    from common.schema.world import load_world
+    from ingest.graph_world import (
+        compare_counts,
+        dependencies_with_owner,
+        ensure_constraints,
+        graph_counts,
+        load_rows,
+        world_to_rows,
+    )
+
+    rows = world_to_rows(load_world(settings.world_path))
+    expected = rows.counts()
+    with connect_neo4j() as driver:  # 실패 시 Neo4jConnectionError → main에서 종료
+        ensure_constraints(driver)  # 없으면 GraphSetupError (적재 전에 중단)
+        load_rows(driver, rows)
+        actual = graph_counts(driver)
+        vpn = dependencies_with_owner(driver, "VPN")
+    table = compare_counts(expected, actual)
+    summary = {
+        "counts": table,
+        "counts_match": all(r["world"] == r["graph"] for r in table),
+        "check_vpn_dependencies": vpn,
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    for r in table:
+        log.info("  %-5s %-10s world=%3d graph=%3d", r["kind"], r["type"], r["world"], r["graph"])
+    for r in vpn:
+        log.info("  VPN -[DEPENDS_ON*%d]-> %s (담당: %s)", r["depth"], r["system"], r["owner_team"])
+    return summary
+
+
 def run_step(name: str, settings: IngestSettings, opts: RunOptions | None = None) -> dict[str, Any]:
     s = STEPS[name]
     out_dir = settings.out_dir / s.out_subdir
@@ -388,7 +429,7 @@ def main(argv: list[str] | None = None) -> None:
     try:
         for name in names:
             run_step(name, settings, opts)
-    except PostgresConnectionError as exc:
+    except (PostgresConnectionError, Neo4jConnectionError, GraphSetupError) as exc:
         raise SystemExit(str(exc)) from exc  # 트레이스백 없이 메시지만 출력, exit 1
 
 

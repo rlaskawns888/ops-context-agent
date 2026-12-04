@@ -143,6 +143,7 @@ version = "0.1.0"
 source = { editable = "packages/common" }
 dependencies = [
     { name = "langfuse" },
+    { name = "neo4j" },
     { name = "openai" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pydantic" },
@@ -153,6 +154,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "langfuse", specifier = ">=5.2.0" },
+    { name = "neo4j", specifier = ">=6.4.1" },
     { name = "openai", specifier = ">=3.57.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.9" },
     { name = "pydantic", specifier = ">=2.14.4" },
