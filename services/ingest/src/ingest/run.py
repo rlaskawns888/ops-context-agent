@@ -8,11 +8,12 @@
     uv run python -m ingest.run --step normalize [--doc-ids-file PATH]
     uv run python -m ingest.run --step graph_world   # Neo4j 제약 필요: scripts/neo4j_init.py
     uv run python -m ingest.run --step graph_load [--reset-extracted]   # graph_world 이후
+    uv run python -m ingest.run --step graph_check [--check-date D --check-group G --check-error C]
     uv run python -m ingest.run --step all
 
 단계는 `@step(name, out_subdir)`으로 등록한다. 등록 순서가 `all`의 실행 순서다.
 --doc-ids-file은 extract·normalize, --dry-run·--limit은 extract,
---reset-extracted는 graph_load 전용 옵션이다.
+--reset-extracted는 graph_load, --check-*는 graph_check 전용 옵션이다.
 """
 
 import argparse
@@ -22,6 +23,7 @@ import statistics
 import time
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -39,12 +41,15 @@ log = logging.getLogger("ingest")
 
 @dataclass(frozen=True)
 class RunOptions:
-    """CLI 옵션 (extract·normalize·graph_load 단계에서 사용)."""
+    """CLI 옵션 (extract·normalize·graph_load·graph_check 단계에서 사용)."""
 
     doc_ids_file: Path | None = None
     dry_run: bool = False
     limit: int | None = None
     reset_extracted: bool = False
+    check_date: str | None = None  # graph_check 조회 a 기준일 (기본 CHECK_DATE)
+    check_group: str | None = None  # graph_check 조회 a UserGroup (기본 CHECK_GROUP)
+    check_error: str | None = None  # graph_check 조회 b 오류 코드 (기본 CHECK_ERROR_CODE)
 
 
 StepFn = Callable[[IngestSettings, Path, RunOptions], dict[str, Any]]
@@ -506,6 +511,133 @@ CHECK_DATE = "2026-12-01"
 CHECK_ERROR_CODE = "E-102"
 
 
+@step("graph_check", "09_graph_check")
+def run_graph_check(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> dict[str, Any]:
+    """적재된 그래프의 수량·무결성·참고 수치·대표 조회를 점검한다 (8-5). Neo4j 쓰기 없음."""
+    from common.graphdb import connect_neo4j
+    from common.schema.world import load_world
+    from ingest import graph_check as gc
+    from ingest import graph_load as gl
+    from ingest import graph_world as gw
+
+    on_str = opts.check_date or CHECK_DATE
+    on = date.fromisoformat(on_str)
+    group = opts.check_group or CHECK_GROUP
+    code = opts.check_error or CHECK_ERROR_CODE
+
+    # 기대값: world.yaml, 06_normalize 산출물 (graph_load와 같은 계산)
+    world = load_world(settings.world_path)
+    world_expected = gw.world_to_rows(world).counts()
+    norm_dir = settings.out_dir / STEPS["normalize"].out_subdir
+    docs_path = settings.out_dir / STEPS["load"].out_subdir / "documents.jsonl"
+    names = (
+        "entities.jsonl",
+        "relations.jsonl",
+        "policies_merged.jsonl",
+        "policy_relations_merged.jsonl",
+        "report.json",
+    )
+    for path in [*(norm_dir / n for n in names), docs_path]:
+        if not path.is_file():
+            raise FileNotFoundError(f"입력 없음: {path} (먼저 load·normalize 실행)")
+    entities, relations, policies, policy_relations = (_read_jsonl(norm_dir / n) for n in names[:4])
+    norm_report = json.loads((norm_dir / "report.json").read_text(encoding="utf-8"))
+    rows = gl.build_rows(
+        entities,
+        relations,
+        policies,
+        policy_relations,
+        {d["doc_id"]: d for d in _read_jsonl(docs_path)},
+        gl.master_names(world),
+    )
+    extracted_expected: dict[str, dict[str, int]] = {"nodes": {}, "rels": {}}
+    for kind, name, n in rows.loaded_counts():
+        extracted_expected[kind][name] = n
+
+    with connect_neo4j() as driver:  # 실패 시 Neo4jConnectionError → main에서 종료
+        world_actual = gw.graph_counts(driver)
+        extracted_actual = gl.graph_counts(driver)
+        integrity_raw = gc.integrity_results(driver)
+        reference = gc.reference_results(driver)
+        policies_a = gc.valid_policies(driver, group, on)
+        trace_b = gc.error_trace(driver, code)
+
+    counts = [
+        *gc.judge_counts("world", world_expected, world_actual),
+        *gc.judge_counts("extracted", extracted_expected, extracted_actual),
+    ]
+    integrity = gc.judge_integrity(integrity_raw)
+    status = gc.overall_status(counts, integrity)
+    check = {
+        "status": status,
+        "scope": {
+            "doc_ids_file": norm_report.get("doc_ids_file"),
+            "scope_doc_ids": norm_report.get("scope_doc_ids"),
+        },
+        "counts": counts,
+        "integrity": integrity,
+        "reference": reference,
+        "query_a_valid_policies": {
+            "date": on_str,
+            "group": group,
+            "row_count": len(policies_a),
+            "rows": policies_a,
+        },
+        "query_b_error_trace": {
+            "code": code,
+            "dependency_row_count": len(trace_b["dependencies"]),
+            "solution_row_count": len(trace_b["solutions"]),
+            **trace_b,
+        },
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "check.json").write_text(
+        json.dumps(check, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+
+    log.info("  [수량] %-9s %-5s %-14s %5s %5s  %s", "scope", "kind", "type", "exp", "graph", "")
+    for r in counts:
+        log.info(
+            "  [수량] %-9s %-5s %-14s %5d %5d  %s",
+            r["scope"],
+            r["kind"],
+            r["type"],
+            r["expected"],
+            r["graph"],
+            r["status"],
+        )
+    for r in integrity:
+        log.info("  [무결성] %-32s %4d  %s %s", r["check"], r["value"], r["status"], r["samples"])
+    for name, r in reference.items():
+        if name == "supersedes":
+            log.info("  [참고] SUPERSEDES 추출=%d 추론=%d", r["extracted"], r["inferred"])
+        else:
+            log.info("  [참고] %-32s %4d  %s", name, r["n"], r["samples"])
+    log.info("  [a] %s 기준 '%s' 유효 정책 %d건", on_str, group, len(policies_a))
+    for r in policies_a:
+        log.info(
+            "    %s | %s | %s @ %s (%s ~ %s)",
+            r["policy"],
+            r["effect"],
+            r["permission"],
+            r["system"],
+            r["valid_from"],
+            r["valid_to"],
+        )
+    log.info("  [b] %s 의존 경로·담당 팀 %d건", code, len(trace_b["dependencies"]))
+    for r in trace_b["dependencies"]:
+        log.info("    %s (담당: %s)", " -> ".join(r["path"]), r["owner_team"])
+    log.info("  [b] %s 해결법·출처 %d건", code, len(trace_b["solutions"]))
+    for r in trace_b["solutions"]:
+        log.info("    %s [%s] <- %s %s", r["solution"], r["chunk_id"], r["source_id"], r["title"])
+    log.info("  [결과] %s", status)
+    return {
+        "status": status,
+        "count_fail": sum(r["status"] == gc.FAIL for r in counts),
+        "integrity_fail": sum(r["status"] == gc.FAIL for r in integrity),
+    }
+
+
 def run_step(name: str, settings: IngestSettings, opts: RunOptions | None = None) -> dict[str, Any]:
     s = STEPS[name]
     out_dir = settings.out_dir / s.out_subdir
@@ -529,12 +661,20 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="graph_load: origin=extracted 노드·관계와 Source를 지운 뒤 적재 (world 유지)",
     )
+    parser.add_argument("--check-date", help=f"graph_check: 조회 a 기준일 (기본 {CHECK_DATE})")
+    parser.add_argument("--check-group", help=f"graph_check: 조회 a UserGroup (기본 {CHECK_GROUP})")
+    parser.add_argument(
+        "--check-error", help=f"graph_check: 조회 b 오류 코드 (기본 {CHECK_ERROR_CODE})"
+    )
     args = parser.parse_args(argv)
     opts = RunOptions(
         doc_ids_file=args.doc_ids_file,
         dry_run=args.dry_run,
         limit=args.limit,
         reset_extracted=args.reset_extracted,
+        check_date=args.check_date,
+        check_group=args.check_group,
+        check_error=args.check_error,
     )
     if (opts.dry_run or opts.limit is not None) and args.step != "extract":
         parser.error("--dry-run, --limit은 --step extract에서만 쓸 수 있습니다")
@@ -542,6 +682,16 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("--doc-ids-file은 --step extract·normalize에서만 쓸 수 있습니다")
     if opts.reset_extracted and args.step != "graph_load":
         parser.error("--reset-extracted는 --step graph_load에서만 쓸 수 있습니다")
+    checks = (opts.check_date, opts.check_group, opts.check_error)
+    if any(c is not None for c in checks) and args.step != "graph_check":
+        parser.error(
+            "--check-date, --check-group, --check-error는 --step graph_check에서만 쓸 수 있습니다"
+        )
+    if opts.check_date is not None:
+        try:
+            date.fromisoformat(opts.check_date)
+        except ValueError:
+            parser.error(f"--check-date는 YYYY-MM-DD 형식이어야 합니다: {opts.check_date}")
     if opts.limit is not None and opts.limit < 1:
         parser.error("--limit은 1 이상이어야 합니다")
 
