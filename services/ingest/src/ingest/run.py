@@ -312,7 +312,7 @@ def run_normalize(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> 
     이어서 청크 단위 정책을 정책 단위로 병합하고 개정 관계·유효기간을 확정한다 (8-2)."""
     from common.schema.world import load_world
     from ingest.normalize import normalize
-    from ingest.policy_merge import merge_policies
+    from ingest.policy_merge import ChunkInfo, merge_policies
 
     src_dir = settings.out_dir / STEPS["extract"].out_subdir
     src = src_dir / "extractions.jsonl"
@@ -338,7 +338,13 @@ def run_normalize(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> 
     write_jsonl(out_dir / "relations.jsonl", result.relations)
     write_jsonl(out_dir / "policy_relations.jsonl", result.policy_relations)
     write_jsonl(out_dir / "policies.jsonl", result.policies)
-    merged = merge_policies(result.policies, result.policy_relations)
+    chunks_path = settings.out_dir / STEPS["chunk"].out_subdir / "chunks.jsonl"
+    if not chunks_path.is_file():
+        raise FileNotFoundError(f"chunk 산출물 없음: {chunks_path} (정책 날짜 검증에 필요)")
+    chunks = {
+        c["chunk_id"]: ChunkInfo(c["text"], c["created_at"]) for c in _read_jsonl(chunks_path)
+    }
+    merged = merge_policies(result.policies, result.policy_relations, chunks)
     write_jsonl(out_dir / "policies_merged.jsonl", merged.policies)
     write_jsonl(out_dir / "policy_relations_merged.jsonl", merged.relations)
     report = {**scope, "rejected_chunks": len(rejected), **result.report, "policy": merged.report}

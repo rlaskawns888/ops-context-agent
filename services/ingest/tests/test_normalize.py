@@ -248,6 +248,16 @@ def env(tmp_path: Path) -> IngestSettings:
         json.dumps({"chunk_id": "SL-0004#0", "doc_id": "SL-0004", "error": "x"}) + "\n",
         encoding="utf-8",
     )
+    chunk_dir = tmp_path / "out" / "03_chunk"
+    chunk_dir.mkdir(parents=True)
+    (chunk_dir / "chunks.jsonl").write_text(
+        "".join(
+            json.dumps({"chunk_id": r["chunk_id"], "text": "[h]\n본문", "created_at": "2025-01-01"})
+            + "\n"
+            for r in rows
+        ),
+        encoding="utf-8",
+    )
     return IngestSettings(
         out_dir=tmp_path / "out",
         world_path=Path(__file__).resolve().parents[3] / "data" / "world" / "world.yaml",

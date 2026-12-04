@@ -4,6 +4,10 @@
 "실제 정책 1개 = 1레코드"로 병합하고, 개정 관계(SUPERSEDES)와 유효기간을 확정한다.
 
 규칙
+- 날짜 검증 (병합 전): 레코드 valid_from·valid_to가 해당 청크 본문(머리말 첫 줄 제외)에 적혀 있지
+  않으면 null로 바꾸고 unsupported_date로 남긴다. 인정 형식은 YYYY-MM-DD, YYYY.MM.DD, YYYY/MM/DD,
+  "YYYY년 M월 D일" (공백·0 패딩 차이 허용). valid_from이 YYYY-01-01이면 월이 뒤따르지 않는
+  "YYYY년"도 인정한다 (v3 프롬프트의 연도만 규칙).
 - 권한 연결: 레코드마다 같은 (chunk_id, 정책 이름)의 GOVERNS 대상 Permission만 쓴다.
   없으면 missing_governs로 제외 (다른 청크 정보는 쓰지 않는다). 2개 이상이면 권한마다 나눈다.
   user_group은 레코드 subject_group을 쓰고, 같은 청크 APPLIES_TO 대상과 다르면 불일치로 남긴다.
@@ -11,11 +15,15 @@
   valid_from이 null인 레코드는 같은 (UserGroup, Permission, effect)의 날짜 있는 버전이
   정확히 1개면 그쪽에 병합, 0개면 null끼리 병합, 2개 이상이면 날짜 버전에 병합하지 않고
   null 버전으로 두며 ambiguous_null_date로 남긴다.
-- 이름: 원래 이름 최빈값 (동률이면 사전순). 같은 (UserGroup, Permission)에 버전이 2개 이상이면
-  " (YYYY-MM-DD)" 또는 " (시행일 미상)"을 붙인다 (이미 그 접미사로 끝나면 다시 붙이지 않는다).
+- 이름: 원래 이름 끝의 "(YYYY-MM-DD)"·"(시행일 미상)"을 지운 뒤 최빈값 (동률이면 사전순).
+  같은 (UserGroup, Permission)에 버전이 2개 이상이면 " (YYYY-MM-DD)" 또는 " (시행일 미상)"을 붙인다.
   canonical_name이 중복되면 실패한다.
 - SUPERSEDES: 끝점 (chunk_id, 이름)을 policy_id로 바꾼다. 끝점이 없거나 제외된 정책이면 버리고,
-  자기 참조는 버리고, A→B와 B→A가 모두 있으면 둘 다 버린다. 날짜로 개정 관계를 추측하지 않는다.
+  자기 참조는 버리고, A→B와 B→A가 모두 있으면 둘 다 버린다 (inferred=false).
+- 개정 연결 추론: 그 다음 같은 (UserGroup, Permission)의 valid_from 있는 버전을 날짜순으로 놓고,
+  인접한 두 버전 사이에 SUPERSEDES가 없으면 새→이전으로 추가한다 (inferred=true).
+  valid_from이 null인 버전은 잇지 않는다. 날짜가 같은 인접 버전, 이전→새 방향으로만 추출된 쌍은
+  잇지 않고 리포트에 남긴다.
 - valid_to: LLM 값(occurrence 최빈값)을 기본으로 두고, SUPERSEDES(새→이전)마다
   이전.valid_to = 새.valid_from - 1일로 덮어쓴다 (새 정책이 여러 개면 가장 이른 값).
 
@@ -24,15 +32,21 @@
 
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import date, timedelta
-from itertools import product
+from itertools import pairwise, product
 from typing import Any
 
 from common.schema.knowledge import EntityType, RelationType
 
 UNKNOWN_DATE_SUFFIX = " (시행일 미상)"
+_NUM_DATE = re.compile(r"(?<!\d)(\d{4})\s*([-./])\s*(\d{1,2})\s*\2\s*(\d{1,2})(?!\d)")
+_KO_DATE = re.compile(r"(?<!\d)(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일")
+_KO_YEAR = re.compile(r"(?<!\d)(\d{4})\s*년(?!\s*\d{1,2}\s*월)")
+_NAME_SUFFIX = re.compile(r"(?:\s*\((?:\d{4}-\d{2}-\d{2}|시행일 미상)\))+\s*$")
 
 type RecordKey = tuple[str, str]  # (chunk_id, 정책 이름)
 type MergeKey = tuple[str, str, str, str | None]  # (UserGroup, Permission, effect, valid_from)
@@ -65,6 +79,44 @@ class _Merged:
         return policy_id(self.key)
 
 
+@dataclass(frozen=True)
+class ChunkInfo:
+    """날짜 검증용 청크 정보. text는 03_chunk text 그대로 (머리말 첫 줄 포함)."""
+
+    text: str
+    created_at: str  # 문서 작성일 YYYY-MM-DD
+
+    @property
+    def body(self) -> str:
+        return self.text.split("\n", 1)[1] if "\n" in self.text else ""
+
+
+def dates_in(text: str) -> set[str]:
+    """본문에 적힌 날짜 (YYYY-MM-DD). 달력에 없는 날짜는 버린다."""
+    found: set[str] = set()
+    for y, m, d in [(g[0], g[2], g[3]) for g in _NUM_DATE.findall(text)] + _KO_DATE.findall(text):
+        try:
+            found.add(date(int(y), int(m), int(d)).isoformat())
+        except ValueError:
+            continue
+    return found
+
+
+def date_supported(value: str, field_name: str, body: str) -> bool:
+    if value in dates_in(body):
+        return True
+    return (
+        field_name == "valid_from"
+        and value.endswith("-01-01")
+        and value[:4] in set(_KO_YEAR.findall(body))
+    )
+
+
+def base_name(name: str) -> str:
+    """이름 끝의 날짜·시행일 미상 접미사를 지운다."""
+    return _NAME_SUFFIX.sub("", name).strip() or name
+
+
 @dataclass
 class PolicyMergeResult:
     policies: list[dict[str, Any]]
@@ -83,15 +135,45 @@ def _find(parent: dict[str, str], x: str) -> str:
 
 
 def _versioned_name(name: str, valid_from: str | None) -> str:
-    suffix = f" ({valid_from})" if valid_from else UNKNOWN_DATE_SUFFIX
-    return name if name.endswith(suffix) else name + suffix
+    return name + (f" ({valid_from})" if valid_from else UNKNOWN_DATE_SUFFIX)
+
+
+def _validate_dates(
+    policies: list[dict[str, Any]], chunks: Mapping[str, ChunkInfo]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    out: list[dict[str, Any]] = []
+    unsupported: list[dict[str, Any]] = []
+    for p in policies:
+        info = chunks.get(p["chunk_id"])
+        if info is None:
+            raise PolicyMergeError(f"청크 본문 없음: {p['chunk_id']} (03_chunk와 추출 결과 불일치)")
+        p = dict(p)
+        for fld in ("valid_from", "valid_to"):
+            value = p[fld]
+            if value is not None and not date_supported(value, fld, info.body):
+                unsupported.append(
+                    {
+                        "chunk_id": p["chunk_id"],
+                        "name": p["name"],
+                        "field": fld,
+                        "value": value,
+                        "same_as_created_at": value == info.created_at,
+                    }
+                )
+                p[fld] = None
+        out.append(p)
+    return out, unsupported
 
 
 def merge_policies(
-    policies: list[dict[str, Any]], policy_relations: list[dict[str, Any]]
+    policies: list[dict[str, Any]],
+    policy_relations: list[dict[str, Any]],
+    chunks: Mapping[str, ChunkInfo],
 ) -> PolicyMergeResult:
     """8-1 산출 정책 레코드·관계를 정책 단위로 병합한다. 입력 순서와 무관하게 같은 결과를 낸다."""
     policies = sorted(policies, key=lambda p: (p["chunk_id"], p["name"], p["evidence"]))
+    # 0. 날짜 원문 검증
+    policies, unsupported = _validate_dates(policies, chunks)
     by_type: dict[str, dict[RecordKey, list[dict[str, Any]]]] = defaultdict(
         lambda: defaultdict(list)
     )
@@ -157,7 +239,7 @@ def merge_policies(
         m = merged.get(key)
         if m is None:
             m = merged[key] = _Merged(key)
-        m.names[p["name"]] += 1
+        m.names[base_name(p["name"])] += 1
         m.systems[p["system_name"]] += 1
         if p["valid_to"] is not None:
             m.llm_valid_to[p["valid_to"]] += 1
@@ -240,6 +322,28 @@ def merge_policies(
             sup_report["conflicts"].append(sorted([names[new], names[old]]))
     conflicted = {e for e in edges if (e[1], e[0]) in edges}
     edges = {e: occ for e, occ in edges.items() if e not in conflicted}
+    extracted_used = len(edges)
+
+    # 4-1. 개정 연결 추론 (날짜 있는 인접 버전)
+    inferred: set[tuple[str, str]] = set()
+    inferred_list: list[dict[str, Any]] = []
+    same_date: list[dict[str, Any]] = []
+    reverse_only: list[dict[str, Any]] = []
+    for (ug, perm), vs in sorted(versions_of.items()):
+        dated_vs = sorted(
+            (m for m in vs if m.key[3] is not None), key=lambda m: (m.key[3], m.key[2])
+        )
+        for prev, nxt in pairwise(dated_vs):
+            entry = {"user_group": ug, "permission": perm, "new": names[nxt.id],
+                     "old": names[prev.id]}  # fmt: skip
+            if prev.key[3] == nxt.key[3]:
+                same_date.append(entry)
+            elif (prev.id, nxt.id) in edges:
+                reverse_only.append(entry)
+            elif (nxt.id, prev.id) not in edges:
+                edges[(nxt.id, prev.id)] = []
+                inferred.add((nxt.id, prev.id))
+                inferred_list.append(entry)
 
     # 5. valid_to
     valid_to: dict[str, str | None] = {
@@ -279,8 +383,9 @@ def merge_policies(
         key=lambda x: x["policy"],
     )
 
-    # 6. 개정 관계 없는 다중 버전
+    # 6. 개정 관계 없는 다중 버전 (추론 후)
     unlinked: list[dict[str, Any]] = []
+    multi_version_groups = sum(1 for vs in versions_of.values() if len(vs) > 1)
     for (ug, perm), vs in sorted(versions_of.items()):
         if len(vs) < 2:
             continue
@@ -347,12 +452,18 @@ def merge_policies(
         for m in merged.values()
     ] + [
         relation(new, RelationType.SUPERSEDES.value, EntityType.POLICY.value, old, occ)
+        | {"inferred": (new, old) in inferred}
         for (new, old), occ in edges.items()
     ]  # fmt: skip
     out_relations.sort(key=lambda r: (r["relation_type"], r["source"], r["target"]))
 
     report = {
         "input_records": len(policies),
+        "unsupported_date": {
+            "count": len(unsupported),
+            "same_as_created_at": sum(u["same_as_created_at"] for u in unsupported),
+            "items": unsupported,
+        },
         "missing_governs": missing_governs,
         "split_records": sum(
             1 for p in policies if len(record_ids.get((p["chunk_id"], p["name"]), ())) > 1
@@ -362,7 +473,12 @@ def merge_policies(
         "ambiguous_null_date": ambiguous,
         "supersedes": {
             "input": sup_report["input"],
+            "extracted_used": extracted_used,
+            "inferred": len(inferred),
             "used": len(edges),
+            "inferred_list": inferred_list,
+            "not_inferred_same_date": same_date,
+            "not_inferred_reverse_extracted": reverse_only,
             "dropped": {
                 "excluded_endpoint": len(sup_report["dropped_excluded_endpoint"]),
                 "unknown_endpoint": len(sup_report["dropped_unknown_endpoint"]),
@@ -382,6 +498,7 @@ def merge_policies(
             "new_valid_from_missing": no_new_date,
             "invalid_period": invalid_period,
         },
+        "multi_version_groups": multi_version_groups,
         "unlinked_versions": {"count": len(unlinked), "groups": unlinked},
     }
     return PolicyMergeResult(out_policies, out_relations, report)
