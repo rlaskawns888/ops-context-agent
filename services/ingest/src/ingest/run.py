@@ -7,11 +7,12 @@
     uv run python -m ingest.run --step extract [--doc-ids-file PATH] [--dry-run] [--limit N]
     uv run python -m ingest.run --step normalize [--doc-ids-file PATH]
     uv run python -m ingest.run --step graph_world   # Neo4j 제약 필요: scripts/neo4j_init.py
+    uv run python -m ingest.run --step graph_load [--reset-extracted]   # graph_world 이후
     uv run python -m ingest.run --step all
 
 단계는 `@step(name, out_subdir)`으로 등록한다. 등록 순서가 `all`의 실행 순서다.
---doc-ids-file은 extract·normalize, --dry-run·--limit은 extract 전용 옵션이다.
-(이후 추출 결과 graph 적재 추가 예정)
+--doc-ids-file은 extract·normalize, --dry-run·--limit은 extract,
+--reset-extracted는 graph_load 전용 옵션이다.
 """
 
 import argparse
@@ -38,11 +39,12 @@ log = logging.getLogger("ingest")
 
 @dataclass(frozen=True)
 class RunOptions:
-    """CLI 옵션 (extract·normalize 단계에서 사용)."""
+    """CLI 옵션 (extract·normalize·graph_load 단계에서 사용)."""
 
     doc_ids_file: Path | None = None
     dry_run: bool = False
     limit: int | None = None
+    reset_extracted: bool = False
 
 
 StepFn = Callable[[IngestSettings, Path, RunOptions], dict[str, Any]]
@@ -396,6 +398,107 @@ def run_graph_world(settings: IngestSettings, out_dir: Path, _opts: RunOptions) 
     return summary
 
 
+@step("graph_load", "08_graph_load")
+def run_graph_load(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> dict[str, Any]:
+    """06_normalize 추출 지식(Error·Solution·Policy·Source)을 Neo4j에 MERGE하고
+    world 마스터 노드에 연결한다 (8-4)."""
+    from datetime import date
+
+    from common.graphdb import connect_neo4j
+    from common.schema.world import load_world
+    from ingest import graph_load as gl
+    from ingest import graph_world as gw
+
+    norm_dir = settings.out_dir / STEPS["normalize"].out_subdir
+    docs_path = settings.out_dir / STEPS["load"].out_subdir / "documents.jsonl"
+    names = (
+        "entities.jsonl",
+        "relations.jsonl",
+        "policies_merged.jsonl",
+        "policy_relations_merged.jsonl",
+    )
+    for path in [*(norm_dir / n for n in names), docs_path]:
+        if not path.is_file():
+            raise FileNotFoundError(f"입력 없음: {path} (먼저 load·normalize 실행)")
+    entities, relations, policies, policy_relations = (_read_jsonl(norm_dir / n) for n in names)
+    documents = {d["doc_id"]: d for d in _read_jsonl(docs_path)}
+    rows = gl.build_rows(
+        entities,
+        relations,
+        policies,
+        policy_relations,
+        documents,
+        gl.master_names(load_world(settings.world_path)),
+    )
+    expected = rows.expected()
+
+    with connect_neo4j() as driver:  # 실패 시 Neo4jConnectionError → main에서 종료
+        gl.ensure_ready(driver)  # 제약·world 노드 없으면 GraphSetupError (적재 전에 중단)
+        world_before = gw.graph_counts(driver)
+        reset = gl.reset_extracted(driver) if opts.reset_extracted else None
+        gl.load_rows(driver, rows)
+        actual = gl.graph_counts(driver)
+        world_after = gw.graph_counts(driver)
+        policies_check = gl.valid_policies(driver, CHECK_GROUP, date.fromisoformat(CHECK_DATE))
+        error_check = gl.error_trace(driver, CHECK_ERROR_CODE)
+
+    table = gl.compare_counts(expected, actual)
+    summary = {
+        "reset_extracted": reset,
+        "counts": table,
+        "counts_match": all(r["expected"] == r["graph"] for r in table),
+        "world_unchanged": world_before == world_after,
+        "world_counts": world_after,
+        "check_valid_policies": {
+            "group": CHECK_GROUP,
+            "date": CHECK_DATE,
+            "rows": policies_check,
+        },
+        "check_error_trace": {"code": CHECK_ERROR_CODE, **error_check},
+        "report": rows.report,
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
+    log.info("  %-5s %-14s %5s %5s %5s %5s", "kind", "type", "input", "excl", "exp", "graph")
+    for r in table:
+        log.info(
+            "  %-5s %-14s %5d %5d %5d %5d",
+            r["kind"],
+            r["type"],
+            r["input"],
+            r["excluded"],
+            r["expected"],
+            r["graph"],
+        )
+    log.info("  world 노드·관계 변화 없음: %s", summary["world_unchanged"])
+    log.info("  [a] %s 기준 '%s' 유효 정책", CHECK_DATE, CHECK_GROUP)
+    for r in policies_check:
+        log.info(
+            "    %s | %s | %s @ %s (%s ~ %s)",
+            r["policy"],
+            r["effect"],
+            r["permission"],
+            r["system"],
+            r["valid_from"],
+            r["valid_to"],
+        )
+    log.info("  [b] %s 의존 경로·담당 팀", CHECK_ERROR_CODE)
+    for r in error_check["dependencies"]:
+        log.info("    %s (담당: %s)", " -> ".join(r["path"]), r["owner_team"])
+    log.info("  [b] %s 해결법·출처", CHECK_ERROR_CODE)
+    for r in error_check["solutions"]:
+        log.info("    %s [%s] <- %s %s", r["solution"], r["chunk_id"], r["source_id"], r["title"])
+    return {k: summary[k] for k in ("reset_extracted", "counts_match", "world_unchanged")}
+
+
+# graph_load 확인 Cypher 입력 (완료 기준 a·b)
+CHECK_GROUP = "외주"
+CHECK_DATE = "2026-12-01"
+CHECK_ERROR_CODE = "E-102"
+
+
 def run_step(name: str, settings: IngestSettings, opts: RunOptions | None = None) -> dict[str, Any]:
     s = STEPS[name]
     out_dir = settings.out_dir / s.out_subdir
@@ -414,12 +517,24 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--dry-run", action="store_true", help="extract: LLM 호출 없이 견적만")
     parser.add_argument("--limit", type=int, help="extract: 앞에서 N개 청크만")
+    parser.add_argument(
+        "--reset-extracted",
+        action="store_true",
+        help="graph_load: origin=extracted 노드·관계와 Source를 지운 뒤 적재 (world 유지)",
+    )
     args = parser.parse_args(argv)
-    opts = RunOptions(doc_ids_file=args.doc_ids_file, dry_run=args.dry_run, limit=args.limit)
+    opts = RunOptions(
+        doc_ids_file=args.doc_ids_file,
+        dry_run=args.dry_run,
+        limit=args.limit,
+        reset_extracted=args.reset_extracted,
+    )
     if (opts.dry_run or opts.limit is not None) and args.step != "extract":
         parser.error("--dry-run, --limit은 --step extract에서만 쓸 수 있습니다")
     if opts.doc_ids_file is not None and args.step not in ("extract", "normalize"):
         parser.error("--doc-ids-file은 --step extract·normalize에서만 쓸 수 있습니다")
+    if opts.reset_extracted and args.step != "graph_load":
+        parser.error("--reset-extracted는 --step graph_load에서만 쓸 수 있습니다")
     if opts.limit is not None and opts.limit < 1:
         parser.error("--limit은 1 이상이어야 합니다")
 

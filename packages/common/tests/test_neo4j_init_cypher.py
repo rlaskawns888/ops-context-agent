@@ -28,13 +28,13 @@ def test_every_create_has_if_not_exists() -> None:
 
 
 def test_unique_constraint_labels_match_entity_types_and_source() -> None:
-    unique = [m.groups() for s in _statements() if (m := _UNIQUE.search(s))]
+    unique = {m.groups() for s in _statements() if (m := _UNIQUE.search(s))}
     labels = {label for label, _ in unique}
 
     assert labels == {t.value for t in EntityType} | {"Source"}
-    assert len(unique) == len(labels)  # 라벨당 하나
-    for label, prop in unique:
-        assert prop == ("source_id" if label == "Source" else "canonical_name"), label
+    expected = {(t.value, "canonical_name") for t in EntityType}
+    expected |= {("Source", "source_id"), ("Policy", "policy_id")}  # Policy는 policy_id로 MERGE
+    assert unique == expected
 
 
 def test_split_statements_ignores_comments_and_blank_lines() -> None:
@@ -60,7 +60,7 @@ CREATE INDEX c IF NOT EXISTS FOR (n:Policy) ON (n.valid_to)
 
 
 def test_cypher_file_statement_count() -> None:
-    assert len(_statements()) == 8 + 5  # 유니크 제약 8개 + 인덱스 5개
+    assert len(_statements()) == 9 + 5  # 유니크 제약 9개 + 인덱스 5개
 
 
 def test_format_table_aligns_columns() -> None:

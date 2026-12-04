@@ -20,6 +20,10 @@ FOR (n:UserGroup) REQUIRE n.canonical_name IS UNIQUE;
 CREATE CONSTRAINT policy_canonical_name_unique IF NOT EXISTS
 FOR (n:Policy) REQUIRE n.canonical_name IS UNIQUE;
 
+// Policy는 policy_id로 MERGE한다 (graph_load)
+CREATE CONSTRAINT policy_policy_id_unique IF NOT EXISTS
+FOR (n:Policy) REQUIRE n.policy_id IS UNIQUE;
+
 CREATE CONSTRAINT team_canonical_name_unique IF NOT EXISTS
 FOR (n:Team) REQUIRE n.canonical_name IS UNIQUE;
 
