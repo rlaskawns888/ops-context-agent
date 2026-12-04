@@ -342,7 +342,8 @@ def run_normalize(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> 
     if not chunks_path.is_file():
         raise FileNotFoundError(f"chunk 산출물 없음: {chunks_path} (정책 날짜 검증에 필요)")
     chunks = {
-        c["chunk_id"]: ChunkInfo(c["text"], c["created_at"]) for c in _read_jsonl(chunks_path)
+        c["chunk_id"]: ChunkInfo(c["text"], c["created_at"], c["source_type"])
+        for c in _read_jsonl(chunks_path)
     }
     merged = merge_policies(result.policies, result.policy_relations, chunks)
     write_jsonl(out_dir / "policies_merged.jsonl", merged.policies)

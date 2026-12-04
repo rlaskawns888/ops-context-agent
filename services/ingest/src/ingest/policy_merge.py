@@ -6,8 +6,9 @@
 규칙
 - 날짜 검증 (병합 전): 레코드 valid_from·valid_to가 해당 청크 본문(머리말 첫 줄 제외)에 적혀 있지
   않으면 null로 바꾸고 unsupported_date로 남긴다. 인정 형식은 YYYY-MM-DD, YYYY.MM.DD, YYYY/MM/DD,
-  "YYYY년 M월 D일" (공백·0 패딩 차이 허용). valid_from이 YYYY-01-01이면 월이 뒤따르지 않는
-  "YYYY년"도 인정한다 (v3 프롬프트의 연도만 규칙).
+  "YYYY년 M월 D일" (공백·0 패딩 차이 허용). ticket 청크는 본문 첫 줄의 메타 줄
+  (티켓 번호 | 분류 | 상태 | 생성일 | 해결일)도 제외한다.
+  valid_from이 YYYY-01-01이면 월이 뒤따르지 않는 "YYYY년"도 인정한다 (v3 프롬프트의 연도만 규칙).
 - 권한 연결: 레코드마다 같은 (chunk_id, 정책 이름)의 GOVERNS 대상 Permission만 쓴다.
   없으면 missing_governs로 제외 (다른 청크 정보는 쓰지 않는다). 2개 이상이면 권한마다 나눈다.
   user_group은 레코드 subject_group을 쓰고, 같은 청크 APPLIES_TO 대상과 다르면 불일치로 남긴다.
@@ -46,6 +47,7 @@ UNKNOWN_DATE_SUFFIX = " (시행일 미상)"
 _NUM_DATE = re.compile(r"(?<!\d)(\d{4})\s*([-./])\s*(\d{1,2})\s*\2\s*(\d{1,2})(?!\d)")
 _KO_DATE = re.compile(r"(?<!\d)(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일")
 _KO_YEAR = re.compile(r"(?<!\d)(\d{4})\s*년(?!\s*\d{1,2}\s*월)")
+_TICKET_META = re.compile(r"^\S+ \| 분류: .* \| 상태: .* \| 생성일: .* \| 해결일: .*$")
 _NAME_SUFFIX = re.compile(r"(?:\s*\((?:\d{4}-\d{2}-\d{2}|시행일 미상)\))+\s*$")
 
 type RecordKey = tuple[str, str]  # (chunk_id, 정책 이름)
@@ -85,10 +87,17 @@ class ChunkInfo:
 
     text: str
     created_at: str  # 문서 작성일 YYYY-MM-DD
+    source_type: str | None = None
 
     @property
     def body(self) -> str:
-        return self.text.split("\n", 1)[1] if "\n" in self.text else ""
+        """머리말을 뺀 본문. ticket이면 본문 첫 줄의 메타 줄도 뺀다."""
+        body = self.text.split("\n", 1)[1] if "\n" in self.text else ""
+        if self.source_type == "ticket":
+            first, _, rest = body.partition("\n")
+            if _TICKET_META.match(first):
+                return rest
+        return body
 
 
 def dates_in(text: str) -> set[str]:
@@ -457,12 +466,25 @@ def merge_policies(
     ]  # fmt: skip
     out_relations.sort(key=lambda r: (r["relation_type"], r["source"], r["target"]))
 
+    # null이 된 valid_to 중 SUPERSEDES 계산 등으로도 채워지지 않은 것
+    unfilled: list[dict[str, Any]] = []
+    for u in unsupported:
+        if u["field"] != "valid_to":
+            continue
+        pids = record_ids.get((u["chunk_id"], u["name"]), [])
+        if not pids:  # missing_governs로 병합에서 제외된 레코드
+            unfilled.append(u | {"policy_id": None, "canonical_name": None})
+        for pid in sorted(pids):
+            if valid_to[pid] is None:
+                unfilled.append(u | {"policy_id": pid, "canonical_name": names[pid]})
+
     report = {
         "input_records": len(policies),
         "unsupported_date": {
             "count": len(unsupported),
             "same_as_created_at": sum(u["same_as_created_at"] for u in unsupported),
             "items": unsupported,
+            "valid_to_unfilled": {"count": len(unfilled), "items": unfilled},
         },
         "missing_governs": missing_governs,
         "split_records": sum(

@@ -442,7 +442,51 @@ def test_unsupported_date_becomes_null_and_logged():
                 "same_as_created_at": True,
             }
         ],
+        "valid_to_unfilled": {"count": 0, "items": []},
     }
+
+
+TICKET_TEXT = (
+    "[ticket | 2025-06-19 | 권한 요청]\n"
+    "SR-20250619-0015 | 분류: 권한신청 | 상태: RESOLVED | 생성일: 2025-06-19 | 해결일: 2025-06-20\n"
+    "\n요청 내용: 2025년 7월 1일부터 허용됩니다."
+)
+
+
+def test_ticket_meta_line_excluded_from_date_check():
+    info = ChunkInfo(TICKET_TEXT, "2025-06-19", "ticket")
+    assert dates_in(info.body) == {"2025-07-01"}
+    policies = [pol("TK-0015#0", "A", valid_from="2025-06-19", valid_to="2025-06-20")]
+    out = merge(policies, [gov("TK-0015#0", "A")], {"TK-0015#0": info})
+    assert [
+        (u["field"], u["same_as_created_at"]) for u in out.report["unsupported_date"]["items"]
+    ] == [
+        ("valid_from", True),
+        ("valid_to", False),
+    ]
+
+
+def test_meta_like_line_kept_for_non_ticket_and_later_ticket_chunks():
+    assert "2025-06-19" in dates_in(ChunkInfo(TICKET_TEXT, "2025-06-19", "guide").body)
+    later = "[ticket | 2025-06-19 | 권한 요청]\n담당자: 2025-06-19에 처리했습니다."
+    assert dates_in(ChunkInfo(later, "2025-06-19", "ticket").body) == {"2025-06-19"}
+
+
+def test_unfilled_valid_to_reported():
+    policies, rels = _revision(old_valid_to="2025-12-31")
+    policies.append(pol("GD-009#0", "단독", group="정규직", valid_to="2025-12-31"))
+    rels.append(gov("GD-009#0", "단독"))
+    chunks = {
+        "GD-003#0": ChunkInfo("[h]\n2024-01-01, 2026-01-01 개정", "2026-01-05"),  # valid_to 없음
+        "GD-009#0": ChunkInfo("[h]\n2025년 말까지", "2025-01-01"),
+    }
+    out = merge(policies, rels, chunks)
+    unsupported = out.report["unsupported_date"]
+    assert unsupported["count"] == 2
+    # GD-003#0 이전 정책은 SUPERSEDES로 2025-12-31이 다시 채워진다
+    assert [
+        (u["chunk_id"], u["canonical_name"]) for u in unsupported["valid_to_unfilled"]["items"]
+    ] == [("GD-009#0", "단독")]
 
 
 def test_date_searched_in_whole_body_not_only_evidence():
@@ -540,8 +584,8 @@ def test_step_writes_merged_outputs_byte_identical(tmp_path: Path):
     chunk_dir.mkdir(parents=True)
     text = "[guide | 2026-01-05 | 개정 안내]\n2024년 1월 1일 시행, 2025-06-30 종료, 2026.01.01 개정"
     (chunk_dir / "chunks.jsonl").write_text(
-        json.dumps({"chunk_id": "GD-003#0", "text": text, "created_at": "2026-01-05"},
-                   ensure_ascii=False) + "\n",
+        json.dumps({"chunk_id": "GD-003#0", "source_type": "guide", "text": text,
+                    "created_at": "2026-01-05"}, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )  # fmt: skip
     env = IngestSettings(out_dir=tmp_path / "out", world_path=WORLD_PATH)

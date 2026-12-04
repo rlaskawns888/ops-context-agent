@@ -252,7 +252,14 @@ def env(tmp_path: Path) -> IngestSettings:
     chunk_dir.mkdir(parents=True)
     (chunk_dir / "chunks.jsonl").write_text(
         "".join(
-            json.dumps({"chunk_id": r["chunk_id"], "text": "[h]\n본문", "created_at": "2025-01-01"})
+            json.dumps(
+                {
+                    "chunk_id": r["chunk_id"],
+                    "source_type": "slack",
+                    "text": "[h]\n본문",
+                    "created_at": "2025-01-01",
+                }
+            )
             + "\n"
             for r in rows
         ),
