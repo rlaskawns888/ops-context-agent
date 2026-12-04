@@ -473,6 +473,13 @@ def run_graph_load(settings: IngestSettings, out_dir: Path, opts: RunOptions) ->
             r["graph"],
         )
     log.info("  world 노드·관계 변화 없음: %s", summary["world_unchanged"])
+    for x in rows.report["excluded_policies"]:
+        log.info(
+            "  권한 미해결로 제외된 정책: %s (%s) 권한=%s",
+            x["canonical_name"],
+            x["policy_id"],
+            x["unresolved_permissions"],
+        )
     log.info("  [a] %s 기준 '%s' 유효 정책", CHECK_DATE, CHECK_GROUP)
     for r in policies_check:
         log.info(

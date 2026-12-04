@@ -63,48 +63,33 @@ class ExtractedGraphRows:
 
     nodes[label] = [{key, props}], rels[type] = [{src, dst, props}],
     sources = [{source_id, props}], extracted_from[label] = [{key, source_id, chunk_id, evidence}].
-    input_rels·excluded_rels는 06_normalize 기준 행 수 (기대값 = input - excluded).
+    input_counts[type]는 06_normalize 기준 수 (제외 전). 기대값 = 적재 행 수, 제외 = 입력 - 기대.
     """
 
     nodes: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     rels: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     sources: list[dict[str, Any]] = field(default_factory=list)
     extracted_from: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
-    input_rels: dict[str, int] = field(default_factory=dict)
-    excluded_rels: dict[str, int] = field(default_factory=dict)
+    input_counts: dict[str, int] = field(default_factory=dict)
     report: dict[str, Any] = field(default_factory=dict)
+
+    def loaded_counts(self) -> list[tuple[str, str, int]]:
+        """(kind, type, 적재 행 수)."""
+        return [
+            *(("nodes", label, len(self.nodes.get(label, []))) for label in NODE_LABELS),
+            ("nodes", "Source", len(self.sources)),
+            *(("rels", t, len(self.rels.get(t, []))) for t in REL_TYPES),
+            ("rels", EXTRACTED_FROM, sum(len(v) for v in self.extracted_from.values())),
+        ]
 
     def expected(self) -> list[dict[str, Any]]:
         """타입별 (06_normalize 입력, 제외, 기대 적재) 수."""
-        out = [
-            {"kind": "nodes", "type": label, "input": n, "excluded": 0, "expected": n}
-            for label in NODE_LABELS
-            for n in [len(self.nodes.get(label, []))]
-        ]
-        out.append(
-            {
-                "kind": "nodes",
-                "type": "Source",
-                "input": len(self.sources),
-                "excluded": 0,
-                "expected": len(self.sources),
-            }
-        )
-        for t in REL_TYPES:
-            n_in, n_ex = self.input_rels.get(t, 0), self.excluded_rels.get(t, 0)
+        out = []
+        for kind, name, n in self.loaded_counts():
+            n_in = self.input_counts.get(name, n)
             out.append(
-                {
-                    "kind": "rels",
-                    "type": t,
-                    "input": n_in,
-                    "excluded": n_ex,
-                    "expected": n_in - n_ex,
-                }
+                {"kind": kind, "type": name, "input": n_in, "excluded": n_in - n, "expected": n}
             )
-        n_ef = sum(len(v) for v in self.extracted_from.values())
-        out.append(
-            {"kind": "rels", "type": EXTRACTED_FROM, "input": n_ef, "excluded": 0, "expected": n_ef}
-        )
         return out
 
 
@@ -182,6 +167,31 @@ def _chunk_ids(occurrences: Iterable[Mapping[str, Any]]) -> list[str]:
     return sorted({o["chunk_id"] for o in occurrences})
 
 
+def unresolved_permission_policies(
+    policies: list[Mapping[str, Any]],
+    policy_relations: list[Mapping[str, Any]],
+    permissions: set[str],
+) -> dict[str, dict[str, Any]]:
+    """GOVERNS가 1개 이상이고 그 끝점 권한이 전부 world에 없는 정책 (policy_id → report 행).
+
+    권한을 모르는 정책은 판정에 쓸 수 없으므로 노드·관계·EXTRACTED_FROM을 모두 적재하지 않는다.
+    """
+    governs: dict[str, list[str]] = {}
+    for r in policy_relations:
+        if r["relation_type"] == "GOVERNS":
+            governs.setdefault(r["source"], []).append(r["target"])
+    names = {p["policy_id"]: p["canonical_name"] for p in policies}
+    return {
+        pid: {
+            "policy_id": pid,
+            "canonical_name": names.get(pid),
+            "unresolved_permissions": sorted(set(targets)),
+        }
+        for pid, targets in governs.items()
+        if targets and all(t not in permissions for t in targets)
+    }
+
+
 def build_rows(
     entities: list[Mapping[str, Any]],
     relations: list[Mapping[str, Any]],
@@ -196,10 +206,11 @@ def build_rows(
     마스터 엔티티(entities.jsonl의 System 등)는 노드로 만들지 않는다 (world에서 적재).
     """
     sol_conflicts: list[dict[str, Any]] = []
+    dropped = unresolved_permission_policies(policies, policy_relations, masters["Permission"])
     nodes: dict[str, list[dict[str, Any]]] = {
         "Error": [_error_row(e) for e in entities if e["type"] == "Error"],
         "Solution": [_solution_row(e, sol_conflicts) for e in entities if e["type"] == "Solution"],
-        "Policy": [_policy_row(p) for p in policies],
+        "Policy": [_policy_row(p) for p in policies if p["policy_id"] not in dropped],
     }
     occurrences: dict[str, list[tuple[str, list[Mapping[str, Any]]]]] = {
         "Error": [
@@ -227,13 +238,31 @@ def build_rows(
         if (r["source_type"], r["target_type"]) != (src_label, dst_label):
             raise ValueError(f"{t} 끝점 타입 불일치: {r['source_type']} -> {r['target_type']}")
         input_rels[t] += 1
+        policy_ends = {
+            name
+            for label, name in ((src_label, r["source"]), (dst_label, r["target"]))
+            if label == "Policy" and name in dropped
+        }
+        if policy_ends and t != "GOVERNS":  # GOVERNS는 아래 unresolved_master로 기록
+            excluded.append(
+                {
+                    "relation_type": t,
+                    "source": r["source"],
+                    "target": r["target"],
+                    "reason": "policy_permission_unresolved",
+                    "missing": {"label": "Policy", "name": sorted(policy_ends)[0]},
+                    "chunk_ids": _chunk_ids(r["occurrences"]),
+                }
+            )
+            continue
         missing = [
             (label, name)
             for label, name in ((src_label, r["source"]), (dst_label, r["target"]))
             if name not in known[label]
         ]
         if missing:
-            label, name = missing[0]
+            # 마스터 미해결이 원인이면 그것을 기록 (제외 정책의 GOVERNS 포함)
+            label, name = min(missing, key=lambda m: m[0] not in MASTER_LABELS)
             excluded.append(
                 {
                     "relation_type": t,
@@ -266,6 +295,8 @@ def build_rows(
     # -- Source·EXTRACTED_FROM --------------------------------------------
     extracted_from: dict[str, list[dict[str, Any]]] = {label: [] for label in NODE_LABELS}
     doc_ids: set[str] = set()
+    input_doc_ids: set[str] = set()
+    input_extracted_from = 0
     missing_docs: set[str] = set()
     dup_occurrences = 0
     for label, items in occurrences.items():
@@ -278,6 +309,10 @@ def build_rows(
                 seen.add(o["chunk_id"])
                 if o["doc_id"] not in documents:
                     missing_docs.add(o["doc_id"])
+                    continue
+                input_doc_ids.add(o["doc_id"])
+                input_extracted_from += 1
+                if label == "Policy" and key in dropped:
                     continue
                 doc_ids.add(o["doc_id"])
                 extracted_from[label].append(
@@ -304,6 +339,7 @@ def build_rows(
     ]
 
     report = {
+        "excluded_policies": [dropped[k] for k in sorted(dropped)],
         "excluded_relations": excluded,
         "excluded_by_type": dict(excluded_count),
         "collapsed_duplicate_relations": collapsed,
@@ -315,8 +351,14 @@ def build_rows(
         rels=rels,
         sources=sources,
         extracted_from=extracted_from,
-        input_rels=dict(input_rels),
-        excluded_rels={t: input_rels[t] - len(rels[t]) for t in REL_TYPES},
+        input_counts={
+            "Error": len(nodes["Error"]),
+            "Solution": len(nodes["Solution"]),
+            "Policy": len(policies),
+            "Source": len(input_doc_ids),
+            **{t: input_rels[t] for t in REL_TYPES},
+            EXTRACTED_FROM: input_extracted_from,
+        },
         report=report,
     )
 

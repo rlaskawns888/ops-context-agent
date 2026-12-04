@@ -34,6 +34,7 @@ DOCS = {
     "TK-1": {"doc_id": "TK-1", "source_type": "ticket", "created_at": "2026-06-01", "title": "t1"},
     "SL-1": {"doc_id": "SL-1", "source_type": "slack", "created_at": "2026-06-02", "title": None},
     "GD-1": {"doc_id": "GD-1", "source_type": "guide", "created_at": "2026-01-01", "title": "g"},
+    "GD-2": {"doc_id": "GD-2", "source_type": "guide", "created_at": "2026-01-02", "title": "g2"},
 }
 
 
@@ -136,12 +137,29 @@ POLICIES = [
         "valid_to": "2025-12-31",
         "occurrences": [_occ("GD-1#0")],
     },
+    # GOVERNS 끝점이 전부 unresolved → 노드·관계·EXTRACTED_FROM 모두 제외
+    {
+        "policy_id": "p-unres",
+        "canonical_name": "외주 개발DB 금지 (시행일 미상)",
+        "user_group": "외주",
+        "permission": "개발DB",
+        "system_name": "개발DB",
+        "effect": "DENY",
+        "valid_from": None,
+        "valid_to": None,
+        "occurrences": [_occ("GD-2#0", "개발DB 금지")],
+    },
 ]
 POLICY_RELATIONS = [
     _rel("Policy", "p-new", "APPLIES_TO", "UserGroup", "외주", "GD-1#1"),
     _rel("Policy", "p-new", "GOVERNS", "Permission", "운영DB WRITE", "GD-1#0"),
-    _rel("Policy", "p-old", "GOVERNS", "Permission", "개발DB", "GD-1#0"),  # unresolved
+    _rel("Policy", "p-old", "GOVERNS", "Permission", "운영DB WRITE", "GD-1#0"),
+    _rel("Policy", "p-old", "GOVERNS", "Permission", "개발DB", "GD-1#0"),  # 일부만 unresolved
     _rel("Policy", "p-new", "SUPERSEDES", "Policy", "p-old", inferred=True),
+    _rel("Policy", "p-unres", "GOVERNS", "Permission", "개발DB", "GD-2#0"),
+    _rel("Policy", "p-unres", "GOVERNS", "Permission", "형상관리 쓰기", "GD-2#0"),
+    _rel("Policy", "p-unres", "APPLIES_TO", "UserGroup", "외주", "GD-2#0"),
+    _rel("Policy", "p-new", "SUPERSEDES", "Policy", "p-unres", "GD-2#0"),
 ]
 
 
@@ -220,14 +238,62 @@ def test_unresolved_master_endpoints_are_excluded_and_reported() -> None:
     assert rows.rels["OCCURS_IN"] == [
         {"src": "E-102", "dst": "VPN", "chunk_ids": ["SL-1#0", "TK-1#0"], "props": {}}
     ]
-    assert [r["dst"] for r in rows.rels["GOVERNS"]] == ["운영DB WRITE"]
-    excluded = rows.report["excluded_relations"]
-    assert {(x["relation_type"], x["missing"]["name"]) for x in excluded} == {
-        ("OCCURS_IN", "관리 서버"),
-        ("GOVERNS", "개발DB"),
+    assert [(r["src"], r["dst"]) for r in rows.rels["GOVERNS"]] == [
+        ("p-new", "운영DB WRITE"),
+        ("p-old", "운영DB WRITE"),
+    ]
+    unresolved = [
+        (x["relation_type"], x["source"], x["missing"]["name"])
+        for x in rows.report["excluded_relations"]
+        if x["reason"] == "unresolved_master"
+    ]
+    assert unresolved == [
+        ("OCCURS_IN", "E-102", "관리 서버"),
+        ("GOVERNS", "p-old", "개발DB"),
+        ("GOVERNS", "p-unres", "개발DB"),
+        ("GOVERNS", "p-unres", "형상관리 쓰기"),
+    ]
+
+
+def test_policy_with_only_unresolved_governs_is_excluded() -> None:
+    rows = _rows()
+
+    assert "p-unres" not in {r["key"] for r in rows.nodes["Policy"]}
+    assert "p-old" in {r["key"] for r in rows.nodes["Policy"]}  # 일부만 unresolved면 유지
+    for t in ("APPLIES_TO", "SUPERSEDES", "GOVERNS"):
+        assert all("p-unres" not in (r["src"], r["dst"]) for r in rows.rels[t]), t
+    assert all(r["key"] != "p-unres" for r in rows.extracted_from["Policy"])
+    assert "GD-2" not in {s["source_id"] for s in rows.sources}  # 제외 정책만 나온 문서
+    assert rows.report["excluded_policies"] == [
+        {
+            "policy_id": "p-unres",
+            "canonical_name": "외주 개발DB 금지 (시행일 미상)",
+            "unresolved_permissions": ["개발DB", "형상관리 쓰기"],
+        }
+    ]
+    by_policy = {
+        (x["relation_type"], x["source"], x["target"])
+        for x in rows.report["excluded_relations"]
+        if x["reason"] == "policy_permission_unresolved"
     }
-    assert all(x["reason"] == "unresolved_master" for x in excluded)
-    assert rows.report["excluded_by_type"] == {"OCCURS_IN": 1, "GOVERNS": 1}
+    assert by_policy == {
+        ("APPLIES_TO", "p-unres", "외주"),
+        ("SUPERSEDES", "p-new", "p-unres"),
+    }
+    assert rows.report["excluded_by_type"] == {
+        "OCCURS_IN": 1,
+        "GOVERNS": 3,
+        "APPLIES_TO": 1,
+        "SUPERSEDES": 1,
+    }
+
+
+def test_policy_without_governs_is_kept() -> None:
+    no_governs = [r for r in POLICY_RELATIONS if r["relation_type"] != "GOVERNS"]
+    rows = build_rows(ENTITIES, RELATIONS, POLICIES, no_governs, DOCS, MASTERS)
+
+    assert rows.report["excluded_policies"] == []
+    assert len(rows.nodes["Policy"]) == 3
 
 
 def test_relations_keep_chunk_ids_and_inferred() -> None:
@@ -269,13 +335,20 @@ def test_expected_counts_include_exclusions() -> None:
 
     assert table[("nodes", "Error")]["expected"] == 1
     assert table[("nodes", "Solution")]["expected"] == 2
-    assert table[("nodes", "Policy")]["expected"] == 2
-    assert table[("nodes", "Source")]["expected"] == 3
+    pol = table[("nodes", "Policy")]
+    assert (pol["input"], pol["excluded"], pol["expected"]) == (3, 1, 2)
+    src = table[("nodes", "Source")]
+    assert (src["input"], src["excluded"], src["expected"]) == (4, 1, 3)
     occ = table[("rels", "OCCURS_IN")]
     assert (occ["input"], occ["excluded"], occ["expected"]) == (2, 1, 1)
     gov = table[("rels", "GOVERNS")]
-    assert (gov["input"], gov["excluded"], gov["expected"]) == (2, 1, 1)
-    assert table[("rels", EXTRACTED_FROM)]["expected"] == 2 + 4 + 3
+    assert (gov["input"], gov["excluded"], gov["expected"]) == (5, 3, 2)
+    app = table[("rels", "APPLIES_TO")]
+    assert (app["input"], app["excluded"], app["expected"]) == (2, 1, 1)
+    sup = table[("rels", "SUPERSEDES")]
+    assert (sup["input"], sup["excluded"], sup["expected"]) == (2, 1, 1)
+    ef = table[("rels", EXTRACTED_FROM)]
+    assert (ef["input"], ef["excluded"], ef["expected"]) == (2 + 4 + 4, 1, 2 + 4 + 3)
 
 
 def test_missing_document_is_an_error() -> None:
