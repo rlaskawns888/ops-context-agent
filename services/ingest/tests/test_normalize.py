@@ -267,6 +267,8 @@ def test_step_writes_outputs_and_is_deterministic(env: IngestSettings):
         "relations.jsonl",
         "policy_relations.jsonl",
         "policies.jsonl",
+        "policies_merged.jsonl",
+        "policy_relations_merged.jsonl",
         "report.json",
     }
     run_step("normalize", env)
