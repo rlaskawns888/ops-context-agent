@@ -11,6 +11,8 @@
   (world 값으로 8-3에서 적재). occurrence의 attrs에 원래 값만 남긴다.
 - Error: code가 있으면 norm_key(code)로, 없으면 norm_key(이름)으로 묶는다.
   canonical_name = 가장 많이 등장한 이름 (동률이면 사전순 첫 번째)
+  aliases에서 world 마스터 이름(System·Team·UserGroup·Permission canonical·aliases)과
+  norm_key가 같은 이름은 뺀다 (리포트 errors.aliases_dropped_master)
 - Solution: norm_key(이름)가 같을 때만 묶는다. knowledge_type = 최빈값 (동률이면 official)
 - Policy: 이름 앞뒤 공백만 정리. entities에 넣지 않고 청크 간 병합하지 않는다.
   Policy가 끝점인 관계는 policy_relations에 청크 단위로 남기고 Policy가 아닌 끝점만 치환한다.
@@ -57,12 +59,18 @@ class MasterIndex:
             EntityType.PERMISSION: world.permissions,
         }
         self._table: dict[str, dict[str, str]] = {}
+        self.error_codes: frozenset[str] = frozenset(norm_key(e.code) for e in world.error_codes)
         for etype, items in sections.items():
             table: dict[str, str] = {}
             for item in items:
                 for n in (item.canonical_name, *item.aliases):
                     table[norm_key(n)] = item.canonical_name
             self._table[etype] = table
+
+    def is_master_name(self, name: str) -> bool:
+        """4개 마스터 타입 중 어느 하나의 canonical·aliases와 norm_key가 같은지."""
+        key = norm_key(name)
+        return any(key in table for table in self._table.values())
 
     def resolve(self, etype: str, names: Iterable[str]) -> str | None:
         """names를 순서대로 보고 처음 일치하는 world canonical. 없으면 None."""
@@ -95,12 +103,20 @@ class _Group:
     def canonical(self) -> str:
         return self.world_canonical or _most_common(self.names)
 
-    def to_row(self) -> dict[str, Any]:
+    def aliases_split(self, index: MasterIndex) -> tuple[list[str], list[str]]:
+        """(남길 aliases, 마스터 이름이라 뺀 aliases). 마스터 제외는 Error만."""
+        aliases = sorted(self.surface - {self.canonical})
+        if self.type != EntityType.ERROR:
+            return aliases, []
+        dropped = [a for a in aliases if index.is_master_name(a)]
+        return [a for a in aliases if a not in dropped], dropped
+
+    def to_row(self, index: MasterIndex) -> dict[str, Any]:
         canonical = self.canonical
         row: dict[str, Any] = {
             "type": self.type,
             "canonical_name": canonical,
-            "aliases": sorted(self.surface - {canonical}),
+            "aliases": self.aliases_split(index)[0],
             "unresolved": self.unresolved,
         }
         if self.type == EntityType.SOLUTION:
@@ -240,7 +256,7 @@ def normalize(rows: list[dict[str, Any]], world: World) -> NormalizeResult:
             policies.append(rec)
 
     entities = sorted(
-        (g.to_row() for g in groups.values()), key=lambda e: (e["type"], e["canonical_name"])
+        (g.to_row(index) for g in groups.values()), key=lambda e: (e["type"], e["canonical_name"])
     )
     relations = [
         {
@@ -260,6 +276,7 @@ def normalize(rows: list[dict[str, Any]], world: World) -> NormalizeResult:
         rows, groups, entities, pre_counts, policy_entities, rel_in, rel_dropped,
         relations, policy_relations, policies, policy_unresolved,
     )  # fmt: skip
+    report["errors"] = _error_report(groups, index)
     return NormalizeResult(entities, relations, policy_relations, policies, report)
 
 
@@ -317,4 +334,45 @@ def _report(
         ],
         "error_name_conflicts": error_conflicts,
         "knowledge_type_conflicts": kt_conflicts,
+    }
+
+
+SAMPLE_CHUNK_IDS = 3
+
+
+def _error_report(groups: dict[tuple[str, str], _Group], index: MasterIndex) -> dict[str, Any]:
+    """Error 엔티티(병합 후) 점검: code 유무, world에 없는 code, 마스터 이름이라 뺀 aliases.
+
+    count는 occurrence 수, sample_chunk_ids는 정렬한 chunk_id 앞 3개.
+    """
+    errors = sorted((g for g in groups.values() if g.type == EntityType.ERROR), key=lambda g: g.key)
+    with_code = [g for g in errors if g.codes]
+    without_code = [g for g in errors if not g.codes]
+    not_in_world = sorted(
+        (
+            {
+                "code": _most_common(g.codes),
+                "count": len(g.occurrences),
+                "sample_chunk_ids": sorted({o["chunk_id"] for o in g.occurrences})[
+                    :SAMPLE_CHUNK_IDS
+                ],
+            }
+            for g in with_code
+            if not any(norm_key(c) in index.error_codes for c in g.codes)
+        ),
+        key=lambda x: (-x["count"], x["code"]),
+    )
+    dropped = sorted(
+        ({"error": g.canonical, "alias": a} for g in errors for a in g.aliases_split(index)[1]),
+        key=lambda x: (x["error"], x["alias"]),
+    )
+    return {
+        "with_code": len(with_code),
+        "without_code": len(without_code),
+        "codes_not_in_world": not_in_world,
+        "without_code_names": sorted(
+            ({"name": g.canonical, "count": len(g.occurrences)} for g in without_code),
+            key=lambda x: (-x["count"], x["name"]),
+        ),
+        "aliases_dropped_master": {"count": len(dropped), "items": dropped},
     }

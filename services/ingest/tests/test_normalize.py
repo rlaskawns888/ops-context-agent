@@ -217,6 +217,52 @@ def test_policy_relations_stay_per_chunk_and_policy_names_unchanged():
     assert p["system_name_unresolved"] is (WORLD.lookup("Git") is None)
 
 
+def test_error_aliases_drop_world_master_names():
+    e1 = error("VPN 끊김", "E-102")
+    e1["aliases"] = ["사내 VPN", "vpn", "VPN 연결 끊김", "협력사 인력", "망 팀"]
+    rows = [
+        row("SL-0001#0", [e1]),
+        row("SL-0002#0", [error("VPN", "E-102")]),  # canonical 후보는 마스터 이름이어도 그대로
+    ]
+    out = normalize(rows, WORLD)
+    [e] = out.entities
+    assert e["canonical_name"] == "VPN"
+    # "VPN"(System alias)·"사내 VPN"·"vpn"·"협력사 인력"(UserGroup)·"망 팀"(Team)은 빠진다
+    assert e["aliases"] == ["VPN 끊김", "VPN 연결 끊김"]
+    assert out.report["errors"]["aliases_dropped_master"] == {
+        "count": 4,
+        "items": [
+            {"error": "VPN", "alias": a} for a in ["vpn", "망 팀", "사내 VPN", "협력사 인력"]
+        ],
+    }
+
+
+def test_master_entities_keep_aliases():
+    # 마스터 aliases 제외는 Error에만 적용한다
+    [e] = normalize([row("SL-0001#0", [ent("System", "사내 VPN", ["vpn"])])], WORLD).entities
+    assert e["aliases"] == ["vpn", "사내 VPN"]
+
+
+def test_error_report_counts_codes():
+    rows = [
+        row("SL-0001#0", [error("E-102", "E-102")]),
+        row("SL-0002#0", [error("이상 오류", "Z-999"), error("계정 잠금", None)]),
+        row("SL-0003#0", [error("이상 오류", "z-999"), error("계정잠금", None)]),
+        row("SL-0004#0", [error("이상 오류", "Z-999"), error("메일 안 감", None)]),
+        row("SL-0005#0", [error("이상 오류", "Z-999")]),
+    ]
+    report = normalize(rows, WORLD).report["errors"]
+    assert (report["with_code"], report["without_code"]) == (2, 2)
+    assert report["codes_not_in_world"] == [
+        {"code": "Z-999", "count": 4, "sample_chunk_ids": ["SL-0002#0", "SL-0003#0", "SL-0004#0"]}
+    ]
+    assert report["without_code_names"] == [
+        {"name": "계정 잠금", "count": 2},
+        {"name": "메일 안 감", "count": 1},
+    ]
+    assert report["aliases_dropped_master"] == {"count": 0, "items": []}
+
+
 def test_occurrences_keep_all_chunk_sources():
     rows = [row(f"SL-000{i}#0", [ent("System", "VPN")]) for i in range(1, 4)]
     [e] = normalize(rows, WORLD).entities
