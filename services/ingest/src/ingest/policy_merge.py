@@ -16,7 +16,8 @@
   valid_from이 null인 레코드는 같은 (UserGroup, Permission, effect)의 날짜 있는 버전이
   정확히 1개면 그쪽에 병합, 0개면 null끼리 병합, 2개 이상이면 날짜 버전에 병합하지 않고
   null 버전으로 두며 ambiguous_null_date로 남긴다.
-- 이름: 원래 이름 끝의 "(YYYY-MM-DD)"·"(시행일 미상)"을 지운 뒤 최빈값 (동률이면 사전순).
+- 이름: 원래 이름 끝의 "(YYYY-MM-DD)"·"(시행일 미상)"·"(이전)"·"(개정)"·"(신규)"·"(현행)"을
+  (여러 개 겹쳐 있어도) 지운 뒤 최빈값 (동률이면 사전순).
   같은 (UserGroup, Permission)에 버전이 2개 이상이면 " (YYYY-MM-DD)" 또는 " (시행일 미상)"을 붙인다.
   canonical_name이 중복되면 실패한다.
 - SUPERSEDES: 끝점 (chunk_id, 이름)을 policy_id로 바꾼다. 끝점이 없거나 제외된 정책이면 버리고,
@@ -48,7 +49,7 @@ _NUM_DATE = re.compile(r"(?<!\d)(\d{4})\s*([-./])\s*(\d{1,2})\s*\2\s*(\d{1,2})(?
 _KO_DATE = re.compile(r"(?<!\d)(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일")
 _KO_YEAR = re.compile(r"(?<!\d)(\d{4})\s*년(?!\s*\d{1,2}\s*월)")
 _TICKET_META = re.compile(r"^\S+ \| 분류: .* \| 상태: .* \| 생성일: .* \| 해결일: .*$")
-_NAME_SUFFIX = re.compile(r"(?:\s*\((?:\d{4}-\d{2}-\d{2}|시행일 미상)\))+\s*$")
+_NAME_SUFFIX = re.compile(r"(?:\s*\((?:\d{4}-\d{2}-\d{2}|시행일 미상|이전|개정|신규|현행)\))+\s*$")
 
 type RecordKey = tuple[str, str]  # (chunk_id, 정책 이름)
 type MergeKey = tuple[str, str, str, str | None]  # (UserGroup, Permission, effect, valid_from)
@@ -122,7 +123,7 @@ def date_supported(value: str, field_name: str, body: str) -> bool:
 
 
 def base_name(name: str) -> str:
-    """이름 끝의 날짜·시행일 미상 접미사를 지운다."""
+    """이름 끝의 날짜·시행일 미상·버전 표시(이전·개정·신규·현행) 접미사를 지운다."""
     return _NAME_SUFFIX.sub("", name).strip() or name
 
 

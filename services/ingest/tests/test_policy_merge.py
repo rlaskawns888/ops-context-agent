@@ -509,7 +509,30 @@ def test_missing_chunk_fails():
 def test_base_name_strips_trailing_date_suffixes():
     assert base_name("임원 배포 허용 (2025-12-31)") == "임원 배포 허용"
     assert base_name("허용 (2025-12-31) (시행일 미상)") == "허용"
-    assert base_name("허용 (이전)") == "허용 (이전)"
+    assert base_name("허용 (이전)") == "허용"
+    assert base_name("허용 (개정)") == "허용"
+    assert base_name("허용 (신규) (2026-01-01)") == "허용"
+    assert base_name("허용 (2026-01-01) (현행)") == "허용"
+    assert (
+        base_name("정규직 EDR 예외 등록 승인 필요 (이전) (2026-01-01)")
+        == "정규직 EDR 예외 등록 승인 필요"
+    )
+    assert base_name("(이전) 허용") == "(이전) 허용"  # 끝이 아니면 유지
+    assert base_name("(이전)") == "(이전)"  # 다 지우면 빈 이름 → 원래 이름
+
+
+def test_version_marker_names_merge_and_get_date_suffix():
+    policies = [
+        pol("GD-001#0", "외주 DB 승인 필요 (이전)", effect="REQUIRE_APPROVAL",
+            valid_from="2025-01-01"),
+        pol("GD-002#0", "외주 DB 승인 필요 (개정) (2026-01-01)", effect="REQUIRE_APPROVAL",
+            valid_from="2026-01-01"),
+    ]  # fmt: skip
+    out = merge(policies, [gov(p["chunk_id"], p["name"]) for p in policies])
+    assert sorted(by_name(out.policies)) == [
+        "외주 DB 승인 필요 (2025-01-01)",
+        "외주 DB 승인 필요 (2026-01-01)",
+    ]
 
 
 def test_name_suffix_not_duplicated():
