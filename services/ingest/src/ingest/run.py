@@ -5,6 +5,7 @@
     uv run python -m ingest.run --step chunk
     uv run python -m ingest.run --step embed   # knowledge 테이블 필요: scripts/pg_init_knowledge.py
     uv run python -m ingest.run --step extract [--doc-ids-file PATH] [--dry-run] [--limit N]
+        # --dry-run 결과는 05_extract/_dryrun/{YYYYMMDD_HHMMSS}.json에도 저장 (청크별 견적 포함)
     uv run python -m ingest.run --step normalize [--doc-ids-file PATH]
     uv run python -m ingest.run --step graph_world   # Neo4j 제약 필요: scripts/neo4j_init.py
     uv run python -m ingest.run --step graph_load [--reset-extracted]   # graph_world 이후
@@ -23,7 +24,7 @@ import statistics
 import time
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -234,6 +235,9 @@ def select_chunks(chunks: list[Chunk], opts: RunOptions) -> list[Chunk]:
     return chunks
 
 
+DRYRUN_SUBDIR = "_dryrun"  # extract --dry-run 결과 저장 위치 (05_extract/_dryrun/)
+
+
 @step("extract", "05_extract")
 def run_extract(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> dict[str, Any]:
     """청크별 LLM 지식 추출 + 항목 단위 검증 + 캐시. --dry-run은 견적만 낸다."""
@@ -242,16 +246,17 @@ def run_extract(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> di
     from ingest.extract_prompt import EXTRACT_PROMPT_VERSION, build_system_prompt
     from ingest.extraction import (
         ExtractCache,
-        count_tokens_o200k,
         estimate,
         extract_chunks,
+        observed_usage,
         summarize,
     )
 
     src = settings.out_dir / STEPS["chunk"].out_subdir / "chunks.jsonl"
     if not src.is_file():
         raise FileNotFoundError(f"chunk 산출물 없음: {src} (먼저 --step chunk 실행)")
-    chunks = select_chunks(_read_chunks(src), opts)
+    all_chunks = _read_chunks(src)
+    chunks = select_chunks(all_chunks, opts)
 
     common = get_settings()
     model = common.azure_openai_chat_deployment
@@ -270,11 +275,19 @@ def run_extract(settings: IngestSettings, out_dir: Path, opts: RunOptions) -> di
         return usage.cost_usd(common)
 
     if opts.dry_run:
-        return {
-            "dry_run": True,
-            **scope,
-            **estimate(chunks, system_prompt, cache, count_tokens_o200k, cost),
-        }
+        # 실측 usage는 선택 범위와 무관하게 캐시 전체(같은 버전·모델)에서 집계한다
+        observed = observed_usage(cache, {c.chunk_id: c.source_type for c in all_chunks})
+        result = estimate(chunks, system_prompt, cache, cost, observed)
+        detail = result.pop("chunks_detail")
+        summary = {"dry_run": True, **scope, **result}
+        # 콘솔 출력 항목 + 청크별 견적을 저장한다. summary.json(실제 추출 결과)은 건드리지 않는다
+        path = out_dir / DRYRUN_SUBDIR / f"{datetime.now():%Y%m%d_%H%M%S}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps({**summary, "chunks_detail": detail}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        return {**summary, "dryrun_json": path.as_posix()}
 
     from langfuse import get_client
 

@@ -1,6 +1,7 @@
 """extract 단계 테스트. 실제 LLM은 호출하지 않는다 (fake 호출 함수 · fake LLMClient)."""
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -16,11 +17,20 @@ from ingest.chunking import sha256
 from ingest.config import IngestSettings
 from ingest.extract_prompt import EXTRACT_PROMPT_VERSION, build_messages, build_system_prompt
 from ingest.extraction import (
+    ALL_SOURCES,
+    MEASURED_RESIDUAL_TOKENS,
     ExtractCache,
     LLMExtraction,
+    ObservedUsage,
     cache_key,
+    count_tokens_o200k,
+    estimate,
+    estimate_input_tokens,
     extract_chunks,
     normalize_ws,
+    observed_usage,
+    response_format_json,
+    schema_tokens,
     validate_extraction,
 )
 from ingest.models import Chunk
@@ -428,24 +438,148 @@ def test_prompt_version_change_triggers_recall(env, monkeypatch):
     assert summary["chunks"]["cache_hits"] == 0
 
 
-def test_dry_run_does_not_call_llm(env):
-    settings, out_dir, _ = env
-    summary = run_step("extract", settings, RunOptions(dry_run=True, limit=1))
-    assert FakeLLMClient.instances == []
-    assert summary["dry_run"] is True
-    assert summary["target_chunks"] == summary["llm_calls"] == 1
-    assert summary["input_tokens"] > summary["system_prompt_tokens"] > 0
-    assert summary["estimated_cost_usd"]["total_no_cache"] > 0
-    assert not (out_dir / "extractions.jsonl").exists()
-
-
-def test_dry_run_excludes_cached_chunks(env):
+def test_dry_run_without_observed_usage_fails(env):
     settings, _, _ = env
-    run_step("extract", settings, RunOptions(limit=1))
+    with pytest.raises(ValueError, match="실측 usage 없음"):
+        run_step("extract", settings, RunOptions(dry_run=True))
+    assert FakeLLMClient.instances == []
+
+
+def test_dry_run_excludes_cached_chunks_and_uses_observed_usage(env):
+    settings, out_dir, _ = env
+    run_step("extract", settings, RunOptions(limit=1))  # SL-0001 캐시 + 실측 Usage(1000, 800, 200)
     summary = run_step("extract", settings, RunOptions(dry_run=True))
+    assert _llm_calls() == 1  # dry-run은 LLM을 부르지 않는다
+    assert summary["dry_run"] is True
+    assert summary["target_chunks"] == 2
     assert summary["cache_hits"] == 1
     assert summary["llm_calls"] == 1
-    assert _llm_calls() == 1
+    assert summary["output_tokens"] == 200  # 실측 호출당 평균
+    assert summary["cached_input_tokens"] == round(summary["input_tokens"] * 0.8)
+    assert summary["input_tokens"] > summary["basis"]["schema_tokens"] > 0
+    assert summary["by_source"]["slack"]["chunks"] == 2
+    assert summary["by_source"]["slack"]["cache_hits"] == 1
+    assert summary["basis"]["observed_usage"]["slack"]["calls"] == 1
+    assert summary["estimated_cost_usd"] > 0
+
+
+def test_dry_run_saves_json_with_chunk_detail_and_keeps_summary(env):
+    settings, out_dir, _ = env
+    run_step("extract", settings, RunOptions(limit=1))
+    before = (out_dir / "summary.json").read_text("utf-8")
+    summary = run_step("extract", settings, RunOptions(dry_run=True))
+
+    assert (out_dir / "summary.json").read_text("utf-8") == before  # 실제 추출 결과 유지
+    saved_files = list((out_dir / "_dryrun").glob("*.json"))
+    assert len(saved_files) == 1
+    assert re.fullmatch(r"\d{8}_\d{6}\.json", saved_files[0].name)
+    assert summary["dryrun_json"] == saved_files[0].as_posix()
+    assert "chunks_detail" not in summary  # 콘솔에는 청크별 목록을 찍지 않는다
+
+    saved = json.loads(saved_files[0].read_text("utf-8"))
+    console = {k: v for k, v in summary.items() if k not in ("dryrun_json", "elapsed_seconds")}
+    assert {k: v for k, v in saved.items() if k != "chunks_detail"} == console
+    detail = {d["chunk_id"]: d for d in saved["chunks_detail"]}
+    assert set(detail) == {"SL-0001#0", "SL-0002#0"}
+    hit, miss = detail["SL-0001#0"], detail["SL-0002#0"]
+    assert hit["cache_hit"] is True and miss["cache_hit"] is False
+    assert miss["source_type"] == "slack" and miss["doc_id"] == "SL-0002"
+    assert miss["input_tokens"] == saved["input_tokens"]  # 합계는 미적중 청크만
+    assert miss["cached_input_tokens"] == saved["cached_input_tokens"]
+    assert miss["output_tokens"] == saved["output_tokens"] == 200
+    assert miss["chunk_hash"]
+
+
+# ---------------------------------------------------------------------------
+# dry-run 견적 (estimate)
+# ---------------------------------------------------------------------------
+
+SYSTEM = "당신은 추출 도구다."
+PRICE = Settings(
+    _env_file=None,
+    llm_price_input_usd_per_1m=1.0,
+    llm_price_cached_input_usd_per_1m=0.1,
+    llm_price_output_usd_per_1m=4.0,
+)
+OBSERVED = {
+    ALL_SOURCES: ObservedUsage(calls=2, output_tokens_per_call=300, cached_input_ratio=0.5),
+    "slack": ObservedUsage(calls=1, output_tokens_per_call=100, cached_input_ratio=0.25),
+}
+
+
+def cost(u: Usage) -> float | None:
+    return u.cost_usd(PRICE)
+
+
+def test_schema_json_is_what_chat_sends():
+    body = json.loads(response_format_json())
+    assert body["type"] == "json_schema"
+    assert body["json_schema"]["strict"] is True
+    assert body["json_schema"]["name"] == "LLMExtraction"
+    assert body["json_schema"]["schema"] == to_strict_json_schema(LLMExtraction)
+
+
+def test_estimate_input_includes_schema_tokens():
+    assert schema_tokens() == count_tokens_o200k(response_format_json()) > 1000
+    raw = estimate_input_tokens(SYSTEM, TEXT, residual=0)
+    assert raw == count_tokens_o200k(SYSTEM) + count_tokens_o200k(TEXT) + schema_tokens() + 9
+    assert estimate_input_tokens(SYSTEM, TEXT) == raw + MEASURED_RESIDUAL_TOKENS
+
+
+def test_estimate_skips_cached_chunks_in_cost(tmp_path):
+    cache = ExtractCache(tmp_path, "v1", "dep-A")
+    a, b = make_chunk(doc_id="SL-0001"), make_chunk(text=TEXT + " 끝", doc_id="SL-0002")
+    full = estimate([a, b], SYSTEM, cache, cost, OBSERVED)
+    cache.put(a, LLMExtraction.model_validate(good_output()), Usage(1, 0, 1))
+    part = estimate([a, b], SYSTEM, cache, cost, OBSERVED)
+
+    assert (full["llm_calls"], part["llm_calls"]) == (2, 1)
+    assert part["cache_hits"] == 1 and part["target_chunks"] == 2
+    n_in = estimate_input_tokens(SYSTEM, b.text)
+    assert part["input_tokens"] == n_in
+    assert part["cached_input_tokens"] == round(n_in * 0.25)  # slack 실측 비율
+    assert part["output_tokens"] == 100
+    expected = cost(Usage(n_in, round(n_in * 0.25), 100))
+    assert part["estimated_cost_usd"] == pytest.approx(expected, abs=1e-4)
+    assert part["estimated_cost_usd"] < full["estimated_cost_usd"]
+    assert part["by_source"]["slack"]["cost_usd"] == part["estimated_cost_usd"]
+    # 청크별 견적: 캐시 적중 청크도 견적값은 기록, 합계에는 미적중만
+    by_id = {d["chunk_id"]: d for d in part["chunks_detail"]}
+    assert by_id[a.chunk_id]["cache_hit"] is True
+    assert by_id[a.chunk_id]["input_tokens"] == estimate_input_tokens(SYSTEM, a.text)
+    assert by_id[b.chunk_id] == {
+        "chunk_id": b.chunk_id,
+        "doc_id": "SL-0002",
+        "chunk_hash": b.chunk_hash,
+        "source_type": "slack",
+        "cache_hit": False,
+        "input_tokens": n_in,
+        "cached_input_tokens": round(n_in * 0.25),
+        "output_tokens": 100,
+    }
+
+
+def test_estimate_falls_back_to_overall_observed_for_unseen_source(tmp_path):
+    cache = ExtractCache(tmp_path, "v1", "dep-A")
+    guide = make_chunk(doc_id="GD-001").model_copy(update={"source_type": "guide"})
+    out = estimate([guide], SYSTEM, cache, cost, OBSERVED)
+    assert out["output_tokens"] == 300
+    assert out["by_source"]["guide"]["observed_basis"].startswith(ALL_SOURCES)
+    with pytest.raises(ValueError, match="실측 usage 없음"):
+        estimate([guide], SYSTEM, cache, cost, {})
+
+
+def test_observed_usage_groups_by_source_and_filters_version(tmp_path):
+    a, b = make_chunk(doc_id="SL-0001"), make_chunk(text=TEXT + " 끝", doc_id="GD-001")
+    out = LLMExtraction.model_validate(good_output())
+    cache = ExtractCache(tmp_path, "v1", "dep-A")
+    cache.put(a, out, Usage(1000, 800, 200))
+    cache.put(b, out, Usage(3000, 1200, 600))
+    ExtractCache(tmp_path, "v0", "dep-A").put(a, out, Usage(9999, 0, 9999))  # 다른 버전은 제외
+    obs = observed_usage(cache, {a.chunk_id: "slack", b.chunk_id: "guide"})
+    assert obs["slack"] == ObservedUsage(1, 200, 0.8)
+    assert obs["guide"] == ObservedUsage(1, 600, 0.4)
+    assert obs[ALL_SOURCES] == ObservedUsage(2, 400, 0.5)
 
 
 def test_extract_only_options_rejected_for_other_steps():
