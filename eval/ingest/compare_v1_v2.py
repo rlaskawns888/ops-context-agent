@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
 from pathlib import Path
@@ -407,4 +408,6 @@ def main(argv: list[str] | None = None) -> None:
 
 
 if __name__ == "__main__":
+    # Windows 콘솔(cp949)에서 한글 출력 시 UnicodeEncodeError 방지
+    sys.stdout.reconfigure(encoding="utf-8")
     main()
