@@ -124,5 +124,18 @@
     },
     "values_total": 642
   },
-  "category_ratio_source": "assumed (not real statistics)"
+  "category_ratio_source": "assumed (not real statistics)",
+  "stage3_extraction": {
+    "prompt_version": "v3.1",
+    "model": "gpt-5.4-mini",
+    "cost_usd": {
+      "gold_v1": 0.439,
+      "gold_v2": 0.471,
+      "gold_v3": 0.562,
+      "gold_v3_1": 0.515,
+      "pilot": 0.193,
+      "full_v3_1": 2.252,
+      "total": 4.432
+    }
+  }
 }
