@@ -43,11 +43,12 @@ known-first-party = [
     "make_pii_stress", "eval_masking", "compare_masking", "make_extract_scope", "eval_extraction", "diagnose_extraction",
     "export_fp_review", "summarize_fp_review", "diagnose_v2_regression", "compare_v1_v2",
     "review_policies_vs_gold",  # eval/ingest (pytest pythonpath)
+    "make_eval_set", "eval_set_prompt",  # eval/search (pytest pythonpath)
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["services", "packages", "scripts", "eval"]
-pythonpath = ["scripts/datagen", "eval/ingest"]  # 스크립트끼리·테스트에서 모듈로 import
+pythonpath = ["scripts/datagen", "eval/ingest", "eval/search"]  # 스크립트끼리·테스트에서 모듈로 import
 addopts = "-ra --import-mode=importlib"
 markers = [
     "integration: 실제 Postgres 등 외부 서비스가 필요한 테스트 (연결 불가 시 skip)",
