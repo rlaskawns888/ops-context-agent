@@ -1,0 +1,501 @@
+{
+  "dataset": "search_v1",
+  "generated_at": "2026-12-11T04:36:21+00:00",
+  "model_deployment": "gpt-5.4-mini",
+  "reasoning_effort": "low",
+  "prompt_version": "v1",
+  "seed": 42,
+  "llm": {
+    "cache_hits": 95,
+    "total": {
+      "calls": 95,
+      "input_tokens": 77630,
+      "cached_input_tokens": 0,
+      "output_tokens": 12004,
+      "cost_usd": 0.11224
+    },
+    "this_run": {
+      "calls": 0,
+      "input_tokens": 0,
+      "cached_input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "note": "total: 평가셋에 쓰인 모든 응답의 캐시 저장 usage 합계 (재실행해도 유지). this_run: 이번 실행에서 실제로 호출한 몫. cost_usd는 LLM_PRICE_* 단가 기준"
+  },
+  "gold_total": 60,
+  "gold_used": 58,
+  "excluded_gold": [
+    {
+      "gold_id": "K033",
+      "reason": "임원 운영계 배포: 기간 제한 없는 REQUIRE_APPROVAL. K045의 2025년 ALLOW 구간과 충돌"
+    },
+    {
+      "gold_id": "K045",
+      "reason": "임원 운영계 배포: 2025 ALLOW → 2026 REQUIRE_APPROVAL. K033과 2025년 구간 충돌"
+    }
+  ],
+  "counts": {
+    "total": 100,
+    "qtype": {
+      "base": 58,
+      "variant": 32,
+      "no_answer": 10
+    },
+    "variant_style": {
+      "alias": 13,
+      "colloquial": 12,
+      "symptom": 7
+    },
+    "gold_type": {
+      "tacit_fix": 19,
+      "official_procedure": 18,
+      "policy": 17,
+      "policy_revision": 17,
+      "multihop": 19
+    },
+    "leak_flag": 29
+  },
+  "leak_threshold": 0.6,
+  "raw_docs_searched": 860,
+  "no_answer_rejected": [
+    {
+      "category": "general_affairs",
+      "question": "법인카드 사용 한도는 부서별로 어떻게 정해지나요? 개인별 한도 상향은 어디에 문의해야 하나요?",
+      "terms": [
+        "법인카드",
+        "한도",
+        "상향"
+      ],
+      "hits": {
+        "법인카드": 0,
+        "한도": 13,
+        "상향": 0
+      },
+      "world_hits": []
+    },
+    {
+      "category": "general_affairs",
+      "question": "지하 주차장 정기 주차 등록은 신규 입사자도 바로 신청할 수 있나요? 차량을 바꿨을 때 변경 절차도 알려주세요.",
+      "terms": [
+        "주차 등록",
+        "신규 입사자",
+        "차량"
+      ],
+      "hits": {
+        "주차 등록": 0,
+        "신규 입사자": 29,
+        "차량": 0
+      },
+      "world_hits": []
+    },
+    {
+      "category": "general_affairs",
+      "question": "사원증 분실 시 재발급은 당일 가능한가요? 임시 출입을 위해 필요한 절차가 있으면 안내 부탁드립니다.",
+      "terms": [
+        "사원증",
+        "재발급",
+        "출입"
+      ],
+      "hits": {
+        "사원증": 0,
+        "재발급": 17,
+        "출입": 11
+      },
+      "world_hits": []
+    },
+    {
+      "category": "general_affairs",
+      "question": "회의실 예약이 중복으로 잡혔을 때 우선순위는 어떻게 처리되나요? 대형 회의실로 변경하려면 별도 승인 절차가 필요한가요?",
+      "terms": [
+        "회의실 예약",
+        "우선순위",
+        "승인"
+      ],
+      "hits": {
+        "회의실 예약": 1,
+        "우선순위": 1,
+        "승인": 190
+      },
+      "world_hits": []
+    },
+    {
+      "category": "general_affairs",
+      "question": "택배를 대리 수령한 뒤 보관 기간이 지나면 어떻게 처리되나요? 부서별로 반출 위치가 다른지도 궁금합니다.",
+      "terms": [
+        "택배",
+        "대리 수령",
+        "보관 기간"
+      ],
+      "hits": {
+        "택배": 0,
+        "대리 수령": 0,
+        "보관 기간": 10
+      },
+      "world_hits": []
+    },
+    {
+      "category": "general_affairs",
+      "question": "연말 소득공제용 자료는 어디서 발급받을 수 있나요? 가족관계 변동이 있으면 반영 시점이 따로 있는지도 궁금합니다.",
+      "terms": [
+        "소득공제",
+        "자료",
+        "가족관계"
+      ],
+      "hits": {
+        "소득공제": 0,
+        "자료": 68,
+        "가족관계": 0
+      },
+      "world_hits": []
+    },
+    {
+      "category": "general_affairs",
+      "question": "주차 등록은 어떤 기준으로 대상이 정해지나요? 신청 시 필요한 서류와 처리 기간도 궁금합니다.",
+      "terms": [
+        "주차 등록",
+        "서류"
+      ],
+      "hits": {
+        "주차 등록": 0,
+        "서류": 17
+      },
+      "world_hits": []
+    },
+    {
+      "category": "general_affairs",
+      "question": "택배를 사무실로 보냈을 때 수령 장소는 어디인가요? 장기 부재 시 보관 방식도 알고 싶습니다.",
+      "terms": [
+        "택배",
+        "수령"
+      ],
+      "hits": {
+        "택배": 0,
+        "수령": 1
+      },
+      "world_hits": []
+    },
+    {
+      "category": "general_affairs",
+      "question": "복지포인트는 어떤 항목에 사용할 수 있나요? 사용하지 못한 포인트가 다음 해로 넘어가는지도 알려주세요.",
+      "terms": [
+        "복지포인트",
+        "포인트"
+      ],
+      "hits": {
+        "복지포인트": 0,
+        "포인트": 18
+      },
+      "world_hits": []
+    },
+    {
+      "category": "general_affairs",
+      "question": "연말정산 관련 서류는 언제까지 제출해야 하나요? 가족공제 대상 기준도 함께 확인하고 싶습니다.",
+      "terms": [
+        "연말정산",
+        "서류"
+      ],
+      "hits": {
+        "연말정산": 0,
+        "서류": 17
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "사무실 프린터에서 양면 출력이 계속 한쪽 면만 찍히는데 기본 설정을 어떻게 바꿔야 하나요?",
+      "terms": [
+        "프린터",
+        "양면 출력"
+      ],
+      "hits": {
+        "프린터": 25,
+        "양면 출력": 0
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "회의실 화상회의 장비에서 화면은 나오는데 소리가 안 들릴 때 먼저 확인할 항목이 있나요?",
+      "terms": [
+        "화상회의 장비",
+        "소리"
+      ],
+      "hits": {
+        "화상회의 장비": 0,
+        "소리": 15
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "사내 위키에서 특정 페이지가 수정되지 않고 읽기 전용처럼 보이는데 권한 확인은 어디서 하나요?",
+      "terms": [
+        "사내 위키",
+        "권한",
+        "페이지"
+      ],
+      "hits": {
+        "사내 위키": 0,
+        "권한": 217,
+        "페이지": 25
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "모바일 단말 관리 대상 휴대폰에서 업무용 앱이 갑자기 삭제됐는데 재설치 절차가 있나요?",
+      "terms": [
+        "모바일 단말 관리",
+        "휴대폰",
+        "업무용 앱"
+      ],
+      "hits": {
+        "모바일 단말 관리": 0,
+        "휴대폰": 142,
+        "업무용 앱": 0
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "복합기에서 스캔한 파일이 자꾸 흐리게 저장되는데 해상도 설정을 어떻게 조정하나요?",
+      "terms": [
+        "복합기",
+        "스캔",
+        "해상도"
+      ],
+      "hits": {
+        "복합기": 0,
+        "스캔": 0,
+        "해상도": 1
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "회의실 빔프로젝터가 노트북을 연결해도 자동으로 입력 전환이 안 되는데 수동 전환 방법이 있나요?",
+      "terms": [
+        "빔프로젝터",
+        "노트북",
+        "입력 전환"
+      ],
+      "hits": {
+        "빔프로젝터": 0,
+        "노트북": 44,
+        "입력 전환": 0
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "출입카드가 며칠 전부터 문 앞 리더기에 인식이 안 되는데 재등록이 필요한가요?",
+      "terms": [
+        "출입카드",
+        "리더기",
+        "재등록"
+      ],
+      "hits": {
+        "출입카드": 0,
+        "리더기": 0,
+        "재등록": 18
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "사내 전자칠판에서 필기한 내용이 저장되지 않고 사라지는데 저장 위치를 어디서 확인하나요?",
+      "terms": [
+        "전자칠판",
+        "필기",
+        "저장"
+      ],
+      "hits": {
+        "전자칠판": 0,
+        "필기": 0,
+        "저장": 134
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "복합기에서 스캔은 되는데 특정 부서로만 전송이 자꾸 실패합니다. 수신 주소를 바꿔도 같은 현상이면 어디를 확인해야 하나요?",
+      "terms": [
+        "복합기",
+        "스캔",
+        "전송"
+      ],
+      "hits": {
+        "복합기": 0,
+        "스캔": 0,
+        "전송": 61
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "사내 위키에서 편집한 내용이 저장된 것처럼 보이는데 다른 사람이 보면 예전 내용만 보입니다. 어떤 설정이나 절차를 확인해야 하나요?",
+      "terms": [
+        "사내 위키",
+        "편집",
+        "저장"
+      ],
+      "hits": {
+        "사내 위키": 0,
+        "편집": 9,
+        "저장": 134
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "모바일 단말 관리가 적용된 태블릿에서 업무 앱이 갑자기 사라졌습니다. 초기화하지 않고 다시 보이게 하려면 어떻게 해야 하나요?",
+      "terms": [
+        "모바일 단말 관리",
+        "태블릿",
+        "업무 앱"
+      ],
+      "hits": {
+        "모바일 단말 관리": 0,
+        "태블릿": 3,
+        "업무 앱": 0
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "회의실 예약 단말의 화면이 멈춘 채로 바뀌지 않습니다. 전원을 껐다 켜도 같은데 현장에서 처리할 수 있는 방법이 있나요?",
+      "terms": [
+        "회의실 예약 단말",
+        "화면",
+        "전원"
+      ],
+      "hits": {
+        "회의실 예약 단말": 0,
+        "화면": 249,
+        "전원": 5
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "사내 전광판에 공지 내용이 올라오지 않고 어제 내용만 반복 표시됩니다. 어떤 경로로 내용을 갱신해야 하나요?",
+      "terms": [
+        "사내 전광판",
+        "공지",
+        "내용"
+      ],
+      "hits": {
+        "사내 전광판": 0,
+        "공지": 13,
+        "내용": 84
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "회의실 예약 패널에서 특정 회의실이 자꾸 사용 불가로 표시됩니다. 점검 기준이 있나요?",
+      "terms": [
+        "회의실",
+        "예약 패널"
+      ],
+      "hits": {
+        "회의실": 1,
+        "예약 패널": 0
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "사내 위키에서 새 글이 검색 결과에 늦게 반영됩니다. 동기화 주기나 확인 방법이 있나요?",
+      "terms": [
+        "사내 위키",
+        "검색"
+      ],
+      "hits": {
+        "사내 위키": 0,
+        "검색": 35
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "전자칠판에 적은 메모를 USB로 옮기면 파일이 열리지 않습니다. 어떤 형식을 써야 하나요?",
+      "terms": [
+        "전자칠판",
+        "USB",
+        "파일"
+      ],
+      "hits": {
+        "전자칠판": 0,
+        "USB": 1,
+        "파일": 135
+      },
+      "world_hits": []
+    },
+    {
+      "category": "unknown_it",
+      "question": "회의실 점유 센서가 사람이 없어도 계속 사용 중으로 잡힙니다. 설치 위치를 바꾸면 나아질까요?",
+      "terms": [
+        "회의실 점유 센서",
+        "설치 위치"
+      ],
+      "hits": {
+        "회의실 점유 센서": 0,
+        "설치 위치": 2
+      },
+      "world_hits": []
+    }
+  ],
+  "rule_violations": [],
+  "final": {
+    "finalized_at": "2026-12-11T07:57:44+00:00",
+    "total": 100,
+    "verdict": {
+      "ok": 74,
+      "fix": 26,
+      "drop": 0
+    },
+    "fixed_qids": [
+      "Q004",
+      "Q009",
+      "Q012",
+      "Q013",
+      "Q020",
+      "Q021",
+      "Q022",
+      "Q029",
+      "Q035",
+      "Q037",
+      "Q038",
+      "Q041",
+      "Q045",
+      "Q050",
+      "Q051",
+      "Q056",
+      "Q060",
+      "Q065",
+      "Q066",
+      "Q071",
+      "Q074",
+      "Q078",
+      "Q080",
+      "Q081",
+      "Q085",
+      "Q087"
+    ],
+    "dropped_qids": [],
+    "core30": 30,
+    "core30_gold_type": {
+      "tacit_fix": 6,
+      "official_procedure": 6,
+      "policy": 6,
+      "policy_revision": 6,
+      "multihop": 6
+    },
+    "leak_flag": 27,
+    "leak_flag_draft": 29,
+    "leak_threshold": 0.6,
+    "note": "leak_flag: 최종 질문으로 재계산한 값. leak_flag_draft: 같은 문항(drop 제외)의 초안 질문 기준 값"
+  }
+}
