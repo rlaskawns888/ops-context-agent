@@ -44,6 +44,7 @@ known-first-party = [
     "export_fp_review", "summarize_fp_review", "diagnose_v2_regression", "compare_v1_v2",
     "review_policies_vs_gold",  # eval/ingest (pytest pythonpath)
     "make_eval_set", "eval_set_prompt", "finalize_eval_set",  # eval/search (pytest pythonpath)
+    "retriever", "run_search_eval", "compare_search",
 ]
 
 [tool.pytest.ini_options]
