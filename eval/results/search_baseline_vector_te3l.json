@@ -1,0 +1,5200 @@
+{
+  "config": {
+    "retriever": "vector_te3l",
+    "retriever_config": {
+      "embedding_model": "text-embedding-3-large",
+      "embedding_deployment": "text-embedding-3-large",
+      "dimensions": 3072,
+      "table": "knowledge.chunk_emb_te3l",
+      "vector_type": "halfvec",
+      "distance": "cosine",
+      "index": "hnsw (halfvec_cosine_ops, m·ef_construction 기본값)",
+      "hnsw_ef_search": 40,
+      "score": "1 - cosine_distance",
+      "query_cache_key": "sha256(question + '\\n' + deployment)",
+      "embed_calls_this_run": 100
+    },
+    "dataset": "eval/datasets/search_v1.jsonl",
+    "dataset_sha256": "cbc2168f4a84f6036d1eac2282e45d35eb95f3fd14db09269b900b3135e22aa8",
+    "run_at": "2026-12-15T07:16:58+00:00",
+    "k": 5,
+    "latency_includes_query_embedding": false,
+    "filter": {
+      "qids_file": null,
+      "core30": false,
+      "n_questions": 100
+    }
+  },
+  "summary": {
+    "n_scored": 90,
+    "n_no_answer": 10,
+    "wide": {
+      "all": {
+        "n": 90,
+        "hit@5": 0.9556,
+        "mrr@5": 0.88,
+        "coverage@5": 0.7661
+      },
+      "qtype": {
+        "base": {
+          "n": 58,
+          "hit@5": 0.9655,
+          "mrr@5": 0.8986,
+          "coverage@5": 0.7882
+        },
+        "variant": {
+          "n": 32,
+          "hit@5": 0.9375,
+          "mrr@5": 0.8464,
+          "coverage@5": 0.726
+        }
+      },
+      "variant_style": {
+        "alias": {
+          "n": 13,
+          "hit@5": 1.0,
+          "mrr@5": 0.9231,
+          "coverage@5": 0.8026
+        },
+        "colloquial": {
+          "n": 12,
+          "hit@5": 0.9167,
+          "mrr@5": 0.8194,
+          "coverage@5": 0.7431
+        },
+        "symptom": {
+          "n": 7,
+          "hit@5": 0.8571,
+          "mrr@5": 0.75,
+          "coverage@5": 0.5548
+        }
+      },
+      "gold_type": {
+        "multihop": {
+          "n": 19,
+          "hit@5": 0.9474,
+          "mrr@5": 0.8596,
+          "coverage@5": 0.7395
+        },
+        "official_procedure": {
+          "n": 18,
+          "hit@5": 0.9444,
+          "mrr@5": 0.9444,
+          "coverage@5": 0.8009
+        },
+        "policy": {
+          "n": 17,
+          "hit@5": 1.0,
+          "mrr@5": 0.9265,
+          "coverage@5": 0.8627
+        },
+        "policy_revision": {
+          "n": 17,
+          "hit@5": 0.9412,
+          "mrr@5": 0.7961,
+          "coverage@5": 0.7108
+        },
+        "tacit_fix": {
+          "n": 19,
+          "hit@5": 0.9474,
+          "mrr@5": 0.8728,
+          "coverage@5": 0.7228
+        }
+      },
+      "core30": {
+        "n": 30,
+        "hit@5": 1.0,
+        "mrr@5": 0.9611,
+        "coverage@5": 0.8444
+      }
+    },
+    "strict": {
+      "all": {
+        "n": 90,
+        "hit@5": 0.9,
+        "mrr@5": 0.7239,
+        "coverage@5": 0.7389
+      },
+      "qtype": {
+        "base": {
+          "n": 58,
+          "hit@5": 0.9138,
+          "mrr@5": 0.7425,
+          "coverage@5": 0.7672
+        },
+        "variant": {
+          "n": 32,
+          "hit@5": 0.875,
+          "mrr@5": 0.6901,
+          "coverage@5": 0.6875
+        }
+      },
+      "variant_style": {
+        "alias": {
+          "n": 13,
+          "hit@5": 0.9231,
+          "mrr@5": 0.6795,
+          "coverage@5": 0.7308
+        },
+        "colloquial": {
+          "n": 12,
+          "hit@5": 0.8333,
+          "mrr@5": 0.7083,
+          "coverage@5": 0.75
+        },
+        "symptom": {
+          "n": 7,
+          "hit@5": 0.8571,
+          "mrr@5": 0.6786,
+          "coverage@5": 0.5
+        }
+      },
+      "gold_type": {
+        "multihop": {
+          "n": 19,
+          "hit@5": 0.8421,
+          "mrr@5": 0.7018,
+          "coverage@5": 0.5526
+        },
+        "official_procedure": {
+          "n": 18,
+          "hit@5": 0.9444,
+          "mrr@5": 0.8889,
+          "coverage@5": 0.8889
+        },
+        "policy": {
+          "n": 17,
+          "hit@5": 0.9412,
+          "mrr@5": 0.8676,
+          "coverage@5": 0.8824
+        },
+        "policy_revision": {
+          "n": 17,
+          "hit@5": 0.8824,
+          "mrr@5": 0.5088,
+          "coverage@5": 0.6765
+        },
+        "tacit_fix": {
+          "n": 19,
+          "hit@5": 0.8947,
+          "mrr@5": 0.6535,
+          "coverage@5": 0.7105
+        }
+      },
+      "core30": {
+        "n": 30,
+        "hit@5": 0.9667,
+        "mrr@5": 0.8583,
+        "coverage@5": 0.7667
+      }
+    }
+  },
+  "per_question": [
+    {
+      "qid": "Q001",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0265",
+          "chunk_id": "SL-0265#0",
+          "score": 0.67741545654113
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0089",
+          "chunk_id": "SL-0089#0",
+          "score": 0.6720973780223382
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0255",
+          "chunk_id": "TK-0255#0",
+          "score": 0.6712209245062534
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0140",
+          "chunk_id": "TK-0140#0",
+          "score": 0.6677586591053618
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0345",
+          "chunk_id": "TK-0345#0",
+          "score": 0.6657580857378443
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "qid": "Q002",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0361",
+          "chunk_id": "TK-0361#0",
+          "score": 0.6557925193063167
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0002",
+          "chunk_id": "SL-0002#0",
+          "score": 0.6445267125558797
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0211",
+          "chunk_id": "SL-0211#0",
+          "score": 0.6278411476377116
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0496",
+          "chunk_id": "TK-0496#0",
+          "score": 0.6259901353260093
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0053",
+          "chunk_id": "SL-0053#0",
+          "score": 0.6254572778867621
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q003",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-002",
+          "chunk_id": "GD-002#0",
+          "score": 0.6422272792103295
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0070",
+          "chunk_id": "SL-0070#0",
+          "score": 0.6063142055870132
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0131",
+          "chunk_id": "SL-0131#0",
+          "score": 0.6037626476736618
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0002",
+          "chunk_id": "TK-0002#0",
+          "score": 0.5995228424476844
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0274",
+          "chunk_id": "SL-0274#0",
+          "score": 0.5842607253752427
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6666666666666666
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q004",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0233",
+          "chunk_id": "TK-0233#0",
+          "score": 0.6609127564151026
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-003",
+          "chunk_id": "GD-003#0",
+          "score": 0.6139656015619448
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0027",
+          "chunk_id": "SL-0027#0",
+          "score": 0.612812631757978
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0444",
+          "chunk_id": "TK-0444#0",
+          "score": 0.5687385441318494
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0265",
+          "chunk_id": "TK-0265#0",
+          "score": 0.5376207839718251
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6666666666666666
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q005",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0003",
+          "chunk_id": "SL-0003#0",
+          "score": 0.7009456297442207
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0457",
+          "chunk_id": "TK-0457#0",
+          "score": 0.6766502513282711
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0128",
+          "chunk_id": "TK-0128#0",
+          "score": 0.6598935426440455
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0110",
+          "chunk_id": "SL-0110#0",
+          "score": 0.6589182319913482
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0047",
+          "chunk_id": "SL-0047#0",
+          "score": 0.6572406662852576
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q006",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0004",
+          "chunk_id": "SL-0004#0",
+          "score": 0.6993276682015631
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0003",
+          "chunk_id": "TK-0003#0",
+          "score": 0.6630915252541105
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0355",
+          "chunk_id": "TK-0355#0",
+          "score": 0.655454311832444
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0021",
+          "chunk_id": "SL-0021#0",
+          "score": 0.6531521090541422
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0330",
+          "chunk_id": "TK-0330#0",
+          "score": 0.6434962050757861
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q007",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0005",
+          "chunk_id": "SL-0005#0",
+          "score": 0.6968771717739044
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0004",
+          "chunk_id": "TK-0004#0",
+          "score": 0.6834768276132196
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0338",
+          "chunk_id": "TK-0338#0",
+          "score": 0.6757804983968366
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0179",
+          "chunk_id": "SL-0179#0",
+          "score": 0.6712352334350193
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0423",
+          "chunk_id": "TK-0423#0",
+          "score": 0.663800408407104
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q008",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0006",
+          "chunk_id": "SL-0006#0",
+          "score": 0.6870577485473505
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0425",
+          "chunk_id": "TK-0425#0",
+          "score": 0.6578266809252212
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0028",
+          "chunk_id": "SL-0028#0",
+          "score": 0.656587304512472
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0005",
+          "chunk_id": "TK-0005#0",
+          "score": 0.6519752093713049
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0080",
+          "chunk_id": "TK-0080#0",
+          "score": 0.6517320674301569
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q009",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0006",
+          "chunk_id": "TK-0006#0",
+          "score": 0.6643537736750337
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0417",
+          "chunk_id": "TK-0417#0",
+          "score": 0.6268578262192576
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0203",
+          "chunk_id": "TK-0203#0",
+          "score": 0.6136391822486476
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0007",
+          "chunk_id": "SL-0007#0",
+          "score": 0.6095909072166416
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0030",
+          "chunk_id": "SL-0030#0",
+          "score": 0.6072688489028268
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q010",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0102",
+          "chunk_id": "SL-0102#0",
+          "score": 0.7236299434432985
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0022",
+          "chunk_id": "SL-0022#0",
+          "score": 0.7118963818309081
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0311",
+          "chunk_id": "TK-0311#0",
+          "score": 0.6967992899353898
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0008",
+          "chunk_id": "SL-0008#0",
+          "score": 0.6917385641555353
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0007",
+          "chunk_id": "TK-0007#0",
+          "score": 0.614254807016333
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 3,
+        "mrr": 0.3333333333333333,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 4,
+        "mrr": 0.25,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q011",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0009",
+          "chunk_id": "SL-0009#0",
+          "score": 0.7315334249538938
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0267",
+          "chunk_id": "TK-0267#0",
+          "score": 0.6988676112803103
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0014",
+          "chunk_id": "TK-0014#0",
+          "score": 0.631956292556224
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-007",
+          "chunk_id": "GD-007#0",
+          "score": 0.6172611541535376
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0008",
+          "chunk_id": "TK-0008#0",
+          "score": 0.6041952917481578
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q012",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0470",
+          "chunk_id": "TK-0470#0",
+          "score": 0.6563235509528449
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0052",
+          "chunk_id": "SL-0052#0",
+          "score": 0.65106457013556
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0009",
+          "chunk_id": "TK-0009#0",
+          "score": 0.6506298828212014
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0199",
+          "chunk_id": "TK-0199#0",
+          "score": 0.638293219068245
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0063",
+          "chunk_id": "TK-0063#0",
+          "score": 0.6210260407172788
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.8
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 3,
+        "mrr": 0.3333333333333333,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q013",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0150",
+          "chunk_id": "TK-0150#0",
+          "score": 0.6018160077944303
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0052",
+          "chunk_id": "TK-0052#0",
+          "score": 0.5763625346690237
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0011",
+          "chunk_id": "SL-0011#0",
+          "score": 0.5700803026877482
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0010",
+          "chunk_id": "TK-0010#0",
+          "score": 0.5682429894489873
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0081",
+          "chunk_id": "SL-0081#0",
+          "score": 0.5612513644568462
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 3,
+        "mrr": 0.3333333333333333,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q014",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0240",
+          "chunk_id": "SL-0240#0",
+          "score": 0.7327426335779643
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0012",
+          "chunk_id": "SL-0012#0",
+          "score": 0.7288667183477168
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0331",
+          "chunk_id": "TK-0331#0",
+          "score": 0.7285932523109853
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0142",
+          "chunk_id": "TK-0142#0",
+          "score": 0.7173751306603151
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0275",
+          "chunk_id": "TK-0275#0",
+          "score": 0.7073427942266575
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.4
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q015",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0013",
+          "chunk_id": "SL-0013#0",
+          "score": 0.7046308592772338
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0012",
+          "chunk_id": "TK-0012#0",
+          "score": 0.6877784504103681
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0092",
+          "chunk_id": "SL-0092#0",
+          "score": 0.6660043674724027
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0356",
+          "chunk_id": "TK-0356#0",
+          "score": 0.5123976157125588
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0104",
+          "chunk_id": "SL-0104#0",
+          "score": 0.5052047662199837
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q016",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "tacit_fix",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0014",
+          "chunk_id": "SL-0014#0",
+          "score": 0.4947049110730031
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0013",
+          "chunk_id": "TK-0013#0",
+          "score": 0.41621922026801417
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0276",
+          "chunk_id": "TK-0276#0",
+          "score": 0.40961094379452345
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0455",
+          "chunk_id": "TK-0455#0",
+          "score": 0.39674157687015854
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0371",
+          "chunk_id": "TK-0371#0",
+          "score": 0.3920598181891328
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q017",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-004",
+          "chunk_id": "GD-004#1",
+          "score": 0.6288117614802718
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-004",
+          "chunk_id": "GD-004#0",
+          "score": 0.6166118954345556
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0015",
+          "chunk_id": "SL-0015#0",
+          "score": 0.6147268570373408
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0123",
+          "chunk_id": "SL-0123#0",
+          "score": 0.5951818412024491
+        },
+        {
+          "rank": 5,
+          "doc_id": "GD-018",
+          "chunk_id": "GD-018#1",
+          "score": 0.5860740351579165
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q018",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-005",
+          "chunk_id": "GD-005#1",
+          "score": 0.6714461774742291
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-005",
+          "chunk_id": "GD-005#0",
+          "score": 0.5994351140878056
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0002",
+          "chunk_id": "TK-0002#0",
+          "score": 0.5957845282449041
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0158",
+          "chunk_id": "SL-0158#0",
+          "score": 0.5955636152734195
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0023",
+          "chunk_id": "TK-0023#0",
+          "score": 0.591278792059871
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6666666666666666
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q019",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-006",
+          "chunk_id": "GD-006#0",
+          "score": 0.6948021150930143
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-006",
+          "chunk_id": "GD-006#1",
+          "score": 0.6262663662568887
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0189",
+          "chunk_id": "TK-0189#0",
+          "score": 0.6084510963931977
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0365",
+          "chunk_id": "TK-0365#0",
+          "score": 0.5786119400208947
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0247",
+          "chunk_id": "SL-0247#0",
+          "score": 0.5727960540626171
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q020",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-007",
+          "chunk_id": "GD-007#0",
+          "score": 0.6238706357052749
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0014",
+          "chunk_id": "TK-0014#0",
+          "score": 0.6153292051996542
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0009",
+          "chunk_id": "SL-0009#0",
+          "score": 0.604258092173375
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-037",
+          "chunk_id": "GD-037#1",
+          "score": 0.551999066879231
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0008",
+          "chunk_id": "TK-0008#0",
+          "score": 0.5231313956026723
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q021",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0265",
+          "chunk_id": "SL-0265#0",
+          "score": 0.6279711460434763
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0001",
+          "chunk_id": "SL-0001#0",
+          "score": 0.6253086803181502
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0255",
+          "chunk_id": "TK-0255#0",
+          "score": 0.6226062556712137
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0091",
+          "chunk_id": "SL-0091#0",
+          "score": 0.6160473024390041
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0345",
+          "chunk_id": "TK-0345#0",
+          "score": 0.6143911575917393
+        }
+      ],
+      "wide": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      },
+      "strict": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "qid": "Q022",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-009",
+          "chunk_id": "GD-009#1",
+          "score": 0.7118614730355226
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-009",
+          "chunk_id": "GD-009#0",
+          "score": 0.6890910203387061
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0063",
+          "chunk_id": "SL-0063#0",
+          "score": 0.6643398456233929
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0384",
+          "chunk_id": "TK-0384#0",
+          "score": 0.6262217229127014
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0200",
+          "chunk_id": "TK-0200#0",
+          "score": 0.6191334084411297
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.8
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q023",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-010",
+          "chunk_id": "GD-010#0",
+          "score": 0.7214068596520294
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0175",
+          "chunk_id": "TK-0175#0",
+          "score": 0.651405260288637
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0248",
+          "chunk_id": "SL-0248#0",
+          "score": 0.6178542354018688
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0009",
+          "chunk_id": "TK-0009#0",
+          "score": 0.6120611711824349
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0159",
+          "chunk_id": "SL-0159#0",
+          "score": 0.6028631980541052
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.75
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q024",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0017",
+          "chunk_id": "SL-0017#0",
+          "score": 0.6257615512018492
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0443",
+          "chunk_id": "TK-0443#0",
+          "score": 0.6082589859036159
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-011",
+          "chunk_id": "GD-011#1",
+          "score": 0.5805150365738805
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-011",
+          "chunk_id": "GD-011#0",
+          "score": 0.5797627811296274
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0394",
+          "chunk_id": "TK-0394#0",
+          "score": 0.5215883325918337
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q025",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-012",
+          "chunk_id": "GD-012#1",
+          "score": 0.7094347148461834
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-012",
+          "chunk_id": "GD-012#0",
+          "score": 0.6850615803252252
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0029",
+          "chunk_id": "SL-0029#0",
+          "score": 0.6308237079543116
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0439",
+          "chunk_id": "TK-0439#0",
+          "score": 0.6221604702599922
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0124",
+          "chunk_id": "TK-0124#0",
+          "score": 0.6197383251229321
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.75
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q026",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-013",
+          "chunk_id": "GD-013#0",
+          "score": 0.6377535147270713
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0012",
+          "chunk_id": "SL-0012#0",
+          "score": 0.6353456742156647
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0289",
+          "chunk_id": "SL-0289#0",
+          "score": 0.6335900047355699
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0331",
+          "chunk_id": "TK-0331#0",
+          "score": 0.6206710577347757
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0275",
+          "chunk_id": "TK-0275#0",
+          "score": 0.6196283563417156
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.8
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q027",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-014",
+          "chunk_id": "GD-014#0",
+          "score": 0.6967268746274513
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0007",
+          "chunk_id": "SL-0007#0",
+          "score": 0.6797233441625516
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-014",
+          "chunk_id": "GD-014#1",
+          "score": 0.6724923263596444
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0024",
+          "chunk_id": "SL-0024#0",
+          "score": 0.6652155474318953
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0180",
+          "chunk_id": "SL-0180#0",
+          "score": 0.6648932099943193
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.25
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q028",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-015",
+          "chunk_id": "GD-015#0",
+          "score": 0.7484191369321502
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0015",
+          "chunk_id": "TK-0015#0",
+          "score": 0.7069418032110242
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0197",
+          "chunk_id": "TK-0197#0",
+          "score": 0.6847608834645548
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0026",
+          "chunk_id": "SL-0026#0",
+          "score": 0.6804221437096212
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0453",
+          "chunk_id": "TK-0453#0",
+          "score": 0.6768617343167295
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q029",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0062",
+          "chunk_id": "SL-0062#0",
+          "score": 0.6370094688557274
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0278",
+          "chunk_id": "SL-0278#0",
+          "score": 0.6351548584872585
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0291",
+          "chunk_id": "SL-0291#0",
+          "score": 0.6245934794241992
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0167",
+          "chunk_id": "SL-0167#0",
+          "score": 0.618949124296881
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0299",
+          "chunk_id": "SL-0299#0",
+          "score": 0.6113724445010927
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      },
+      "strict": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "qid": "Q030",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0018",
+          "chunk_id": "SL-0018#0",
+          "score": 0.7283031815431268
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0181",
+          "chunk_id": "SL-0181#0",
+          "score": 0.6562211051996258
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0016",
+          "chunk_id": "TK-0016#0",
+          "score": 0.653300448787125
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0020",
+          "chunk_id": "SL-0020#0",
+          "score": 0.5940995099919756
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0394",
+          "chunk_id": "TK-0394#0",
+          "score": 0.5832135194201642
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q031",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-016",
+          "chunk_id": "GD-016#0",
+          "score": 0.7451674302590617
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0356",
+          "chunk_id": "TK-0356#0",
+          "score": 0.6424317234573104
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0215",
+          "chunk_id": "SL-0215#0",
+          "score": 0.6372936108919002
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0058",
+          "chunk_id": "SL-0058#0",
+          "score": 0.6365318995849953
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0285",
+          "chunk_id": "SL-0285#0",
+          "score": 0.6362252030620534
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q032",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-017",
+          "chunk_id": "GD-017#0",
+          "score": 0.6991629077061008
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0161",
+          "chunk_id": "SL-0161#0",
+          "score": 0.6913925600761639
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0017",
+          "chunk_id": "TK-0017#0",
+          "score": 0.6855085685667363
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0386",
+          "chunk_id": "TK-0386#0",
+          "score": 0.6446662312311189
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0491",
+          "chunk_id": "TK-0491#0",
+          "score": 0.6391762849413674
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q033",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0019",
+          "chunk_id": "SL-0019#0",
+          "score": 0.6847706345947429
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0120",
+          "chunk_id": "TK-0120#0",
+          "score": 0.6594915572997304
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0191",
+          "chunk_id": "SL-0191#0",
+          "score": 0.6504075462122408
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0018",
+          "chunk_id": "TK-0018#0",
+          "score": 0.6416169278795818
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0196",
+          "chunk_id": "SL-0196#0",
+          "score": 0.6314227782185298
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q034",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-019",
+          "chunk_id": "GD-019#0",
+          "score": 0.7367818882297418
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0196",
+          "chunk_id": "SL-0196#0",
+          "score": 0.660100605434482
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0191",
+          "chunk_id": "SL-0191#0",
+          "score": 0.6051308673152783
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0162",
+          "chunk_id": "TK-0162#0",
+          "score": 0.6021902563488044
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0018",
+          "chunk_id": "TK-0018#0",
+          "score": 0.5882604917977231
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q035",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-015",
+          "chunk_id": "GD-015#0",
+          "score": 0.5697696562446846
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-006",
+          "chunk_id": "GD-006#0",
+          "score": 0.568348658806107
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0026",
+          "chunk_id": "SL-0026#0",
+          "score": 0.5648133509427992
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-020",
+          "chunk_id": "GD-020#0",
+          "score": 0.5575881442251611
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0189",
+          "chunk_id": "TK-0189#0",
+          "score": 0.538432298380723
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 4,
+        "mrr": 0.25,
+        "coverage": 0.5
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 4,
+        "mrr": 0.25,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q036",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0020",
+          "chunk_id": "SL-0020#0",
+          "score": 0.7228435575643367
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0020",
+          "chunk_id": "TK-0020#0",
+          "score": 0.6103924684632707
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0017",
+          "chunk_id": "SL-0017#0",
+          "score": 0.6100673425780047
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0044",
+          "chunk_id": "SL-0044#0",
+          "score": 0.6018857815847195
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0181",
+          "chunk_id": "SL-0181#0",
+          "score": 0.5887232218852994
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6666666666666666
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q037",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-021",
+          "chunk_id": "GD-021#0",
+          "score": 0.7009375920256978
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-023",
+          "chunk_id": "GD-023#0",
+          "score": 0.6978761146491239
+        },
+        {
+          "rank": 3,
+          "doc_id": "MN-005",
+          "chunk_id": "MN-005#0",
+          "score": 0.659085423756916
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0021",
+          "chunk_id": "TK-0021#0",
+          "score": 0.6441108009902531
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0205",
+          "chunk_id": "SL-0205#0",
+          "score": 0.6304055008302374
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q038",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-016",
+          "chunk_id": "GD-016#0",
+          "score": 0.569433413888369
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0158",
+          "chunk_id": "SL-0158#0",
+          "score": 0.5241827602281963
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0070",
+          "chunk_id": "SL-0070#0",
+          "score": 0.523851762252221
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0122",
+          "chunk_id": "SL-0122#0",
+          "score": 0.5176885266313431
+        },
+        {
+          "rank": 5,
+          "doc_id": "GD-022",
+          "chunk_id": "GD-022#0",
+          "score": 0.515666301586029
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 5,
+        "mrr": 0.2,
+        "coverage": 0.25
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 5,
+        "mrr": 0.2,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q039",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-023",
+          "chunk_id": "GD-023#0",
+          "score": 0.6716202523418461
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-021",
+          "chunk_id": "GD-021#0",
+          "score": 0.6522829896813719
+        },
+        {
+          "rank": 3,
+          "doc_id": "MN-005",
+          "chunk_id": "MN-005#0",
+          "score": 0.6299658597477075
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0205",
+          "chunk_id": "SL-0205#0",
+          "score": 0.5954100125361095
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0021",
+          "chunk_id": "TK-0021#0",
+          "score": 0.5935142538345171
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q040",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-024",
+          "chunk_id": "GD-024#0",
+          "score": 0.7240197578130552
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0356",
+          "chunk_id": "TK-0356#0",
+          "score": 0.6974538256343831
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-026",
+          "chunk_id": "GD-026#1",
+          "score": 0.6851510850554142
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-026",
+          "chunk_id": "GD-026#0",
+          "score": 0.678286683503562
+        },
+        {
+          "rank": 5,
+          "doc_id": "MN-006",
+          "chunk_id": "MN-006#0",
+          "score": 0.6470570343186745
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q041",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0079",
+          "chunk_id": "TK-0079#0",
+          "score": 0.588850316698402
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0415",
+          "chunk_id": "TK-0415#0",
+          "score": 0.5822228892365389
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0137",
+          "chunk_id": "TK-0137#0",
+          "score": 0.5791830884555959
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0174",
+          "chunk_id": "TK-0174#0",
+          "score": 0.566981836793649
+        },
+        {
+          "rank": 5,
+          "doc_id": "GD-025",
+          "chunk_id": "GD-025#0",
+          "score": 0.5646910366945964
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.75
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 5,
+        "mrr": 0.2,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q042",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-026",
+          "chunk_id": "GD-026#1",
+          "score": 0.6582371512638436
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-026",
+          "chunk_id": "GD-026#0",
+          "score": 0.6579455413169216
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0186",
+          "chunk_id": "SL-0186#0",
+          "score": 0.6316609912390301
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0131",
+          "chunk_id": "SL-0131#0",
+          "score": 0.6271320921813789
+        },
+        {
+          "rank": 5,
+          "doc_id": "MN-008",
+          "chunk_id": "MN-008#0",
+          "score": 0.6250760956497133
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q043",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0226",
+          "chunk_id": "SL-0226#0",
+          "score": 0.6072051832363191
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0292",
+          "chunk_id": "SL-0292#0",
+          "score": 0.6065466215011236
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-027",
+          "chunk_id": "GD-027#0",
+          "score": 0.6021793146207187
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0332",
+          "chunk_id": "TK-0332#0",
+          "score": 0.6011822627339916
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0266",
+          "chunk_id": "TK-0266#0",
+          "score": 0.5971359839817483
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 3,
+        "mrr": 0.3333333333333333,
+        "coverage": 0.6666666666666666
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 3,
+        "mrr": 0.3333333333333333,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q044",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "MN-010",
+          "chunk_id": "MN-010#0",
+          "score": 0.6566151802229494
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-029",
+          "chunk_id": "GD-029#1",
+          "score": 0.654318998303165
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-029",
+          "chunk_id": "GD-029#0",
+          "score": 0.6385632243413909
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0082",
+          "chunk_id": "SL-0082#0",
+          "score": 0.6218285996000241
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0285",
+          "chunk_id": "TK-0285#0",
+          "score": 0.6200036120972293
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q045",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0145",
+          "chunk_id": "SL-0145#0",
+          "score": 0.6895072737325149
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0285",
+          "chunk_id": "TK-0285#0",
+          "score": 0.688378066859835
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-030",
+          "chunk_id": "GD-030#0",
+          "score": 0.6747459544690173
+        },
+        {
+          "rank": 4,
+          "doc_id": "MN-011",
+          "chunk_id": "MN-011#0",
+          "score": 0.6406515019857726
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0173",
+          "chunk_id": "TK-0173#0",
+          "score": 0.5823294682571747
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 3,
+        "mrr": 0.3333333333333333,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q046",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0159",
+          "chunk_id": "SL-0159#0",
+          "score": 0.7030224648055442
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-031",
+          "chunk_id": "GD-031#0",
+          "score": 0.6512442249637128
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-010",
+          "chunk_id": "GD-010#0",
+          "score": 0.6317503558763978
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0024",
+          "chunk_id": "SL-0024#0",
+          "score": 0.6141513111310369
+        },
+        {
+          "rank": 5,
+          "doc_id": "MN-012",
+          "chunk_id": "MN-012#0",
+          "score": 0.6094021959188743
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q047",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "policy_revision",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0017",
+          "chunk_id": "SL-0017#0",
+          "score": 0.6260415308971703
+        },
+        {
+          "rank": 2,
+          "doc_id": "MN-013",
+          "chunk_id": "MN-013#0",
+          "score": 0.5879001752434013
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-011",
+          "chunk_id": "GD-011#0",
+          "score": 0.5787669384675828
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0018",
+          "chunk_id": "SL-0018#0",
+          "score": 0.5636851256920418
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0443",
+          "chunk_id": "TK-0443#0",
+          "score": 0.5632579204383966
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.25
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q048",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0355",
+          "chunk_id": "TK-0355#0",
+          "score": 0.7041342708346404
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0021",
+          "chunk_id": "SL-0021#0",
+          "score": 0.6373049429879136
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0060",
+          "chunk_id": "TK-0060#0",
+          "score": 0.634080511542895
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0004",
+          "chunk_id": "SL-0004#0",
+          "score": 0.6307804643148379
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0225",
+          "chunk_id": "TK-0225#0",
+          "score": 0.6301541629481464
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.8
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q049",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0102",
+          "chunk_id": "SL-0102#0",
+          "score": 0.7118482227470434
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0022",
+          "chunk_id": "SL-0022#0",
+          "score": 0.705583999107504
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0311",
+          "chunk_id": "TK-0311#0",
+          "score": 0.6961230887070816
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0008",
+          "chunk_id": "SL-0008#0",
+          "score": 0.6870160810358534
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0007",
+          "chunk_id": "TK-0007#0",
+          "score": 0.6225399595766863
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q050",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0023",
+          "chunk_id": "SL-0023#0",
+          "score": 0.6653242233121566
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0151",
+          "chunk_id": "TK-0151#0",
+          "score": 0.6453479613197334
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0313",
+          "chunk_id": "TK-0313#0",
+          "score": 0.5003566036078719
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0284",
+          "chunk_id": "TK-0284#0",
+          "score": 0.4934510782597028
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0088",
+          "chunk_id": "TK-0088#0",
+          "score": 0.48623148449035847
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6666666666666666
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q051",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0288",
+          "chunk_id": "SL-0288#0",
+          "score": 0.6645787773296798
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0300",
+          "chunk_id": "SL-0300#0",
+          "score": 0.6348973319648238
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0213",
+          "chunk_id": "TK-0213#0",
+          "score": 0.6305120012039243
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0352",
+          "chunk_id": "TK-0352#0",
+          "score": 0.6296734258825534
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0203",
+          "chunk_id": "TK-0203#0",
+          "score": 0.6226836040230438
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.75
+      },
+      "strict": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "qid": "Q052",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0025",
+          "chunk_id": "SL-0025#0",
+          "score": 0.7053635842077475
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0181",
+          "chunk_id": "SL-0181#0",
+          "score": 0.694656418034658
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0044",
+          "chunk_id": "SL-0044#0",
+          "score": 0.6927875714591076
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0281",
+          "chunk_id": "SL-0281#0",
+          "score": 0.6726182844645046
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0062",
+          "chunk_id": "TK-0062#0",
+          "score": 0.6443529378328147
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6666666666666666
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q053",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0026",
+          "chunk_id": "SL-0026#0",
+          "score": 0.6687364961814282
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0022",
+          "chunk_id": "TK-0022#0",
+          "score": 0.6315108625993774
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-015",
+          "chunk_id": "GD-015#0",
+          "score": 0.6236816050318663
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0113",
+          "chunk_id": "TK-0113#0",
+          "score": 0.6016271538848802
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0197",
+          "chunk_id": "TK-0197#0",
+          "score": 0.598874484942646
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q054",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0027",
+          "chunk_id": "SL-0027#0",
+          "score": 0.7047263317004302
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-003",
+          "chunk_id": "GD-003#0",
+          "score": 0.7025745793274688
+        },
+        {
+          "rank": 3,
+          "doc_id": "MN-017",
+          "chunk_id": "MN-017#0",
+          "score": 0.6259851481995992
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0233",
+          "chunk_id": "TK-0233#0",
+          "score": 0.6235165015243256
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0265",
+          "chunk_id": "TK-0265#0",
+          "score": 0.5924936542977962
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q055",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0070",
+          "chunk_id": "SL-0070#0",
+          "score": 0.6281796996114448
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-002",
+          "chunk_id": "GD-002#0",
+          "score": 0.6246483371886707
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0122",
+          "chunk_id": "SL-0122#0",
+          "score": 0.6163850823199567
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-005",
+          "chunk_id": "GD-005#1",
+          "score": 0.6064599046939143
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0271",
+          "chunk_id": "SL-0271#0",
+          "score": 0.592282612058249
+        }
+      ],
+      "wide": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      },
+      "strict": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "qid": "Q056",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0006",
+          "chunk_id": "SL-0006#0",
+          "score": 0.5453890096750365
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0076",
+          "chunk_id": "SL-0076#0",
+          "score": 0.52317890130241
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0028",
+          "chunk_id": "SL-0028#0",
+          "score": 0.5189942088808018
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0204",
+          "chunk_id": "TK-0204#0",
+          "score": 0.5105320588150536
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0425",
+          "chunk_id": "TK-0425#0",
+          "score": 0.507890549345395
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.8
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 3,
+        "mrr": 0.3333333333333333,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q057",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0029",
+          "chunk_id": "SL-0029#0",
+          "score": 0.6384249979739915
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0180",
+          "chunk_id": "TK-0180#0",
+          "score": 0.6378748541164575
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-012",
+          "chunk_id": "GD-012#1",
+          "score": 0.6155056816406
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0035",
+          "chunk_id": "SL-0035#0",
+          "score": 0.5770781476692818
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0144",
+          "chunk_id": "SL-0144#0",
+          "score": 0.573003742498321
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q058",
+      "qtype": "base",
+      "variant_style": null,
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0030",
+          "chunk_id": "SL-0030#0",
+          "score": 0.6521456464757097
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0203",
+          "chunk_id": "TK-0203#0",
+          "score": 0.6280297147348971
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0006",
+          "chunk_id": "TK-0006#0",
+          "score": 0.6179101206320036
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0007",
+          "chunk_id": "SL-0007#0",
+          "score": 0.5999313149792921
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0417",
+          "chunk_id": "TK-0417#0",
+          "score": 0.5901421935612672
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q059",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0180",
+          "chunk_id": "SL-0180#0",
+          "score": 0.6288190153094079
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0417",
+          "chunk_id": "TK-0417#0",
+          "score": 0.6182285559304029
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0024",
+          "chunk_id": "SL-0024#0",
+          "score": 0.6091319707391201
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0007",
+          "chunk_id": "SL-0007#0",
+          "score": 0.6040925458415631
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0318",
+          "chunk_id": "TK-0318#0",
+          "score": 0.6034404091979886
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 4,
+        "mrr": 0.25,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q060",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0015",
+          "chunk_id": "SL-0015#0",
+          "score": 0.5454357547909728
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0017",
+          "chunk_id": "SL-0017#0",
+          "score": 0.5298223892049782
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0161",
+          "chunk_id": "SL-0161#0",
+          "score": 0.505459537957791
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0196",
+          "chunk_id": "SL-0196#0",
+          "score": 0.5033345642172538
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0123",
+          "chunk_id": "SL-0123#0",
+          "score": 0.4976821132077254
+        }
+      ],
+      "wide": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      },
+      "strict": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "qid": "Q061",
+      "qtype": "variant",
+      "variant_style": "symptom",
+      "gold_type": "multihop",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0030",
+          "chunk_id": "SL-0030#0",
+          "score": 0.627502323227901
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0183",
+          "chunk_id": "SL-0183#0",
+          "score": 0.6140589241093813
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0007",
+          "chunk_id": "SL-0007#0",
+          "score": 0.5810847514157294
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0203",
+          "chunk_id": "TK-0203#0",
+          "score": 0.560297599215381
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0005",
+          "chunk_id": "SL-0005#0",
+          "score": 0.5599819253689049
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.75
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q062",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-015",
+          "chunk_id": "GD-015#0",
+          "score": 0.703664108454624
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0015",
+          "chunk_id": "TK-0015#0",
+          "score": 0.6790885322935905
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0197",
+          "chunk_id": "TK-0197#0",
+          "score": 0.6778948818513084
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0453",
+          "chunk_id": "TK-0453#0",
+          "score": 0.6495570201584333
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0026",
+          "chunk_id": "SL-0026#0",
+          "score": 0.6354684315923887
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q063",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "official_procedure",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-013",
+          "chunk_id": "GD-013#0",
+          "score": 0.6036102606384917
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0289",
+          "chunk_id": "SL-0289#0",
+          "score": 0.600184950277406
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0012",
+          "chunk_id": "SL-0012#0",
+          "score": 0.5880917758377471
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0240",
+          "chunk_id": "SL-0240#0",
+          "score": 0.5483990635064789
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0275",
+          "chunk_id": "TK-0275#0",
+          "score": 0.5471766637441315
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q064",
+      "qtype": "variant",
+      "variant_style": "symptom",
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0190",
+          "chunk_id": "SL-0190#0",
+          "score": 0.5450893201752408
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0003",
+          "chunk_id": "SL-0003#0",
+          "score": 0.5342556678156749
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0047",
+          "chunk_id": "SL-0047#0",
+          "score": 0.5295136549714282
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0200",
+          "chunk_id": "SL-0200#0",
+          "score": 0.5281835933911738
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0141",
+          "chunk_id": "SL-0141#0",
+          "score": 0.5270988256544431
+        }
+      ],
+      "wide": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      },
+      "strict": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "qid": "Q065",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0285",
+          "chunk_id": "TK-0285#0",
+          "score": 0.6469894847869838
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0145",
+          "chunk_id": "SL-0145#0",
+          "score": 0.5895273681427357
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-030",
+          "chunk_id": "GD-030#0",
+          "score": 0.5777388182072734
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0082",
+          "chunk_id": "SL-0082#0",
+          "score": 0.5232064988515924
+        },
+        {
+          "rank": 5,
+          "doc_id": "MN-011",
+          "chunk_id": "MN-011#0",
+          "score": 0.5210786172368715
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 3,
+        "mrr": 0.3333333333333333,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q066",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0030",
+          "chunk_id": "SL-0030#0",
+          "score": 0.625732450363963
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0007",
+          "chunk_id": "SL-0007#0",
+          "score": 0.6130764516245274
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0288",
+          "chunk_id": "SL-0288#0",
+          "score": 0.6070741410494619
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0006",
+          "chunk_id": "TK-0006#0",
+          "score": 0.6015449671104302
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0203",
+          "chunk_id": "TK-0203#0",
+          "score": 0.5923782201527859
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 3,
+        "mrr": 0.3333333333333333,
+        "coverage": 0.25
+      },
+      "strict": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "qid": "Q067",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0018",
+          "chunk_id": "SL-0018#0",
+          "score": 0.6799882992053915
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0181",
+          "chunk_id": "SL-0181#0",
+          "score": 0.6173260532805557
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0016",
+          "chunk_id": "TK-0016#0",
+          "score": 0.6037768846518703
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0017",
+          "chunk_id": "SL-0017#0",
+          "score": 0.5835147681545335
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0020",
+          "chunk_id": "SL-0020#0",
+          "score": 0.5624417846141403
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q068",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0017",
+          "chunk_id": "SL-0017#0",
+          "score": 0.6208019466994064
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0443",
+          "chunk_id": "TK-0443#0",
+          "score": 0.5734594598737853
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-011",
+          "chunk_id": "GD-011#1",
+          "score": 0.5627726292208608
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0242",
+          "chunk_id": "TK-0242#0",
+          "score": 0.523532021275787
+        },
+        {
+          "rank": 5,
+          "doc_id": "GD-011",
+          "chunk_id": "GD-011#0",
+          "score": 0.5140943683029782
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q069",
+      "qtype": "variant",
+      "variant_style": "symptom",
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0179",
+          "chunk_id": "SL-0179#0",
+          "score": 0.6515026235239287
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0005",
+          "chunk_id": "SL-0005#0",
+          "score": 0.6198408101352358
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0338",
+          "chunk_id": "TK-0338#0",
+          "score": 0.609564455563763
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0423",
+          "chunk_id": "TK-0423#0",
+          "score": 0.607491252283089
+        },
+        {
+          "rank": 5,
+          "doc_id": "GD-021",
+          "chunk_id": "GD-021#0",
+          "score": 0.5694643482006971
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.8
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q070",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy_revision",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-027",
+          "chunk_id": "GD-027#0",
+          "score": 0.6562055658143486
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0274",
+          "chunk_id": "SL-0274#0",
+          "score": 0.6508881388889121
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0332",
+          "chunk_id": "TK-0332#0",
+          "score": 0.6484421174462673
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0292",
+          "chunk_id": "SL-0292#0",
+          "score": 0.6461701072835342
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0266",
+          "chunk_id": "TK-0266#0",
+          "score": 0.6438108908495929
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6666666666666666
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q071",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0023",
+          "chunk_id": "SL-0023#0",
+          "score": 0.6835945456703524
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0151",
+          "chunk_id": "TK-0151#0",
+          "score": 0.6082824824101964
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0313",
+          "chunk_id": "TK-0313#0",
+          "score": 0.46752407734522494
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0088",
+          "chunk_id": "TK-0088#0",
+          "score": 0.4671875066898723
+        },
+        {
+          "rank": 5,
+          "doc_id": "MN-015",
+          "chunk_id": "MN-015#0",
+          "score": 0.46024117065126513
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q072",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0020",
+          "chunk_id": "SL-0020#0",
+          "score": 0.6317776783087977
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0017",
+          "chunk_id": "SL-0017#0",
+          "score": 0.5824660424170393
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-011",
+          "chunk_id": "GD-011#0",
+          "score": 0.5399925983707404
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-011",
+          "chunk_id": "GD-011#1",
+          "score": 0.5365769063483165
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0443",
+          "chunk_id": "TK-0443#0",
+          "score": 0.5199221840251886
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.3333333333333333
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q073",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-004",
+          "chunk_id": "GD-004#0",
+          "score": 0.5815978253953429
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0015",
+          "chunk_id": "SL-0015#0",
+          "score": 0.5795302156041487
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-004",
+          "chunk_id": "GD-004#1",
+          "score": 0.550408705508084
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-028",
+          "chunk_id": "GD-028#1",
+          "score": 0.5300197239581912
+        },
+        {
+          "rank": 5,
+          "doc_id": "GD-028",
+          "chunk_id": "GD-028#0",
+          "score": 0.5274684421783882
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q074",
+      "qtype": "variant",
+      "variant_style": "symptom",
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-007",
+          "chunk_id": "GD-007#0",
+          "score": 0.6586421407047139
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0014",
+          "chunk_id": "TK-0014#0",
+          "score": 0.6467921502882799
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-037",
+          "chunk_id": "GD-037#1",
+          "score": 0.6078087708363924
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0009",
+          "chunk_id": "SL-0009#0",
+          "score": 0.5990365574571103
+        },
+        {
+          "rank": 5,
+          "doc_id": "GD-037",
+          "chunk_id": "GD-037#2",
+          "score": 0.5380272300062129
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 4,
+        "mrr": 0.25,
+        "coverage": 0.3333333333333333
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 4,
+        "mrr": 0.25,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q075",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0356",
+          "chunk_id": "TK-0356#0",
+          "score": 0.6475018915939058
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0186",
+          "chunk_id": "SL-0186#0",
+          "score": 0.6028722148708
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0058",
+          "chunk_id": "SL-0058#0",
+          "score": 0.5898656796429965
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0131",
+          "chunk_id": "SL-0131#0",
+          "score": 0.5892588591270903
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0285",
+          "chunk_id": "SL-0285#0",
+          "score": 0.5879918654597316
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.3333333333333333
+      },
+      "strict": {
+        "hit": 0,
+        "first_rank": null,
+        "mrr": 0.0,
+        "coverage": 0.0
+      }
+    },
+    {
+      "qid": "Q076",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0006",
+          "chunk_id": "SL-0006#0",
+          "score": 0.6459534243569124
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0028",
+          "chunk_id": "SL-0028#0",
+          "score": 0.6023411663004632
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0005",
+          "chunk_id": "TK-0005#0",
+          "score": 0.5927296526722763
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0425",
+          "chunk_id": "TK-0425#0",
+          "score": 0.5866709815203568
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0204",
+          "chunk_id": "TK-0204#0",
+          "score": 0.5817172410323902
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.6
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q077",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-002",
+          "chunk_id": "GD-002#0",
+          "score": 0.666267032645778
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0002",
+          "chunk_id": "TK-0002#0",
+          "score": 0.6245571693160387
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0040",
+          "chunk_id": "TK-0040#0",
+          "score": 0.6019906114518145
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0356",
+          "chunk_id": "TK-0356#0",
+          "score": 0.5947448020864476
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0070",
+          "chunk_id": "SL-0070#0",
+          "score": 0.5923950109077812
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q078",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0063",
+          "chunk_id": "SL-0063#0",
+          "score": 0.5992520078943696
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-009",
+          "chunk_id": "GD-009#1",
+          "score": 0.5898448560833419
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-009",
+          "chunk_id": "GD-009#0",
+          "score": 0.5831417821495206
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0200",
+          "chunk_id": "TK-0200#0",
+          "score": 0.5575240523901822
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0282",
+          "chunk_id": "SL-0282#0",
+          "score": 0.5479046628498636
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.8
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q079",
+      "qtype": "variant",
+      "variant_style": "symptom",
+      "gold_type": "tacit_fix",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0008",
+          "chunk_id": "SL-0008#0",
+          "score": 0.6207342375268808
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0022",
+          "chunk_id": "SL-0022#0",
+          "score": 0.618757504537795
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0311",
+          "chunk_id": "TK-0311#0",
+          "score": 0.6076048739581328
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0102",
+          "chunk_id": "SL-0102#0",
+          "score": 0.6007775025215808
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0007",
+          "chunk_id": "TK-0007#0",
+          "score": 0.5712052366066288
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q080",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0285",
+          "chunk_id": "TK-0285#0",
+          "score": 0.5693653577406309
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-029",
+          "chunk_id": "GD-029#0",
+          "score": 0.5222613386899133
+        },
+        {
+          "rank": 3,
+          "doc_id": "MN-010",
+          "chunk_id": "MN-010#0",
+          "score": 0.5178562175337874
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0082",
+          "chunk_id": "SL-0082#0",
+          "score": 0.5178230381394876
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0145",
+          "chunk_id": "SL-0145#0",
+          "score": 0.5075123416523698
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q081",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0102",
+          "chunk_id": "SL-0102#0",
+          "score": 0.6653118424943678
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0022",
+          "chunk_id": "SL-0022#0",
+          "score": 0.6376098342351909
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0311",
+          "chunk_id": "TK-0311#0",
+          "score": 0.5994164287344632
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0008",
+          "chunk_id": "SL-0008#0",
+          "score": 0.5928726229015617
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0007",
+          "chunk_id": "TK-0007#0",
+          "score": 0.5276872373339629
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q082",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-016",
+          "chunk_id": "GD-016#0",
+          "score": 0.5965945214664949
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0058",
+          "chunk_id": "SL-0058#0",
+          "score": 0.596555068570249
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0285",
+          "chunk_id": "SL-0285#0",
+          "score": 0.5738719204662154
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0215",
+          "chunk_id": "SL-0215#0",
+          "score": 0.5679969205787689
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0131",
+          "chunk_id": "SL-0131#0",
+          "score": 0.5579916608122335
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q083",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "official_procedure",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0002",
+          "chunk_id": "SL-0002#0",
+          "score": 0.6724195656500127
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0224",
+          "chunk_id": "SL-0224#0",
+          "score": 0.6505051845051372
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0051",
+          "chunk_id": "SL-0051#0",
+          "score": 0.6467003005958409
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-001",
+          "chunk_id": "GD-001#0",
+          "score": 0.6464809006531366
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0211",
+          "chunk_id": "SL-0211#0",
+          "score": 0.6432868579184859
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q084",
+      "qtype": "variant",
+      "variant_style": "symptom",
+      "gold_type": "tacit_fix",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0012",
+          "chunk_id": "SL-0012#0",
+          "score": 0.6544887679822906
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0289",
+          "chunk_id": "SL-0289#0",
+          "score": 0.6343902858377568
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0275",
+          "chunk_id": "TK-0275#0",
+          "score": 0.6311669491718703
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0240",
+          "chunk_id": "SL-0240#0",
+          "score": 0.6310800633653895
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0142",
+          "chunk_id": "TK-0142#0",
+          "score": 0.6228576792245928
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.4
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q085",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy_revision",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "TK-0079",
+          "chunk_id": "TK-0079#0",
+          "score": 0.5489206150049507
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0011",
+          "chunk_id": "SL-0011#0",
+          "score": 0.5323483058963583
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0072",
+          "chunk_id": "TK-0072#0",
+          "score": 0.5277793830602594
+        },
+        {
+          "rank": 4,
+          "doc_id": "GD-025",
+          "chunk_id": "GD-025#0",
+          "score": 0.5272569533559384
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0082",
+          "chunk_id": "SL-0082#0",
+          "score": 0.5239973057346954
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 4,
+        "mrr": 0.25,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q086",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "multihop",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0025",
+          "chunk_id": "SL-0025#0",
+          "score": 0.6722348081257827
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0044",
+          "chunk_id": "SL-0044#0",
+          "score": 0.618358532151226
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0181",
+          "chunk_id": "SL-0181#0",
+          "score": 0.5767129106207631
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0281",
+          "chunk_id": "SL-0281#0",
+          "score": 0.5697429504743065
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0232",
+          "chunk_id": "SL-0232#0",
+          "score": 0.5666536653771513
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6666666666666666
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q087",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "policy",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-023",
+          "chunk_id": "GD-023#0",
+          "score": 0.6178264981662757
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-021",
+          "chunk_id": "GD-021#0",
+          "score": 0.6030388809151398
+        },
+        {
+          "rank": 3,
+          "doc_id": "MN-005",
+          "chunk_id": "MN-005#0",
+          "score": 0.5718836640035213
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0205",
+          "chunk_id": "SL-0205#0",
+          "score": 0.5590973192887221
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0021",
+          "chunk_id": "TK-0021#0",
+          "score": 0.5567590475574783
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 2,
+        "mrr": 0.5,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q088",
+      "qtype": "variant",
+      "variant_style": "colloquial",
+      "gold_type": "official_procedure",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-010",
+          "chunk_id": "GD-010#0",
+          "score": 0.706072872379421
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0175",
+          "chunk_id": "TK-0175#0",
+          "score": 0.6331061578034672
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0159",
+          "chunk_id": "SL-0159#0",
+          "score": 0.6206993644803256
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0248",
+          "chunk_id": "SL-0248#0",
+          "score": 0.6000838815177983
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0063",
+          "chunk_id": "TK-0063#0",
+          "score": 0.5850397891923834
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      }
+    },
+    {
+      "qid": "Q089",
+      "qtype": "variant",
+      "variant_style": "symptom",
+      "gold_type": "tacit_fix",
+      "core30": true,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0004",
+          "chunk_id": "SL-0004#0",
+          "score": 0.6396671263166802
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0228",
+          "chunk_id": "SL-0228#0",
+          "score": 0.6168176203799868
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0126",
+          "chunk_id": "SL-0126#0",
+          "score": 0.6115789345024361
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0074",
+          "chunk_id": "SL-0074#0",
+          "score": 0.6077213095831757
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0385",
+          "chunk_id": "TK-0385#0",
+          "score": 0.6062259989800011
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.6
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q090",
+      "qtype": "variant",
+      "variant_style": "alias",
+      "gold_type": "multihop",
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0003",
+          "chunk_id": "SL-0003#0",
+          "score": 0.6393816480985272
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0047",
+          "chunk_id": "SL-0047#0",
+          "score": 0.6302671806470705
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0457",
+          "chunk_id": "TK-0457#0",
+          "score": 0.6296298954010439
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0055",
+          "chunk_id": "TK-0055#0",
+          "score": 0.6151459808717923
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0110",
+          "chunk_id": "SL-0110#0",
+          "score": 0.6113087125660174
+        }
+      ],
+      "wide": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 1.0
+      },
+      "strict": {
+        "hit": 1,
+        "first_rank": 1,
+        "mrr": 1.0,
+        "coverage": 0.5
+      }
+    },
+    {
+      "qid": "Q091",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-007",
+          "chunk_id": "GD-007#0",
+          "score": 0.4021778733861421
+        },
+        {
+          "rank": 2,
+          "doc_id": "GD-019",
+          "chunk_id": "GD-019#0",
+          "score": 0.38477730174856484
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0031",
+          "chunk_id": "SL-0031#0",
+          "score": 0.3783683847661592
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0044",
+          "chunk_id": "SL-0044#0",
+          "score": 0.3621477249442727
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0032",
+          "chunk_id": "SL-0032#0",
+          "score": 0.35339655806205483
+        }
+      ],
+      "wide": null,
+      "strict": null
+    },
+    {
+      "qid": "Q092",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0297",
+          "chunk_id": "SL-0297#0",
+          "score": 0.3819251881366651
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0346",
+          "chunk_id": "TK-0346#0",
+          "score": 0.372715173286178
+        },
+        {
+          "rank": 3,
+          "doc_id": "TK-0046",
+          "chunk_id": "TK-0046#0",
+          "score": 0.3582383890984365
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0489",
+          "chunk_id": "TK-0489#0",
+          "score": 0.3473355726509203
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0264",
+          "chunk_id": "TK-0264#0",
+          "score": 0.34029364071201407
+        }
+      ],
+      "wide": null,
+      "strict": null
+    },
+    {
+      "qid": "Q093",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0297",
+          "chunk_id": "SL-0297#0",
+          "score": 0.4107413906632247
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0346",
+          "chunk_id": "TK-0346#0",
+          "score": 0.37252320636738745
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0234",
+          "chunk_id": "SL-0234#0",
+          "score": 0.3546428416846559
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0261",
+          "chunk_id": "TK-0261#0",
+          "score": 0.33881124159839826
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0193",
+          "chunk_id": "TK-0193#0",
+          "score": 0.33374036243769
+        }
+      ],
+      "wide": null,
+      "strict": null
+    },
+    {
+      "qid": "Q094",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0291",
+          "chunk_id": "SL-0291#0",
+          "score": 0.3573903959755671
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0044",
+          "chunk_id": "SL-0044#0",
+          "score": 0.349397103547745
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0105",
+          "chunk_id": "SL-0105#0",
+          "score": 0.3419172766329589
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0167",
+          "chunk_id": "SL-0167#0",
+          "score": 0.34183428458599585
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0278",
+          "chunk_id": "SL-0278#0",
+          "score": 0.3412921511336465
+        }
+      ],
+      "wide": null,
+      "strict": null
+    },
+    {
+      "qid": "Q095",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-040",
+          "chunk_id": "GD-040#1",
+          "score": 0.3897980603651512
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0244",
+          "chunk_id": "SL-0244#0",
+          "score": 0.3574434679457168
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0068",
+          "chunk_id": "SL-0068#0",
+          "score": 0.34664354455922397
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0479",
+          "chunk_id": "TK-0479#0",
+          "score": 0.34513980264126487
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0467",
+          "chunk_id": "TK-0467#0",
+          "score": 0.3437808939712117
+        }
+      ],
+      "wide": null,
+      "strict": null
+    },
+    {
+      "qid": "Q096",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0190",
+          "chunk_id": "SL-0190#0",
+          "score": 0.3816895080276297
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0252",
+          "chunk_id": "TK-0252#0",
+          "score": 0.37271750667423786
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0151",
+          "chunk_id": "SL-0151#0",
+          "score": 0.37204665296489214
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0109",
+          "chunk_id": "SL-0109#0",
+          "score": 0.36996206610013704
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0040",
+          "chunk_id": "SL-0040#0",
+          "score": 0.3620056113196559
+        }
+      ],
+      "wide": null,
+      "strict": null
+    },
+    {
+      "qid": "Q097",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0085",
+          "chunk_id": "SL-0085#0",
+          "score": 0.4032549469452248
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0091",
+          "chunk_id": "SL-0091#0",
+          "score": 0.4025618695398898
+        },
+        {
+          "rank": 3,
+          "doc_id": "GD-034",
+          "chunk_id": "GD-034#2",
+          "score": 0.402292283276793
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0462",
+          "chunk_id": "TK-0462#0",
+          "score": 0.40039788402168897
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0180",
+          "chunk_id": "TK-0180#0",
+          "score": 0.3987510856236429
+        }
+      ],
+      "wide": null,
+      "strict": null
+    },
+    {
+      "qid": "Q098",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0190",
+          "chunk_id": "SL-0190#0",
+          "score": 0.3312717819983282
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0252",
+          "chunk_id": "TK-0252#0",
+          "score": 0.3293519119827053
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0040",
+          "chunk_id": "SL-0040#0",
+          "score": 0.3214658278369955
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0472",
+          "chunk_id": "TK-0472#0",
+          "score": 0.31131225124260997
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0150",
+          "chunk_id": "SL-0150#0",
+          "score": 0.3097005442154812
+        }
+      ],
+      "wide": null,
+      "strict": null
+    },
+    {
+      "qid": "Q099",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "GD-037",
+          "chunk_id": "GD-037#1",
+          "score": 0.41422517113618595
+        },
+        {
+          "rank": 2,
+          "doc_id": "TK-0264",
+          "chunk_id": "TK-0264#0",
+          "score": 0.40190887009042453
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0022",
+          "chunk_id": "SL-0022#0",
+          "score": 0.4002862233400697
+        },
+        {
+          "rank": 4,
+          "doc_id": "TK-0392",
+          "chunk_id": "TK-0392#0",
+          "score": 0.3997305732809413
+        },
+        {
+          "rank": 5,
+          "doc_id": "TK-0336",
+          "chunk_id": "TK-0336#0",
+          "score": 0.39606595470458283
+        }
+      ],
+      "wide": null,
+      "strict": null
+    },
+    {
+      "qid": "Q100",
+      "qtype": "no_answer",
+      "variant_style": null,
+      "gold_type": null,
+      "core30": false,
+      "hits": [
+        {
+          "rank": 1,
+          "doc_id": "SL-0077",
+          "chunk_id": "SL-0077#0",
+          "score": 0.49733182035721923
+        },
+        {
+          "rank": 2,
+          "doc_id": "SL-0250",
+          "chunk_id": "SL-0250#0",
+          "score": 0.47280668721758334
+        },
+        {
+          "rank": 3,
+          "doc_id": "SL-0273",
+          "chunk_id": "SL-0273#0",
+          "score": 0.46833214982460536
+        },
+        {
+          "rank": 4,
+          "doc_id": "SL-0194",
+          "chunk_id": "SL-0194#0",
+          "score": 0.46760472901267647
+        },
+        {
+          "rank": 5,
+          "doc_id": "SL-0279",
+          "chunk_id": "SL-0279#0",
+          "score": 0.4584172665592696
+        }
+      ],
+      "wide": null,
+      "strict": null
+    }
+  ],
+  "latency": {
+    "n": 100,
+    "p50_ms": 53.074,
+    "p95_ms": 61.166,
+    "max_ms": 90.14
+  }
+}

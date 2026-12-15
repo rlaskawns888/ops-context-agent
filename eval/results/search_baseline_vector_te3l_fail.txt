@@ -1,0 +1,5 @@
+# search_baseline_vector_te3l: 넓은 기준 hit@5=0 4건
+Q021
+Q055
+Q060
+Q064
