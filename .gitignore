@@ -17,6 +17,9 @@ dist/
 data/generated/
 data/ingest_out/
 
+# 검색 평가 질문 임베딩 캐시 (eval/search/retriever.py)
+.cache/
+
 # 로컬 CA 인증서 (환경별로 다름, 커밋 금지)
 certs/
 
