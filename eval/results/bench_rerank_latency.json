@@ -1,0 +1,158 @@
+{
+  "config": {
+    "dataset": "eval/datasets/search_v1.jsonl",
+    "dataset_sha256": "cbc2168f4a84f6036d1eac2282e45d35eb95f3fd14db09269b900b3135e22aa8",
+    "questions": "core30",
+    "n_questions": 30,
+    "warmup": "N마다 첫 질문 1회, 통계에서 제외",
+    "score_cache": false,
+    "k": 5,
+    "percentile": "nearest-rank",
+    "run_at": "2026-12-23T02:26:23+00:00",
+    "candidates": [
+      10,
+      20,
+      40
+    ],
+    "reranker": {
+      "model": "BAAI/bge-reranker-v2-m3",
+      "device": "cpu",
+      "max_length": 1024,
+      "batch_size": 16,
+      "score_cache": false,
+      "score_cache_key": "sha256(model + '\\n' + question + '\\n' + chunk_hash)",
+      "truncated_pairs": 0,
+      "model_calls_this_run": 2170,
+      "cache_hits_this_run": 0
+    },
+    "hybrid": {
+      "fusion": "rrf",
+      "rrf_k": 60,
+      "top_n": 40,
+      "weights": {
+        "vector": 1.0,
+        "bm25": 1.0
+      },
+      "score": "sum(w_i / (rrf_k + rank_i)), 목록에 없으면 0",
+      "tie_break": "chunk_id asc",
+      "execution": "sequential",
+      "retrievers": {
+        "vector_te3l": {
+          "embedding_model": "text-embedding-3-large",
+          "embedding_deployment": "text-embedding-3-large",
+          "dimensions": 3072,
+          "table": "knowledge.chunk_emb_te3l",
+          "vector_type": "halfvec",
+          "distance": "cosine",
+          "index": "hnsw (halfvec_cosine_ops, m·ef_construction 기본값)",
+          "hnsw_ef_search": 40,
+          "score": "1 - cosine_distance",
+          "query_cache_key": "sha256(question + '\\n' + deployment)",
+          "embed_calls_this_run": 0
+        },
+        "bm25": {
+          "algorithm": "rank_bm25.BM25Okapi",
+          "k1": 1.5,
+          "b": 0.75,
+          "epsilon": 0.25,
+          "corpus": "knowledge.chunks.text (머리말 포함)",
+          "corpus_size": 888,
+          "drop_zero_score": true,
+          "tie_break": "chunk_id asc",
+          "tokenizer": {
+            "name": "kiwipiepy",
+            "version": "0.25.1",
+            "drop_tag_prefixes": [
+              "J",
+              "E"
+            ],
+            "drop_punct_tags": [
+              "SE",
+              "SF",
+              "SO",
+              "SP",
+              "SS",
+              "SSC",
+              "SSO",
+              "SW"
+            ],
+            "lowercase": true,
+            "error_code_handling": "none"
+          }
+        }
+      }
+    },
+    "machine": {
+      "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+      "logical_cores": 8,
+      "torch_threads": 4,
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.16",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "sentence_transformers": "6.3.0"
+    }
+  },
+  "latency": {
+    "n10": {
+      "hybrid_ms": {
+        "n": 30,
+        "p50_ms": 62.517,
+        "p95_ms": 81.524,
+        "max_ms": 82.349
+      },
+      "rerank_ms": {
+        "n": 30,
+        "p50_ms": 18755.292,
+        "p95_ms": 30646.418,
+        "max_ms": 30870.278
+      },
+      "total_ms": {
+        "n": 30,
+        "p50_ms": 18816.991,
+        "p95_ms": 30728.768,
+        "max_ms": 30928.941
+      }
+    },
+    "n20": {
+      "hybrid_ms": {
+        "n": 30,
+        "p50_ms": 78.193,
+        "p95_ms": 152.996,
+        "max_ms": 279.667
+      },
+      "rerank_ms": {
+        "n": 30,
+        "p50_ms": 41215.094,
+        "p95_ms": 113077.283,
+        "max_ms": 139171.202
+      },
+      "total_ms": {
+        "n": 30,
+        "p50_ms": 41311.968,
+        "p95_ms": 113161.457,
+        "max_ms": 139450.87
+      }
+    },
+    "n40": {
+      "hybrid_ms": {
+        "n": 30,
+        "p50_ms": 77.073,
+        "p95_ms": 122.739,
+        "max_ms": 150.805
+      },
+      "rerank_ms": {
+        "n": 30,
+        "p50_ms": 70189.266,
+        "p95_ms": 96441.788,
+        "max_ms": 99434.303
+      },
+      "total_ms": {
+        "n": 30,
+        "p50_ms": 70267.463,
+        "p95_ms": 96523.169,
+        "max_ms": 99504.879
+      }
+    }
+  }
+}

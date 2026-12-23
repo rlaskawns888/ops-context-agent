@@ -1,0 +1,2 @@
+# search_hybrid_rrf_rerank_n20: 넓은 기준 hit@5=0 1건
+Q027

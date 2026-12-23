@@ -1,0 +1,4 @@
+# search_hybrid_rrf_k60_n40: 넓은 기준 hit@5=0 3건
+Q021
+Q055
+Q064

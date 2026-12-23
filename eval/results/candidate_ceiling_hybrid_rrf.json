@@ -1,0 +1,1362 @@
+{
+  "config": {
+    "retriever": "hybrid_rrf",
+    "retriever_config": {
+      "fusion": "rrf",
+      "rrf_k": 60,
+      "top_n": 40,
+      "weights": {
+        "vector": 1.0,
+        "bm25": 1.0
+      },
+      "score": "sum(w_i / (rrf_k + rank_i)), 목록에 없으면 0",
+      "tie_break": "chunk_id asc",
+      "execution": "sequential",
+      "retrievers": {
+        "vector_te3l": {
+          "embedding_model": "text-embedding-3-large",
+          "embedding_deployment": "text-embedding-3-large",
+          "dimensions": 3072,
+          "table": "knowledge.chunk_emb_te3l",
+          "vector_type": "halfvec",
+          "distance": "cosine",
+          "index": "hnsw (halfvec_cosine_ops, m·ef_construction 기본값)",
+          "hnsw_ef_search": 40,
+          "score": "1 - cosine_distance",
+          "query_cache_key": "sha256(question + '\\n' + deployment)",
+          "embed_calls_this_run": 0
+        },
+        "bm25": {
+          "algorithm": "rank_bm25.BM25Okapi",
+          "k1": 1.5,
+          "b": 0.75,
+          "epsilon": 0.25,
+          "corpus": "knowledge.chunks.text (머리말 포함)",
+          "corpus_size": 888,
+          "drop_zero_score": true,
+          "tie_break": "chunk_id asc",
+          "tokenizer": {
+            "name": "kiwipiepy",
+            "version": "0.25.1",
+            "drop_tag_prefixes": [
+              "J",
+              "E"
+            ],
+            "drop_punct_tags": [
+              "SE",
+              "SF",
+              "SO",
+              "SP",
+              "SS",
+              "SSC",
+              "SSO",
+              "SW"
+            ],
+            "lowercase": true,
+            "error_code_handling": "none"
+          }
+        }
+      }
+    },
+    "dataset": "eval/datasets/search_v1.jsonl",
+    "dataset_sha256": "cbc2168f4a84f6036d1eac2282e45d35eb95f3fd14db09269b900b3135e22aa8",
+    "run_at": "2026-12-21T08:07:57+00:00",
+    "ns": [
+      5,
+      10,
+      20,
+      30,
+      40
+    ],
+    "retrieve_k": 80,
+    "reference": "eval/results/search_hybrid_rrf_k60_n40.json"
+  },
+  "summary": {
+    "n_scored": 90,
+    "wide": {
+      "all": {
+        "n": 90,
+        "count@5": 87,
+        "ceiling@5": 0.9667,
+        "count@10": 90,
+        "ceiling@10": 1.0,
+        "count@20": 90,
+        "ceiling@20": 1.0,
+        "count@30": 90,
+        "ceiling@30": 1.0,
+        "count@40": 90,
+        "ceiling@40": 1.0
+      },
+      "qtype": {
+        "base": {
+          "n": 58,
+          "count@5": 56,
+          "ceiling@5": 0.9655,
+          "count@10": 58,
+          "ceiling@10": 1.0,
+          "count@20": 58,
+          "ceiling@20": 1.0,
+          "count@30": 58,
+          "ceiling@30": 1.0,
+          "count@40": 58,
+          "ceiling@40": 1.0
+        },
+        "variant": {
+          "n": 32,
+          "count@5": 31,
+          "ceiling@5": 0.9688,
+          "count@10": 32,
+          "ceiling@10": 1.0,
+          "count@20": 32,
+          "ceiling@20": 1.0,
+          "count@30": 32,
+          "ceiling@30": 1.0,
+          "count@40": 32,
+          "ceiling@40": 1.0
+        }
+      },
+      "gold_type": {
+        "multihop": {
+          "n": 19,
+          "count@5": 18,
+          "ceiling@5": 0.9474,
+          "count@10": 19,
+          "ceiling@10": 1.0,
+          "count@20": 19,
+          "ceiling@20": 1.0,
+          "count@30": 19,
+          "ceiling@30": 1.0,
+          "count@40": 19,
+          "ceiling@40": 1.0
+        },
+        "official_procedure": {
+          "n": 18,
+          "count@5": 17,
+          "ceiling@5": 0.9444,
+          "count@10": 18,
+          "ceiling@10": 1.0,
+          "count@20": 18,
+          "ceiling@20": 1.0,
+          "count@30": 18,
+          "ceiling@30": 1.0,
+          "count@40": 18,
+          "ceiling@40": 1.0
+        },
+        "policy": {
+          "n": 17,
+          "count@5": 17,
+          "ceiling@5": 1.0,
+          "count@10": 17,
+          "ceiling@10": 1.0,
+          "count@20": 17,
+          "ceiling@20": 1.0,
+          "count@30": 17,
+          "ceiling@30": 1.0,
+          "count@40": 17,
+          "ceiling@40": 1.0
+        },
+        "policy_revision": {
+          "n": 17,
+          "count@5": 17,
+          "ceiling@5": 1.0,
+          "count@10": 17,
+          "ceiling@10": 1.0,
+          "count@20": 17,
+          "ceiling@20": 1.0,
+          "count@30": 17,
+          "ceiling@30": 1.0,
+          "count@40": 17,
+          "ceiling@40": 1.0
+        },
+        "tacit_fix": {
+          "n": 19,
+          "count@5": 18,
+          "ceiling@5": 0.9474,
+          "count@10": 19,
+          "ceiling@10": 1.0,
+          "count@20": 19,
+          "ceiling@20": 1.0,
+          "count@30": 19,
+          "ceiling@30": 1.0,
+          "count@40": 19,
+          "ceiling@40": 1.0
+        }
+      }
+    },
+    "strict": {
+      "all": {
+        "n": 90,
+        "count@5": 86,
+        "ceiling@5": 0.9556,
+        "count@10": 88,
+        "ceiling@10": 0.9778,
+        "count@20": 88,
+        "ceiling@20": 0.9778,
+        "count@30": 89,
+        "ceiling@30": 0.9889,
+        "count@40": 90,
+        "ceiling@40": 1.0
+      },
+      "qtype": {
+        "base": {
+          "n": 58,
+          "count@5": 55,
+          "ceiling@5": 0.9483,
+          "count@10": 57,
+          "ceiling@10": 0.9828,
+          "count@20": 57,
+          "ceiling@20": 0.9828,
+          "count@30": 57,
+          "ceiling@30": 0.9828,
+          "count@40": 58,
+          "ceiling@40": 1.0
+        },
+        "variant": {
+          "n": 32,
+          "count@5": 31,
+          "ceiling@5": 0.9688,
+          "count@10": 31,
+          "ceiling@10": 0.9688,
+          "count@20": 31,
+          "ceiling@20": 0.9688,
+          "count@30": 32,
+          "ceiling@30": 1.0,
+          "count@40": 32,
+          "ceiling@40": 1.0
+        }
+      },
+      "gold_type": {
+        "multihop": {
+          "n": 19,
+          "count@5": 18,
+          "ceiling@5": 0.9474,
+          "count@10": 19,
+          "ceiling@10": 1.0,
+          "count@20": 19,
+          "ceiling@20": 1.0,
+          "count@30": 19,
+          "ceiling@30": 1.0,
+          "count@40": 19,
+          "ceiling@40": 1.0
+        },
+        "official_procedure": {
+          "n": 18,
+          "count@5": 16,
+          "ceiling@5": 0.8889,
+          "count@10": 17,
+          "ceiling@10": 0.9444,
+          "count@20": 17,
+          "ceiling@20": 0.9444,
+          "count@30": 17,
+          "ceiling@30": 0.9444,
+          "count@40": 18,
+          "ceiling@40": 1.0
+        },
+        "policy": {
+          "n": 17,
+          "count@5": 17,
+          "ceiling@5": 1.0,
+          "count@10": 17,
+          "ceiling@10": 1.0,
+          "count@20": 17,
+          "ceiling@20": 1.0,
+          "count@30": 17,
+          "ceiling@30": 1.0,
+          "count@40": 17,
+          "ceiling@40": 1.0
+        },
+        "policy_revision": {
+          "n": 17,
+          "count@5": 17,
+          "ceiling@5": 1.0,
+          "count@10": 17,
+          "ceiling@10": 1.0,
+          "count@20": 17,
+          "ceiling@20": 1.0,
+          "count@30": 17,
+          "ceiling@30": 1.0,
+          "count@40": 17,
+          "ceiling@40": 1.0
+        },
+        "tacit_fix": {
+          "n": 19,
+          "count@5": 18,
+          "ceiling@5": 0.9474,
+          "count@10": 18,
+          "ceiling@10": 0.9474,
+          "count@20": 18,
+          "ceiling@20": 0.9474,
+          "count@30": 19,
+          "ceiling@30": 1.0,
+          "count@40": 19,
+          "ceiling@40": 1.0
+        }
+      }
+    }
+  },
+  "per_question": [
+    {
+      "qid": "Q001",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0001",
+        "TK-0001"
+      ],
+      "first_strict_rank": 4,
+      "first_wide_rank": 1,
+      "fused_len": 55
+    },
+    {
+      "qid": "Q002",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-001",
+        "SL-0002"
+      ],
+      "first_strict_rank": 6,
+      "first_wide_rank": 1,
+      "fused_len": 45
+    },
+    {
+      "qid": "Q003",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-002",
+        "TK-0002"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 54
+    },
+    {
+      "qid": "Q004",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-003",
+        "MN-001"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 1,
+      "fused_len": 67
+    },
+    {
+      "qid": "Q005",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-001",
+        "SL-0003"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 59
+    },
+    {
+      "qid": "Q006",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0004",
+        "TK-0003"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 56
+    },
+    {
+      "qid": "Q007",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0005",
+        "TK-0004"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 57
+    },
+    {
+      "qid": "Q008",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0006",
+        "TK-0005"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 2,
+      "fused_len": 44
+    },
+    {
+      "qid": "Q009",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0007",
+        "TK-0006"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 51
+    },
+    {
+      "qid": "Q010",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0008",
+        "TK-0007"
+      ],
+      "first_strict_rank": 4,
+      "first_wide_rank": 2,
+      "fused_len": 58
+    },
+    {
+      "qid": "Q011",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0009",
+        "TK-0008"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 70
+    },
+    {
+      "qid": "Q012",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0010",
+        "TK-0009"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q013",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0011",
+        "TK-0010"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 64
+    },
+    {
+      "qid": "Q014",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0012",
+        "TK-0011"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 65
+    },
+    {
+      "qid": "Q015",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0013",
+        "TK-0012"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 60
+    },
+    {
+      "qid": "Q016",
+      "qtype": "base",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0014",
+        "TK-0013"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 75
+    },
+    {
+      "qid": "Q017",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-004",
+        "SL-0015"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 59
+    },
+    {
+      "qid": "Q018",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-005",
+        "MN-002"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 48
+    },
+    {
+      "qid": "Q019",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-006"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 51
+    },
+    {
+      "qid": "Q020",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-007",
+        "TK-0014"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 64
+    },
+    {
+      "qid": "Q021",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-008",
+        "SL-0016"
+      ],
+      "first_strict_rank": 32,
+      "first_wide_rank": 6,
+      "fused_len": 58
+    },
+    {
+      "qid": "Q022",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-009"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 1,
+      "fused_len": 57
+    },
+    {
+      "qid": "Q023",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-010"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 50
+    },
+    {
+      "qid": "Q024",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-011",
+        "SL-0017"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q025",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-012"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 53
+    },
+    {
+      "qid": "Q026",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-013"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 66
+    },
+    {
+      "qid": "Q027",
+      "qtype": "base",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-014"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 60
+    },
+    {
+      "qid": "Q028",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-015",
+        "TK-0015"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q029",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "MN-003"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 1,
+      "fused_len": 51
+    },
+    {
+      "qid": "Q030",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "SL-0018",
+        "TK-0016"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q031",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-016"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 48
+    },
+    {
+      "qid": "Q032",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-017",
+        "TK-0017"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 61
+    },
+    {
+      "qid": "Q033",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "SL-0019",
+        "TK-0018"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 60
+    },
+    {
+      "qid": "Q034",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-019"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 60
+    },
+    {
+      "qid": "Q035",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-020",
+        "TK-0019"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 51
+    },
+    {
+      "qid": "Q036",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "SL-0020",
+        "TK-0020"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q037",
+      "qtype": "base",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-021",
+        "TK-0021"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 53
+    },
+    {
+      "qid": "Q038",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-022",
+        "MN-002"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 2,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q039",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-023",
+        "MN-005"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 2,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q040",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-024",
+        "MN-006"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 51
+    },
+    {
+      "qid": "Q041",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-025",
+        "MN-007"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 1,
+      "fused_len": 60
+    },
+    {
+      "qid": "Q042",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-026",
+        "MN-008"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 53
+    },
+    {
+      "qid": "Q043",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-027",
+        "MN-009"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 62
+    },
+    {
+      "qid": "Q044",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-029",
+        "MN-010"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 56
+    },
+    {
+      "qid": "Q045",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-030",
+        "MN-011"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 55
+    },
+    {
+      "qid": "Q046",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-031",
+        "MN-012"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 63
+    },
+    {
+      "qid": "Q047",
+      "qtype": "base",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-032",
+        "MN-013"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 56
+    },
+    {
+      "qid": "Q048",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-014",
+        "SL-0021"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 1,
+      "fused_len": 65
+    },
+    {
+      "qid": "Q049",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "SL-0022"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 1,
+      "fused_len": 62
+    },
+    {
+      "qid": "Q050",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-015",
+        "SL-0023"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 64
+    },
+    {
+      "qid": "Q051",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "SL-0024"
+      ],
+      "first_strict_rank": 5,
+      "first_wide_rank": 1,
+      "fused_len": 49
+    },
+    {
+      "qid": "Q052",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-016",
+        "SL-0025"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 50
+    },
+    {
+      "qid": "Q053",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "SL-0026",
+        "TK-0022"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 54
+    },
+    {
+      "qid": "Q054",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-017",
+        "SL-0027"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 68
+    },
+    {
+      "qid": "Q055",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-018",
+        "TK-0023"
+      ],
+      "first_strict_rank": 7,
+      "first_wide_rank": 7,
+      "fused_len": 49
+    },
+    {
+      "qid": "Q056",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-003",
+        "SL-0028"
+      ],
+      "first_strict_rank": 4,
+      "first_wide_rank": 1,
+      "fused_len": 49
+    },
+    {
+      "qid": "Q057",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-019",
+        "SL-0029"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 1,
+      "fused_len": 62
+    },
+    {
+      "qid": "Q058",
+      "qtype": "base",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-020",
+        "SL-0030"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 54
+    },
+    {
+      "qid": "Q059",
+      "qtype": "variant",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0007",
+        "TK-0006"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 1,
+      "fused_len": 50
+    },
+    {
+      "qid": "Q060",
+      "qtype": "variant",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-032",
+        "MN-013"
+      ],
+      "first_strict_rank": 4,
+      "first_wide_rank": 4,
+      "fused_len": 68
+    },
+    {
+      "qid": "Q061",
+      "qtype": "variant",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-020",
+        "SL-0030"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 51
+    },
+    {
+      "qid": "Q062",
+      "qtype": "variant",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-015",
+        "TK-0015"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q063",
+      "qtype": "variant",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-013"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 2,
+      "fused_len": 58
+    },
+    {
+      "qid": "Q064",
+      "qtype": "variant",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0001",
+        "TK-0001"
+      ],
+      "first_strict_rank": 30,
+      "first_wide_rank": 6,
+      "fused_len": 63
+    },
+    {
+      "qid": "Q065",
+      "qtype": "variant",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-030",
+        "MN-011"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 1,
+      "fused_len": 61
+    },
+    {
+      "qid": "Q066",
+      "qtype": "variant",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "SL-0024"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q067",
+      "qtype": "variant",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "SL-0018",
+        "TK-0016"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 62
+    },
+    {
+      "qid": "Q068",
+      "qtype": "variant",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-011",
+        "SL-0017"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 67
+    },
+    {
+      "qid": "Q069",
+      "qtype": "variant",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0005",
+        "TK-0004"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 1,
+      "fused_len": 56
+    },
+    {
+      "qid": "Q070",
+      "qtype": "variant",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-027",
+        "MN-009"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 58
+    },
+    {
+      "qid": "Q071",
+      "qtype": "variant",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-015",
+        "SL-0023"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 67
+    },
+    {
+      "qid": "Q072",
+      "qtype": "variant",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "SL-0020",
+        "TK-0020"
+      ],
+      "first_strict_rank": 4,
+      "first_wide_rank": 4,
+      "fused_len": 55
+    },
+    {
+      "qid": "Q073",
+      "qtype": "variant",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-004",
+        "SL-0015"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 56
+    },
+    {
+      "qid": "Q074",
+      "qtype": "variant",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0009",
+        "TK-0008"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 3,
+      "fused_len": 62
+    },
+    {
+      "qid": "Q075",
+      "qtype": "variant",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-024",
+        "MN-006"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q076",
+      "qtype": "variant",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-003",
+        "SL-0028"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q077",
+      "qtype": "variant",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-002",
+        "TK-0002"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 56
+    },
+    {
+      "qid": "Q078",
+      "qtype": "variant",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-009"
+      ],
+      "first_strict_rank": 3,
+      "first_wide_rank": 1,
+      "fused_len": 54
+    },
+    {
+      "qid": "Q079",
+      "qtype": "variant",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0008",
+        "TK-0007"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 67
+    },
+    {
+      "qid": "Q080",
+      "qtype": "variant",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-029",
+        "MN-010"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 2,
+      "fused_len": 55
+    },
+    {
+      "qid": "Q081",
+      "qtype": "variant",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "SL-0022"
+      ],
+      "first_strict_rank": 4,
+      "first_wide_rank": 1,
+      "fused_len": 67
+    },
+    {
+      "qid": "Q082",
+      "qtype": "variant",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-016"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 55
+    },
+    {
+      "qid": "Q083",
+      "qtype": "variant",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-001",
+        "SL-0002"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 52
+    },
+    {
+      "qid": "Q084",
+      "qtype": "variant",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0012",
+        "TK-0011"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 66
+    },
+    {
+      "qid": "Q085",
+      "qtype": "variant",
+      "gold_type": "policy_revision",
+      "answer_doc_ids_strict": [
+        "GD-025",
+        "MN-007"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 1,
+      "fused_len": 58
+    },
+    {
+      "qid": "Q086",
+      "qtype": "variant",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-016",
+        "SL-0025"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 58
+    },
+    {
+      "qid": "Q087",
+      "qtype": "variant",
+      "gold_type": "policy",
+      "answer_doc_ids_strict": [
+        "GD-021",
+        "TK-0021"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 54
+    },
+    {
+      "qid": "Q088",
+      "qtype": "variant",
+      "gold_type": "official_procedure",
+      "answer_doc_ids_strict": [
+        "GD-010"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 1,
+      "fused_len": 54
+    },
+    {
+      "qid": "Q089",
+      "qtype": "variant",
+      "gold_type": "tacit_fix",
+      "answer_doc_ids_strict": [
+        "SL-0004",
+        "TK-0003"
+      ],
+      "first_strict_rank": 2,
+      "first_wide_rank": 1,
+      "fused_len": 51
+    },
+    {
+      "qid": "Q090",
+      "qtype": "variant",
+      "gold_type": "multihop",
+      "answer_doc_ids_strict": [
+        "MN-001",
+        "SL-0003"
+      ],
+      "first_strict_rank": 1,
+      "first_wide_rank": 1,
+      "fused_len": 63
+    }
+  ]
+}
