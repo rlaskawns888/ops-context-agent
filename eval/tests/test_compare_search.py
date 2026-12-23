@@ -104,3 +104,19 @@ def test_main_writes_out(tmp_path, capsys):
 def test_main_requires_two_files(tmp_path):
     a, _ = make_pair(tmp_path)
     assert main([str(a)]) == 2
+
+
+def test_reads_existing_result_without_extra_next_to_one_with_extra(tmp_path):
+    old = Path("eval/results/search_baseline_vector_te3l.json")  # extra 도입 전 실제 결과 파일
+    data = json.loads(old.read_text(encoding="utf-8"))
+    assert all("extra" not in h for q in data["per_question"] for h in q["hits"])
+    for q in data["per_question"]:
+        for h in q["hits"]:
+            h["extra"] = {"vector_rank": h["rank"], "bm25_rank": None}
+    new = tmp_path / "search_with_extra.json"
+    new.write_text(json.dumps(data), encoding="utf-8")
+
+    out = render([old, new])
+    assert "hit@5 baseline_vector_te3l | hit@5 with_extra" in out
+    assert "경고" not in out
+    assert "- A만 (0): -" in out and "- B만 (0): -" in out

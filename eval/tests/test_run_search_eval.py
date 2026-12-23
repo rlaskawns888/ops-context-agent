@@ -338,8 +338,16 @@ def test_cli_unknown_retriever_or_qid(tmp_path: Path) -> None:
     assert not (tmp_path / "search_x.json").exists()
 
 
-def test_registry_has_baselines() -> None:
-    assert set(retriever_mod.RETRIEVERS) == {"vector_te3l", "bm25"}
+def test_registry_names() -> None:
+    assert set(retriever_mod.RETRIEVERS) == {
+        "vector_te3l",
+        "bm25",
+        "hybrid_rrf",
+        "hybrid_rrf_graph",
+        "hybrid_rrf_rerank_n10",
+        "hybrid_rrf_rerank_n20",
+        "hybrid_rrf_rerank_n40",
+    }
 
 
 class PreparingRetriever(OracleRetriever):
@@ -393,3 +401,74 @@ def test_cli_dry_run_does_not_search_or_write(tmp_path: Path, prep_log: list[str
     assert main(["--retriever", "prep", "--exp", "d", "--out-dir", str(tmp_path), "--dry-run"]) == 0
     assert prep_log == ["planned:100", "close"]
     assert not list(tmp_path.iterdir())
+
+
+# ---------- Hit.extra, hybrid_rrf 어댑터 ----------
+
+
+def test_extra_saved_only_when_present() -> None:
+    row = load_rows()[0]
+
+    class ExtraRetriever(EmptyRetriever):
+        def retrieve(self, question: str, k: int) -> list[Hit]:
+            return [
+                Hit("A#0", "A", 0.2, 1, extra={"vector_rank": 1, "bm25_rank": None}),
+                Hit("B#0", "B", 0.1, 2),
+            ]
+
+    saved = evaluate(ExtraRetriever(), [row])["per_question"][0]["hits"]
+    assert saved[0]["extra"] == {"vector_rank": 1, "bm25_rank": None}
+    assert set(saved[1]) == {"rank", "doc_id", "chunk_id", "score"}
+
+
+class FakeComponent:
+    """HybridRRFRetriever에 주입하는 구성 retriever (DB·API 없음)."""
+
+    def __init__(self, name: str, chunk_ids: list[str]) -> None:
+        from agent_api.search.types import SearchHit
+
+        self.name = name
+        self._searcher = self
+        self.hits = [SearchHit(c, c.split("#")[0], 1.0, i) for i, c in enumerate(chunk_ids, 1)]
+        self.prepared: list[str] = []
+        self.closed = False
+
+    def search(self, question: str, k: int) -> list[Any]:
+        return self.hits[:k]
+
+    def config(self) -> dict[str, Any]:
+        return {"of": self.name}
+
+    def planned_embed_calls(self, questions: list[str]) -> int:
+        return len(questions)
+
+    def prepare(self, questions: list[str]) -> int:
+        self.prepared = questions
+        return len(questions)
+
+    def close(self) -> None:
+        self.closed = True
+
+
+def test_hybrid_rrf_adapter() -> None:
+    assert retriever_mod.RETRIEVERS["hybrid_rrf"] is retriever_mod.HybridRRFRetriever
+    vector = FakeComponent("vector_te3l", ["A#0", "B#0"])
+    bm25 = FakeComponent("bm25", ["B#0", "C#0"])
+    r = retriever_mod.HybridRRFRetriever(vector=vector, bm25=bm25)  # type: ignore[arg-type]
+
+    hits = r.retrieve("q", 5)
+    validate_hits(hits, 5)
+    assert [(h.chunk_id, h.extra) for h in hits] == [
+        ("B#0", {"vector_rank": 2, "bm25_rank": 1}),
+        ("A#0", {"vector_rank": 1, "bm25_rank": None}),
+        ("C#0", {"vector_rank": None, "bm25_rank": 2}),
+    ]
+    cfg = r.config()
+    assert (cfg["rrf_k"], cfg["top_n"]) == (60, 40)
+    assert cfg["weights"] == {"vector": 1.0, "bm25": 1.0}
+    assert cfg["retrievers"] == {"vector_te3l": {"of": "vector_te3l"}, "bm25": {"of": "bm25"}}
+
+    assert r.planned_embed_calls(["q"]) == 1
+    r.prepare(["q"])
+    r.close()
+    assert vector.prepared == ["q"] and vector.closed

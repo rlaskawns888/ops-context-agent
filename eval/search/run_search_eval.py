@@ -158,11 +158,15 @@ def select_questions(
 def evaluate(retriever: Retriever, rows: list[dict[str, Any]], k: int = K) -> dict[str, Any]:
     per_question = []
     latencies_ms = []
+    breakdown: dict[str, list[float]] = {}
     for row in rows:
         t0 = time.perf_counter()
         hits = retriever.retrieve(row["question"], k)
         latencies_ms.append((time.perf_counter() - t0) * 1000)
         validate_hits(hits, k)
+        # 선택: 검색기가 단계별 시간(last_timing)·부가 정보(last_info)를 내면 문항별로 남긴다
+        timing = getattr(retriever, "last_timing", None)
+        info = getattr(retriever, "last_info", None)
 
         rec: dict[str, Any] = {
             "qid": row["qid"],
@@ -172,6 +176,7 @@ def evaluate(retriever: Retriever, rows: list[dict[str, Any]], k: int = K) -> di
             "core30": row["core30"],
             "hits": [
                 {"rank": h.rank, "doc_id": h.doc_id, "chunk_id": h.chunk_id, "score": h.score}
+                | ({"extra": h.extra} if h.extra is not None else {})
                 for h in hits
             ],
         }
@@ -179,13 +184,22 @@ def evaluate(retriever: Retriever, rows: list[dict[str, Any]], k: int = K) -> di
             rec[criterion] = (
                 None if row["qtype"] == "no_answer" else score_question(hits, row[field], k)
             )
+        if timing is not None:
+            rec["timing_ms"] = {name: round(v, 3) for name, v in timing.items()}
+            for name, v in timing.items():
+                breakdown.setdefault(name, []).append(v)
+        if info is not None:
+            rec["retrieval_info"] = dict(info)
         per_question.append(rec)
 
-    return {
+    result: dict[str, Any] = {
         "summary": summarize(per_question),
         "per_question": per_question,
         "latency": latency_stats(latencies_ms),
     }
+    if breakdown:
+        result["latency_breakdown"] = {name: latency_stats(v) for name, v in breakdown.items()}
+    return result
 
 
 def fail_qids(per_question: list[dict[str, Any]]) -> list[str]:
@@ -254,12 +268,22 @@ def _run(
         prepare(questions)
 
     result = evaluate(retriever, rows, K)
+    dataset_sha256 = sha256_file(args.dataset)
+    # 선택: 검색기별 결과 정합성 체크 (실패하면 ValueError → 결과 파일을 쓰지 않는다)
+    check = getattr(retriever, "check_result", None)
+    result_check = None
+    if check is not None:
+        try:
+            result_check = check(result["per_question"], dataset_sha256)
+        except (OSError, ValueError) as e:
+            print(f"오류: {e}", file=sys.stderr)
+            return 3
     output = {
         "config": {
             "retriever": retriever.name,
             "retriever_config": retriever.config(),
             "dataset": args.dataset.as_posix(),
-            "dataset_sha256": sha256_file(args.dataset),
+            "dataset_sha256": dataset_sha256,
             "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "k": K,
             "latency_includes_query_embedding": getattr(
@@ -270,6 +294,7 @@ def _run(
                 "core30": args.core30,
                 "n_questions": len(rows),
             },
+            **({"result_check": result_check} if result_check is not None else {}),
         },
         **result,
     }
@@ -290,6 +315,10 @@ def _run(
         )
     lat = result["latency"]
     print(f"  latency p50={lat['p50_ms']}ms p95={lat['p95_ms']}ms")
+    for name, b in result.get("latency_breakdown", {}).items():
+        print(f"    {name}: p50={b['p50_ms']}ms p95={b['p95_ms']}ms")
+    if result_check is not None:
+        print(f"  정합성 체크: {result_check.get('status')} (n={result_check.get('n_checked')})")
     print(f"  → {out_path}, {fail_path} (실패 {len(fails)}건)")
     return 0
 
