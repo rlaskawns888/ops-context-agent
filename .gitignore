@@ -17,7 +17,7 @@ dist/
 data/generated/
 data/ingest_out/
 
-# 검색 평가 질문 임베딩 캐시 (eval/search/retriever.py)
+# 검색 평가 캐시: 질문 임베딩 .cache/query_embeddings/, 리랭크 점수 .cache/rerank_scores/
 .cache/
 
 # 로컬 CA 인증서 (환경별로 다름, 커밋 금지)
